@@ -229,7 +229,7 @@ function disegna(){
   const crisi=S.pv<=Math.floor(S.pvx/2);
   document.body.classList.toggle('crisi',crisi&&!S.citta&&vista==='polso');document.body.classList.toggle('zero',!S.pv&&!S.citta&&vista==='polso');
   const cen=vista==='centrale';$('viste').hidden=!capo;$('centrale').hidden=!cen;$('vc').setAttribute('aria-pressed',cen);$('vp').setAttribute('aria-pressed',!cen);
-  const vuoto=!S.nome;$('citta').hidden=!(S.citta||vuoto)||cen;$('polso').hidden=S.citta||vuoto||cen;$('citta').classList.toggle('vuoto',vuoto);if(vuoto){let m=0;try{m=JSON.parse(localStorage.getItem('exum-stato')).m}catch(e){}$('quante').textContent=m?(m===1?'Manca una voce.':'Mancano '+m+' voci.'):''}
+  const vuoto=!S.nome;$('citta').hidden=!(S.citta||vuoto)||cen;$('polso').hidden=S.citta||vuoto||cen;$('citta').classList.toggle('vuoto',vuoto);if(vuoto){let m=0;try{m=JSON.parse(localStorage.getItem('exum-stato')).m}catch(e){}$('quante').textContent=m?'Voci da compilare: '+m+'.':''}
   $('nome').textContent=S.nome;$('matr').textContent=$('mcitta').textContent=S.matr||'da assegnare';
   $('pvn').textContent=S.pv;$('pvm').textContent=`su ${S.pvx}, Crisi a ${Math.floor(S.pvx/2)}`;$('pvb').style.width=100*S.pv/S.pvx+'%';
   for(const k of['pm','pi']){const n=$(k+'n');n.textContent=S[k]+' ';const e=document.createElement('em');e.textContent='/ '+S[k+'x'];n.append(e);$(k+'b').style.width=(S[k+'x']?100*S[k]/S[k+'x']:0)+'%'}
