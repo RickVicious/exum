@@ -212,9 +212,10 @@ details>div{padding:10px;display:grid;gap:8px}
 <section id="s-centrale" hidden>
   <h2>Centrale operativa</h2>
   <p id="ce-t"></p>
-  <div id="ce-no" class="lista"><label for="ce-p">Parola della squadra<input id="ce-p" autocomplete="off" autocapitalize="characters" maxlength="40"></label><button class="forte" id="ce-u">Collega il fascicolo</button><p class="nota">Una volta collegato, il Direttore vede il fascicolo completo, taccuino compreso, e i valori del Polso in diretta. Ogni modifica viene salvata anche online.</p></div>
-  <div id="ce-si" class="lista"><button id="ce-l">Copia il link personale</button><p class="nota">Riapre questo agente su un altro dispositivo. Chi lo possiede può modificarlo: conservarlo e non condividerlo.</p><button class="male" id="ce-s">Scollega</button></div>
-  <label for="ce-r">Riprendere un agente già registrato<input id="ce-r" autocomplete="off" autocapitalize="none" placeholder="Link o codice personale"></label><button id="ce-a">Riprendi</button>
+  <div id="ce-no" class="lista"><label for="ce-p">Parola della squadra<input id="ce-p" autocomplete="off" autocapitalize="characters" maxlength="40"></label><label for="ce-pin">PIN di 4 cifre, a scelta<input id="ce-pin" autocomplete="off" inputmode="numeric" maxlength="4"></label><button class="forte" id="ce-u">Collega il fascicolo</button><p class="nota">Nome e PIN servono a riprendere l’agente su un altro dispositivo. Non usare il PIN del telefono o della banca.</p><p class="nota">Una volta collegato, il Direttore vede il fascicolo completo, taccuino compreso, e i valori del Polso in diretta. Ogni modifica viene salvata anche online.</p></div>
+  <div id="ce-si" class="lista"><p id="ce-pt"></p><label for="ce-pin2">Nuovo PIN di 4 cifre<input id="ce-pin2" autocomplete="off" inputmode="numeric" maxlength="4"></label><button id="ce-ps">Salva il PIN</button><button id="ce-l">Copia il link personale</button><p class="nota">Il link riapre questo agente anche senza PIN. Chi lo possiede può modificarlo: conservarlo e non condividerlo.</p><button class="male" id="ce-s">Scollega</button></div>
+  <div id="ce-rip" class="lista"><h3>Riprendere un agente già registrato</h3><label for="ce-n">Nome dell’agente<input id="ce-n" autocomplete="off"></label><label for="ce-pr">PIN<input id="ce-pr" autocomplete="off" inputmode="numeric" maxlength="4"></label><label for="ce-pq">Parola della squadra<input id="ce-pq" autocomplete="off" autocapitalize="characters" maxlength="40"></label><button id="ce-an">Riprendi il mio agente</button>
+  <details><summary style="display:block">Ho il link personale</summary><label for="ce-r">Link o codice personale<input id="ce-r" autocomplete="off" autocapitalize="none"></label><button id="ce-a">Riprendi</button></details></div>
   <p class="avviso" id="ce-e" role="alert"></p>
 </section>
 <section>
@@ -937,15 +938,23 @@ if(location.hash.startsWith('#vedi')){const b=document.createElement('p');b.styl
 if(X?.attivo&&X.unisci){$('s-centrale').hidden=false;
  const T={'':'Fascicolo salvato soltanto su questo dispositivo.',invio:'Invio alla centrale…',collegato:'Collegato alla centrale. Ogni modifica è salvata anche online.',assente:'Collegato. La rete è assente: le modifiche verranno inviate appena torna.',rifiutato:'La centrale ha rifiutato i dati. Verificare la parola della squadra con il Direttore.'};
  const mostra=()=>{const s=!!X.squadra();$('ce-no').hidden=s;$('ce-si').hidden=!s;$('ce-t').textContent=s?T[X.stato||'invio']:X.invito()?'È stato ricevuto un invito della squadra: confermare per collegarsi.':T['']};
- X.cambia=mostra;$('ce-p').value=X.invito()||'';mostra();
- $('ce-u').onclick=async()=>{$('ce-e').textContent='';const r=await X.unisci($('ce-p').value);$('ce-e').textContent={vuota:'Inserire la parola della squadra.',sbagliata:'Parola della squadra non corretta.',assente:'Rete assente. Riprovare.'}[r]||'';mostra()};
+ const quale=()=>{try{const d=JSON.parse(localStorage.getItem('exum-fascicolo-1')||'{}');return(d.nome||'').trim()}catch(e){return''}};
+ const TP={'':'Nessun PIN su questo dispositivo. Impostarne uno per riprendere l’agente altrove con il nome.',nome:'Il PIN sarà attivo appena il fascicolo avrà un nome.',invio:'Registrazione del PIN…',preso:'Nome e PIN sono già usati da un altro agente. Scegliere un altro PIN.',spento:'Il recupero con nome e PIN non è ancora attivo. Conservare il link personale.',assente:'Rete assente: il PIN verrà registrato appena torna.'};
+ const mostraPin=()=>{$('ce-pt').textContent=X.pin==='ok'?`PIN attivo. Per riprendere l’agente altrove: «${quale()}» e il PIN.`:TP[X.pin]||''};
+ X.cambia=()=>{mostra();mostraPin()};mostraPin();$('ce-pq').value=X.squadra()||X.invito()||'';$('ce-p').value=X.invito()||'';mostra();
+ $('ce-u').onclick=async()=>{$('ce-e').textContent='';if(!/^\d{4}$/.test($('ce-pin').value.trim())){$('ce-e').textContent='Scegliere un PIN di 4 cifre.';return}const r=await X.unisci($('ce-p').value);if(r==='ok')X.mettiPin($('ce-pin').value);$('ce-e').textContent={vuota:'Inserire la parola della squadra.',sbagliata:'Parola della squadra non corretta.',assente:'Rete assente. Riprovare.'}[r]||'';mostra()};
  $('ce-l').onclick=async()=>{const t=X.link();try{await navigator.clipboard.writeText(t);$('ce-l').textContent='Copiato'}catch(e){prompt('Copiare il link:',t)}setTimeout(()=>$('ce-l').textContent='Copia il link personale',1800)};
  $('ce-s').onclick=()=>{X.scollega();mostra()};
  const nomeQui=()=>{try{return JSON.parse(localStorage.getItem('exum-fascicolo-1')||'{}').nome||''}catch(e){return''}};let sicuro=false;
+ $('ce-ps').onclick=()=>{const ok=X.mettiPin($('ce-pin2').value);$('ce-e').textContent=ok?'':'Il PIN deve avere 4 cifre.';if(ok)$('ce-pin2').value='';mostraPin()};
+ const conNome=async()=>{const n=nomeQui();$('ce-e').textContent='';if(!$('ce-n').value.trim()||!/^\d{4}$/.test($('ce-pr').value.trim())||!$('ce-pq').value.trim()){$('ce-e').textContent='Servono nome, PIN di 4 cifre e parola della squadra.';return}
+  if(n&&!sicuro){sicuro=true;$('ce-e').textContent=`Su questo dispositivo c’è già ${n}: verrà sostituito. Premere di nuovo «Riprendi il mio agente» per confermare.`;return}
+  const r=await X.conNome($('ce-n').value,$('ce-pr').value,$('ce-pq').value);if(r==='ok'){location.reload();return}$('ce-e').textContent={assente:'Rete assente. Riprovare.',spento:'Il recupero con nome e PIN non è ancora attivo. Usare il link personale.'}[r]||'Nessun agente con questi dati. Controllare nome, PIN e parola, oppure chiedere al Direttore.'};
+ $('ce-an').onclick=conNome;for(const i of['ce-n','ce-pr','ce-pq'])$(i).oninput=()=>{sicuro=false};
  const riprendi=async t=>{const n=nomeQui();if(n&&!sicuro){sicuro=true;$('ce-r').value=t;$('ce-e').textContent=`Su questo dispositivo c’è già ${n}: verrà sostituito. Premere di nuovo «Riprendi» per confermare.`;$('s-centrale').scrollIntoView();return}
   const r=await X.riprendi(t);if(r==='ok'){history.replaceState(null,'',location.pathname);location.reload();return}$('ce-e').textContent=r==='assente'?'Rete assente. Riprovare.':'Nessun agente corrisponde a questo codice.';$('s-centrale').scrollIntoView()};
  $('ce-r').oninput=()=>{sicuro=false};$('ce-a').onclick=()=>riprendi($('ce-r').value);
- const h=location.hash.match(/^#agente=(.+)$/);if(h)riprendi(h[1]);
+ const h=location.hash.match(/^#agente=(.+)$/);if(h)riprendi(h[1]);if(location.hash==='#riprendi'){history.replaceState(null,'',location.pathname);setTimeout(()=>{$('ce-rip').scrollIntoView();$('ce-n').focus({preventScroll:true})},150)}
  if(X.invito()&&!X.squadra()){const a=document.createElement('button');a.className='forte';a.textContent='Invito della squadra: collegare il fascicolo';a.onclick=()=>$('s-centrale').scrollIntoView({behavior:'smooth'});document.querySelector('main').prepend(a)}
 }}
 </script>
