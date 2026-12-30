@@ -25,7 +25,7 @@ const applica=(id,d)=>{for(const k in VOCI)if(typeof d[k]==='string')P(VOCI[k],d
 async function apre(){const id=G('exum-id');if(id&&G('exum-squadra')){try{const r=await fetch(via(id,'/v'));if(r.ok){const v=await r.json();if(v&&v>+(G('exum-v')||0)&&!Object.keys(diversi()).length){const q=await fetch(via(id)),d=q.ok&&await q.json();if(d&&d.f){applica(id,d);location.reload();return}}}}catch(e){}}pronto=true;manda()}
 /* recupero con nome e PIN: online c'è solo un'impronta di parola, nome e PIN che porta al codice dell'agente */
 const sola=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const nomi=()=>{let d={};try{d=JSON.parse(G(FA)||'{}')}catch(e){}const n=sola(d.nome);return n?[...new Set([n,n.split(' ')[0],sola(d.detto)].filter(Boolean))]:[]};
+const nomi=()=>{let d={};try{d=JSON.parse(G(FA)||'{}')}catch(e){}const n=sola(d.nome),c=sola(d.cogn);return n?[...new Set([c?n+' '+c:n,n,n.split(' ')[0]])]:[]};
 const viaK=k=>D.url.replace(/\/$/,'')+'/chiavi/'+k+'.json';
 async function impronta(sq,n,pin){const E=new TextEncoder,b=await crypto.subtle.importKey('raw',E.encode(sq+'|'+n+'|'+pin),'PBKDF2',false,['deriveBits']);return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('exum'),iterations:150000},b,256))].map(x=>x.toString(16).padStart(2,'0')).join('')}
 let kVista='',kDa=0,kCorso=false,kAttesa=0;X.pin=G('exum-squadra')&&G('exum-pin')?'invio':'';

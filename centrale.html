@@ -51,7 +51,7 @@ async function ascolta(){clearTimeout(timer);flusso?.close();flusso=null;
   timer=setTimeout(ascolta,Math.max(60000,scade-Date.now()-180000))}
 function perso(){flusso?.close();flusso=null;vivo=false;disegna();clearTimeout(timer);timer=setTimeout(ascolta,Math.min(30000,1500*2**riprova++))}
 const dado=(c,s)=>{let i=TG.indexOf(num(s[c],8));if(i<0)i=1;if((s.su||[]).includes(c))i++;for(const x of s.st)if(ST[x]?.includes(c))i--;return TG[Math.max(0,Math.min(3,i))]};
-function legge(id,a){const p=ogg(a.p),f=ogg(a.f)||{},s=ogg(a.s)||{};const o={id,on:num(a.on),nome:String(f.detto||p?.nome||f.nome||'Senza nome'),intero:String(f.nome||''),matr:String(f.matr||p?.matr||''),foto:typeof s.f==='string'?s.f:'',m:num(s.m),ide:String(f.ide||''),tema:String(f.tema||''),prov:String(f.prov||''),haF:!!a.f,polso:null};
+function legge(id,a){const p=ogg(a.p),f=ogg(a.f)||{},s=ogg(a.s)||{};const o={id,on:num(a.on),nome:String(f.nome||p?.nome||'Senza nome'),intero:[f.nome,f.cogn].filter(Boolean).join(' '),matr:String(f.matr||p?.matr||''),foto:typeof s.f==='string'?s.f:'',m:num(s.m),ide:String(f.ide||''),tema:String(f.tema||''),prov:String(f.prov||''),haF:!!a.f,polso:null};
   if(p&&p.nome&&p.pvx){const q={...p};for(const k of['pv','pvx','pm','pmx','pi','pix','fab','liv','fissa','bd','bm','ini'])q[k]=num(p[k]);q.st=(Array.isArray(p.st)?p.st:[]).filter(x=>Object.hasOwn(ST,x));q.su=Array.isArray(p.su)?p.su:[];o.polso=q}return o}
 const inLinea=a=>Date.now()+scarto-a.on<100000,quando=t=>{const m=Math.round((Date.now()+scarto-t)/60000);return m<1?'adesso':m<60?m+' min fa':new Date(t).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
 function nota(a,t){eventi.unshift({t:Date.now(),x:a.nome+': '+t});eventi.length=Math.min(eventi.length,40)}
