@@ -68,7 +68,7 @@ section,[id^=s-]{scroll-margin-top:72px}
 .pezzi svg{display:block;width:100%;height:auto;aspect-ratio:40/46;border-radius:7px}
 #tessera{display:grid;gap:8px}
 [id^=o-]{scroll-margin-top:290px}
-.tess b{display:block;font-size:21px;line-height:1.15;overflow-wrap:anywhere}
+.tess small{display:block}.tess b{display:block;font-size:21px;line-height:1.15;overflow-wrap:anywhere}
 #schede{grid-column:1/-1;display:flex;gap:7px;overflow-x:auto;padding:3px 3px 5px;scrollbar-width:thin}
 #opzioni{scroll-margin-top:282px}
 .dd{flex:none;white-space:nowrap}
@@ -99,7 +99,7 @@ section,[id^=s-]{scroll-margin-top:72px}
 .conta{display:grid;grid-template-columns:46px 30px 46px;align-items:center;text-align:center}.conta button{padding:0;font-size:26px;line-height:1;font-weight:600;color:var(--b);min-height:46px}.conta button:disabled{background:#eceff5;color:#98a1b5;cursor:default}.conta b{font-size:20px;font-variant-numeric:tabular-nums}
 .op .abi b{font-size:18px}.op .conta b{font-size:20px}.op[data-si]{border-color:var(--b);background:#f5f9ff}
 .totali{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.totali button{background:#fff;border:1.5px solid var(--l);display:grid;justify-items:center;line-height:1.2}.totali b{font-size:24px}
-#livelli{gap:9px}.stretta{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}.tess em{display:inline-block;margin-top:7px;font-style:normal;font-weight:600;color:var(--b);border-bottom:2px solid var(--b)}
+#livelli{gap:9px}.stretta{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}.tess em{display:table;margin-top:7px;font-style:normal;font-weight:600;color:var(--b);border-bottom:2px solid var(--b)}
 #foto button{display:block;width:100%;padding:0;background:none;min-height:0;border-radius:10px}.intera{border-radius:14px;overflow:hidden;position:relative;max-width:420px;width:100%;margin:auto}.intera svg{display:block;width:100%;height:auto;max-height:62vh}#corpo .intera+.fatti{margin-top:4px}
 @media (prefers-reduced-motion:no-preference){.getto::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fff,#9fc1ff 45%,#2a4fc0);opacity:0;animation:gt 1s ease-out}@keyframes gt{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}}
 #mancano{margin:0;padding-left:20px;display:grid;gap:4px}
@@ -128,7 +128,7 @@ details>div{padding:10px;display:grid;gap:8px}
 #corpo dl{margin:0;display:grid;gap:10px}#corpo dt{font-weight:600}#corpo dd{margin:0}
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:su .22s ease-out}@keyframes su{from{transform:translateY(40px);opacity:.4}}}
 </style>
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1 1 auto;color:#fff;text-align:center;text-decoration:none;padding:15px 4px calc(15px + env(safe-area-inset-bottom));font-size:16px}@media(max-width:350px){.via a{font-size:14px}}.via a[aria-current]{background:#1b3da6}
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><script src="config.js"></script><script src="collega.js"></script><style>.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1 1 auto;color:#fff;text-align:center;text-decoration:none;padding:15px 4px calc(15px + env(safe-area-inset-bottom));font-size:16px}@media(max-width:350px){.via a{font-size:14px}}.via a[aria-current]{background:#1b3da6}
 </style></head>
 <body>
 <header><div><h1>Fascicolo personale</h1><p>Compilare ogni sezione. Toccare un campo vuoto per aprire le opzioni: i valori si calcolano in automatico, e i dati restano su questo dispositivo.</p></div></header>
@@ -208,6 +208,14 @@ details>div{padding:10px;display:grid;gap:8px}
   <div id="figure" role="group" aria-label="Figura"></div>
   <div class="tela"><div id="foto"></div><div class="lista"><b id="fnome"></b><button data-caso>A caso</button><button data-base id="base">Aspetto iniziale</button><button data-vai="s-chie">Vedi in cima</button></div><div id="schede"></div></div>
   <div class="lista" id="opzioni"></div>
+</section>
+<section id="s-centrale" hidden>
+  <h2>Centrale operativa</h2>
+  <p id="ce-t"></p>
+  <div id="ce-no" class="lista"><label for="ce-p">Parola della squadra<input id="ce-p" autocomplete="off" autocapitalize="characters" maxlength="40"></label><button class="forte" id="ce-u">Collega il fascicolo</button><p class="nota">Una volta collegato, il Direttore vede il fascicolo completo, taccuino compreso, e i valori del Polso in diretta. Ogni modifica viene salvata anche online.</p></div>
+  <div id="ce-si" class="lista"><button id="ce-l">Copia il link personale</button><p class="nota">Riapre questo agente su un altro dispositivo. Chi lo possiede può modificarlo: conservarlo e non condividerlo.</p><button class="male" id="ce-s">Scollega</button></div>
+  <label for="ce-r">Riprendere un agente già registrato<input id="ce-r" autocomplete="off" autocapitalize="none" placeholder="Link o codice personale"></label><button id="ce-a">Riprendi</button>
+  <p class="avviso" id="ce-e" role="alert"></p>
 </section>
 <section>
   <h2>Consegna</h2>
@@ -597,7 +605,7 @@ function piatta(T,w=300,h=110){const k=h/150,p=(h-26*k)/Math.max(T.length,5);
 const bordo=(B,y)=>{for(let i=1;i<B.length;i++)if(y<=B[i][0]){const[a,p]=B[i-1],[b,q]=B[i];return p+(q-p)*(y-a)/(b-a)}return B[B.length-1][1]};
 const tira=(d,c,w,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${e}/>`;
 
-const $=i=>document.getElementById(i),KEY='exum-fascicolo-1',SEGNO='EXUM1:';
+const $=i=>document.getElementById(i),VEDI=location.hash.startsWith('#vedi'),KEY=VEDI?'exum-vedi':'exum-fascicolo-1',SEGNO='EXUM1:';
 const AT=['DES','INT','VIG','VOL'],ATN={DES:'Destrezza',INT:'Intuito',VIG:'Vigore',VOL:'Volontà'},ATD={DES:'Colpire con precisione, schivare, muoversi senza farsi notare.',INT:'Osservare, capire, ricordare, riparare.',VIG:'Sollevare, sfondare, resistere al dolore e alla fatica.',VOL:'Convincere, non cedere alla paura, sostenere gli altri.'};
 const PAR={6:'debole',8:'nella media',10:'forte',12:'eccezionale'};
 const PROF=[['Tuttofare',[8,8,8,8],'Rendimento uniforme, nessuna eccellenza.'],['Nella media',[10,8,8,6],'Un’attitudine marcata, una carenza.'],['Specializzato',[10,10,6,6],'Due attitudini marcate, due carenze.']];
@@ -621,7 +629,7 @@ const ESE=[{nome:'Fermata',asp:'Un cane randagio dal pelo grigio. Sale sui tram 
 const CREA=[['Soffio','5',1,'Una creatura. TM + 10 danni da (un tipo).'],['Soffio Maligno','10',1,'Una creatura. TM + 15 danni da (un tipo) e uno status tra Confuso, Debole, Lento e Scosso.'],['Maledizione','5',1,'Una creatura. Subisce uno status tra Confuso, Debole, Lento e Scosso.'],['Maledizione XL','10',1,'Una creatura. Subisce due status tra Confuso, Debole, Lento e Scosso.'],['Veleno','10 × B',1,'Fino a tre creature. Ciascuna diventa Avvelenata.'],['Rabbia','10 × B',1,'Fino a tre creature. Ciascuna diventa Furente.'],['Divoracorpo','10',1,'Una creatura. TM + 15 danni da (un tipo). Recuperi metà dei Punti Vita tolti.'],['Divoramente','10',1,'Una creatura. TM + 15 danni da (un tipo). Recuperi Punti Mente pari a metà dei Punti Vita tolti.'],['Leccarsi le Ferite','5',0,'Recuperi 20 Punti Vita. Diventano 30 dal livello 20, 40 dal 40 e 50 dal 60.'],['Guscio','10',0,'Fino a fine scena hai Resistenza ai danni fisici.'],['Grido di Guerra','10 × B',0,'Fino a tre creature. Fino a fine scena, +1 ai Test di Precisione.'],['Indebolire','10',0,'Una creatura. Fino a fine scena subisce 5 danni in più da ogni fonte di (un tipo).'],['Velocizzare','20',0,'Una creatura. Attacca subito, gratis.'],['Status ad Area','20',0,'Tutte le creature che vuoi, tra quelle che vedi. Subiscono uno status tra Confuso, Debole, Lento e Scosso.']];
 let S=VUOTO(),scegli=null,scheda=0;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function perPolso(){try{const r=vesti(S.foto);let f=r.fatto?ritratto(r):'';if(f&&!f.includes('xmlns='))f=f.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');localStorage.setItem('exum-stato',JSON.stringify({n:S.detto||S.nome,m:mancanti().length,f}))}catch(e){}try{if(!mancanti().length)localStorage.setItem('exum-consegna',testo())}catch(e){}}
+function perPolso(){if(VEDI)return;try{const r=vesti(S.foto);let f=r.fatto?ritratto(r):'';if(f&&!f.includes('xmlns='))f=f.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');localStorage.setItem('exum-stato',JSON.stringify({n:S.detto||S.nome,m:mancanti().length,f}))}catch(e){}try{if(!mancanti().length)localStorage.setItem('exum-consegna',testo())}catch(e){}}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};perPolso()};
 const D=Object.fromEntries(DB.map(v=>[v.t+'|'+v.n,v]));
 const armi=DB.filter(v=>v.t==='Armi'&&v.z),dif=n=>D['Difese|'+n],arma=n=>D['Armi|'+n];
@@ -854,7 +862,7 @@ const APRI={
   $('corpo').querySelectorAll('[data-sent]').forEach(b=>b.onclick=()=>{const x=b.dataset.sent,r=C.find(y=>y.includes(x)),c=s.includes(x);s=s.filter(y=>!r.includes(y));if(!c)s.push(x);$('corpo').querySelectorAll('[data-sent]').forEach(e=>e.setAttribute('aria-pressed',s.includes(e.dataset.sent)))})},
  anom(i){i=+i;const l=S.anom[i]||{d:'',t:''};menu('Un’anomalia',`<form data-f><label for="fi">Dove, e quando<input id="fi" maxlength="80" required value="${esc(l.d)}"></label><p style="height:10px"></p><label for="ft">Che cosa voglio ricordare<textarea id="ft" maxlength="800" style="min-height:160px">${esc(l.t)}</textarea></label><p style="height:10px"></p><button class="forte">Conferma</button></form>`+(S.anom[i]?via:''),x=>{if(!x)S.anom.splice(i,1);else S.anom[i]={d:x,t:$('ft').value.trim()}})},
  aiuto(){menu('Regole e parole',GUIDA,null)},
- cancella(){menu('Ricomincia','<p>Il fascicolo su questo dispositivo verrà svuotato, e con esso il Polso. Per conservarlo, copiarlo prima di procedere.</p><button class="male" data-op="si">Svuota il fascicolo</button>',()=>{for(const k of['exum-consegna','exum-polso-da','exum-polso-1'])try{localStorage.removeItem(k)}catch(e){}S=VUOTO();fotoPrima=null;campi()})},
+ cancella(){menu('Ricomincia','<p>Il fascicolo su questo dispositivo verrà svuotato, e con esso il Polso. Per conservarlo, copiarlo prima di procedere.</p><button class="male" data-op="si">Svuota il fascicolo</button>',()=>{for(const k of['exum-consegna','exum-polso-da','exum-polso-1'])try{localStorage.removeItem(k)}catch(e){}window.EXUM?.nuovo?.();S=VUOTO();fotoPrima=null;campi()})},
  codice(){menu('Apri un fascicolo','<p>Incolla qui il testo ricevuto. Prenderà il posto di quello su questo telefono.</p><form data-f><label for="fi">Testo del fascicolo<textarea id="fi" required style="min-height:150px"></textarea></label><p class="avviso" id="err"></p><button class="forte">Apri</button></form>',x=>{const n=leggi(x);if(!n){$('err').textContent='Il testo non contiene un fascicolo completo. Copialo di nuovo per intero.';return true}S=n;fotoPrima=null;campi()})}
 };
 const magia=(v,no)=>op(v.n,v.n,costo(v),`<b>${esc(v.m[0].toUpperCase()+v.m.slice(1))}.</b> ${esc(v.e)}`,{no});
@@ -922,6 +930,24 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 hot?.ready?hot.ready(avvia):avvia(hot?.data);perPolso();
 
 }
+</script>
+<script>
+{const X=window.EXUM,$=i=>document.getElementById(i);
+if(location.hash.startsWith('#vedi')){const b=document.createElement('p');b.style.cssText='margin:0;background:#e8c877;color:#0c0f18;padding:11px 18px;font-weight:600;text-align:center';b.innerHTML='Fascicolo in consultazione: le modifiche non vengono salvate. <a href="centrale.html" style="color:inherit">Torna alla Centrale</a>';document.body.prepend(b)}
+if(X?.attivo&&X.unisci){$('s-centrale').hidden=false;
+ const T={'':'Fascicolo salvato soltanto su questo dispositivo.',invio:'Invio alla centrale…',collegato:'Collegato alla centrale. Ogni modifica è salvata anche online.',assente:'Collegato. La rete è assente: le modifiche verranno inviate appena torna.',rifiutato:'La centrale ha rifiutato i dati. Verificare la parola della squadra con il Direttore.'};
+ const mostra=()=>{const s=!!X.squadra();$('ce-no').hidden=s;$('ce-si').hidden=!s;$('ce-t').textContent=s?T[X.stato||'invio']:X.invito()?'È stato ricevuto un invito della squadra: confermare per collegarsi.':T['']};
+ X.cambia=mostra;$('ce-p').value=X.invito()||'';mostra();
+ $('ce-u').onclick=async()=>{$('ce-e').textContent='';const r=await X.unisci($('ce-p').value);$('ce-e').textContent={vuota:'Inserire la parola della squadra.',sbagliata:'Parola della squadra non corretta.',assente:'Rete assente. Riprovare.'}[r]||'';mostra()};
+ $('ce-l').onclick=async()=>{const t=X.link();try{await navigator.clipboard.writeText(t);$('ce-l').textContent='Copiato'}catch(e){prompt('Copiare il link:',t)}setTimeout(()=>$('ce-l').textContent='Copia il link personale',1800)};
+ $('ce-s').onclick=()=>{X.scollega();mostra()};
+ const nomeQui=()=>{try{return JSON.parse(localStorage.getItem('exum-fascicolo-1')||'{}').nome||''}catch(e){return''}};let sicuro=false;
+ const riprendi=async t=>{const n=nomeQui();if(n&&!sicuro){sicuro=true;$('ce-r').value=t;$('ce-e').textContent=`Su questo dispositivo c’è già ${n}: verrà sostituito. Premere di nuovo «Riprendi» per confermare.`;$('s-centrale').scrollIntoView();return}
+  const r=await X.riprendi(t);if(r==='ok'){history.replaceState(null,'',location.pathname);location.reload();return}$('ce-e').textContent=r==='assente'?'Rete assente. Riprovare.':'Nessun agente corrisponde a questo codice.';$('s-centrale').scrollIntoView()};
+ $('ce-r').oninput=()=>{sicuro=false};$('ce-a').onclick=()=>riprendi($('ce-r').value);
+ const h=location.hash.match(/^#agente=(.+)$/);if(h)riprendi(h[1]);
+ if(X.invito()&&!X.squadra()){const a=document.createElement('button');a.className='forte';a.textContent='Invito della squadra: collegare il fascicolo';a.onclick=()=>$('s-centrale').scrollIntoView({behavior:'smooth'});document.querySelector('main').prepend(a)}
+}}
 </script>
 <nav class="via" aria-label="Documenti"><a href="./">Menù</a><a href="opuscolo.html">Opuscolo</a><a href="divisa.html">Divisa</a><a href="fascicolo.html" aria-current=page>Fascicolo</a><a href="polso.html">Polso</a></nav><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
 </html>

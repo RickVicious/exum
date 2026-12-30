@@ -21,7 +21,7 @@ main{max-width:460px;margin:auto;padding:12px 16px 28px;display:grid;gap:12px}
 small{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>#collega,#collega+#esito{display:none}#dati .torna{display:block;text-align:center;color:inherit;padding:12px}.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1 1 auto;color:#fff;text-align:center;text-decoration:none;padding:15px 4px calc(15px + env(safe-area-inset-bottom));font-size:16px}@media(max-width:350px){.via a{font-size:14px}}.via a[aria-current]{background:#1b3da6}
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><script src="config.js"></script><script src="collega.js"></script><style>#collega,#collega+#esito{display:none}#dati .torna{display:block;text-align:center;color:inherit;padding:12px}.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1 1 auto;color:#fff;text-align:center;text-decoration:none;padding:15px 4px calc(15px + env(safe-area-inset-bottom));font-size:16px}@media(max-width:350px){.via a{font-size:14px}}.via a[aria-current]{background:#1b3da6}
 .via{position:fixed;left:0;right:0}main{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}#polso #arch{bottom:calc(58px + env(safe-area-inset-bottom))!important}</style><style>#senza{display:none;text-align:center;max-width:330px}.vuoto #senza{display:grid;gap:12px}.vuoto #entra,.vuoto #matcitta{display:none}#citta.vuoto{gap:20px;padding-bottom:70px}#citta.vuoto svg{width:min(48vw,28vh,240px)}#senza h1{margin:0;font:700 27px/1.15 'Bodoni Moda',Didot,serif;color:#1b3da6}#senza a{background:#1b3da6;color:#fff;text-decoration:none;font-weight:600;font-size:18px;border-radius:12px;padding:14px}#senza button{background:none;color:#1b3da6;text-decoration:underline;font-size:16px}</style></head>
 <body>
 <style>
@@ -199,6 +199,7 @@ form input,form select{width:100%;min-height:46px;border:1.5px solid #7d8cb5;bor
   <button type="button" class="male" id="togli" hidden>Rimuovi dalla squadra</button>
   <small id="spiega">I dati arrivano dal fascicolo salvato su questo telefono, appena è completo.</small>
   <button type="button" id="prendi" hidden>Riprendi i dati dal mio fascicolo</button>
+  <small id="linea" hidden></small>
   <label for="cod">Incolla qui il testo del fascicolo<input id="cod" autocomplete="off" placeholder="Riempie tutti i dati da solo"></label>
   <small id="codes" aria-live="polite"></small>
   <div class="campi" id="campi"></div>
@@ -566,5 +567,5 @@ hot?.snapshot?.(()=>mio||S);
 hot?.ready?hot.ready(avvia):avvia(hot?.data);
 }
 </script>
-<nav class="via" aria-label="Documenti"><a href="./">Menù</a><a href="opuscolo.html">Opuscolo</a><a href="divisa.html">Divisa</a><a href="fascicolo.html">Fascicolo</a><a href="polso.html" aria-current=page>Polso</a></nav><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
+<script>{const X=window.EXUM,l=document.getElementById('linea');if(X?.attivo&&X.squadra){const m=()=>{l.hidden=false;l.textContent=!X.squadra()?'Non collegato alla centrale. Il collegamento si attiva nel fascicolo.':{collegato:'Collegato: la centrale riceve questi valori.',invio:'Collegato: invio in corso.',assente:'Rete assente: i valori verranno inviati appena torna.',rifiutato:'La centrale ha rifiutato i dati. Parlane con il Direttore.'}[X.stato]||'Collegamento in corso.'};X.cambia=m;m()}}</script><nav class="via" aria-label="Documenti"><a href="./">Menù</a><a href="opuscolo.html">Opuscolo</a><a href="divisa.html">Divisa</a><a href="fascicolo.html">Fascicolo</a><a href="polso.html" aria-current=page>Polso</a></nav><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
 </html>
