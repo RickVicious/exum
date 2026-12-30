@@ -3,7 +3,7 @@
  "short_name": "Exum",
  "lang": "it",
  "id": "./",
- "start_url": "./fascicolo.html",
+ "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "background_color": "#0c0f18",

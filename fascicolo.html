@@ -120,7 +120,7 @@ details>div{padding:10px;display:grid;gap:8px}
 #corpo dl{margin:0;display:grid;gap:10px}#corpo dt{font-weight:600}#corpo dd{margin:0}
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:su .22s ease-out}@keyframes su{from{transform:translateY(40px);opacity:.4}}}
 </style>
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1;color:#fff;text-align:center;text-decoration:none;padding:15px 6px calc(15px + env(safe-area-inset-bottom));font-size:16px}.via a[aria-current]{background:#1b3da6}
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1 1 auto;color:#fff;text-align:center;text-decoration:none;padding:15px 4px calc(15px + env(safe-area-inset-bottom));font-size:16px}@media(max-width:350px){.via a{font-size:14px}}.via a[aria-current]{background:#1b3da6}
 </style></head>
 <body>
 <header><div><h1>Fascicolo personale</h1><p>Tocca uno spazio vuoto: si aprono le opzioni. I conti si fanno da soli e tutto resta salvato su questo telefono.</p></div></header>
@@ -543,7 +543,7 @@ const ESE=[{nome:'Fermata',asp:'Un cane randagio dal pelo grigio. Sale sui tram 
 const CREA=[['Soffio','5',1,'Una creatura. TM + 10 danni da (un tipo).'],['Soffio Maligno','10',1,'Una creatura. TM + 15 danni da (un tipo) e uno status tra Confuso, Debole, Lento e Scosso.'],['Maledizione','5',1,'Una creatura. Subisce uno status tra Confuso, Debole, Lento e Scosso.'],['Maledizione XL','10',1,'Una creatura. Subisce due status tra Confuso, Debole, Lento e Scosso.'],['Veleno','10 × B',1,'Fino a tre creature. Ciascuna diventa Avvelenata.'],['Rabbia','10 × B',1,'Fino a tre creature. Ciascuna diventa Furente.'],['Divoracorpo','10',1,'Una creatura. TM + 15 danni da (un tipo). Recuperi metà dei Punti Vita tolti.'],['Divoramente','10',1,'Una creatura. TM + 15 danni da (un tipo). Recuperi Punti Mente pari a metà dei Punti Vita tolti.'],['Leccarsi le Ferite','5',0,'Recuperi 20 Punti Vita. Diventano 30 dal livello 20, 40 dal 40 e 50 dal 60.'],['Guscio','10',0,'Fino a fine scena hai Resistenza ai danni fisici.'],['Grido di Guerra','10 × B',0,'Fino a tre creature. Fino a fine scena, +1 ai Test di Precisione.'],['Indebolire','10',0,'Una creatura. Fino a fine scena subisce 5 danni in più da ogni fonte di (un tipo).'],['Velocizzare','20',0,'Una creatura. Attacca subito, gratis.'],['Status ad Area','20',0,'Tutte le creature che vuoi, tra quelle che vedi. Subiscono uno status tra Confuso, Debole, Lento e Scosso.']];
 let S=VUOTO(),scegli=null,scheda=0;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function perPolso(){try{if(!mancanti().length)localStorage.setItem('exum-consegna',testo())}catch(e){}}
+function perPolso(){try{const r=vesti(S.foto);let f=r.fatto?ritratto(r):'';if(f&&!f.includes('xmlns='))f=f.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');localStorage.setItem('exum-stato',JSON.stringify({n:S.detto||S.nome,m:mancanti().length,f}))}catch(e){}try{if(!mancanti().length)localStorage.setItem('exum-consegna',testo())}catch(e){}}
 const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};perPolso()};
 const D=Object.fromEntries(DB.map(v=>[v.t+'|'+v.n,v]));
 const armi=DB.filter(v=>v.t==='Armi'&&v.z),dif=n=>D['Difese|'+n],arma=n=>D['Armi|'+n];
@@ -828,5 +828,5 @@ hot?.ready?hot.ready(avvia):avvia(hot?.data);perPolso();
 
 }
 </script>
-<nav class="via" aria-label="Documenti"><a href="opuscolo.html">Opuscolo</a><a href="divisa.html">La divisa</a><a href="fascicolo.html" aria-current=page>Fascicolo</a><a href="polso.html">Polso</a></nav><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
+<nav class="via" aria-label="Documenti"><a href="./">Menù</a><a href="opuscolo.html">Opuscolo</a><a href="divisa.html">Divisa</a><a href="fascicolo.html" aria-current=page>Fascicolo</a><a href="polso.html">Polso</a></nav><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
 </html>

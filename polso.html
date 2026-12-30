@@ -21,7 +21,8 @@ main{max-width:460px;margin:auto;padding:12px 16px 28px;display:grid;gap:12px}
 small{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>#collega,#collega+#esito{display:none}#dati .torna{display:block;text-align:center;color:inherit;padding:12px}</style></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>#collega,#collega+#esito{display:none}#dati .torna{display:block;text-align:center;color:inherit;padding:12px}.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1 1 auto;color:#fff;text-align:center;text-decoration:none;padding:15px 4px calc(15px + env(safe-area-inset-bottom));font-size:16px}@media(max-width:350px){.via a{font-size:14px}}.via a[aria-current]{background:#1b3da6}
+.via{position:fixed;left:0;right:0}main{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}#polso #arch{bottom:calc(58px + env(safe-area-inset-bottom))!important}</style></head>
 <body>
 <style>
 #citta{position:fixed;inset:0;background:#e9edf3;color:#10131c;display:grid;place-content:center;justify-items:center;gap:26px;z-index:2;padding:16px}
@@ -566,5 +567,5 @@ hot?.snapshot?.(()=>mio||S);
 hot?.ready?hot.ready(avvia):avvia(hot?.data);
 }
 </script>
-<script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
+<nav class="via" aria-label="Documenti"><a href="./">Menù</a><a href="opuscolo.html">Opuscolo</a><a href="divisa.html">Divisa</a><a href="fascicolo.html">Fascicolo</a><a href="polso.html" aria-current=page>Polso</a></nav><script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
 </html>
