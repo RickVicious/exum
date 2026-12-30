@@ -1,0 +1,41 @@
+{
+ "name": "Exum",
+ "short_name": "Exum",
+ "lang": "it",
+ "id": "./",
+ "start_url": "./fascicolo.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0c0f18",
+ "theme_color": "#0c0f18",
+ "shortcuts": [
+  {
+   "name": "Fascicolo",
+   "url": "./fascicolo.html"
+  },
+  {
+   "name": "Polso",
+   "url": "./polso.html"
+  },
+  {
+   "name": "La divisa",
+   "url": "./divisa.html"
+  },
+  {
+   "name": "Opuscolo",
+   "url": "./opuscolo.html"
+  }
+ ],
+ "icons": [
+  {
+   "src": "img/icona-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icona-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

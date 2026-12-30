@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Exum, il Polso</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Jost:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1a52;--panel:#16297a;--ink:#f4f8ff;--soft:#bccbf5;--line:#9fd0ff;--gold:#e8bf5c;--on:#f4f8ff;--onink:#0b1a52}
+.crisi{--bg:#6d1019;--panel:#8f1c26;--soft:#ffd0cd;--line:#ffd9a8;--onink:#6d1019}
+body.zero{--bg:#0c0f18;--panel:#262b3a;--soft:#c3cbe0;--line:#9fb0dc;--onink:#0c0f18}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 Jost,"Century Gothic",sans-serif;overflow-x:clip;transition:background .5s}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:var(--panel);border-radius:14px;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(1.25)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+main{max-width:460px;margin:auto;padding:12px 16px 28px;display:grid;gap:12px}
+small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>#collega,#collega+#esito{display:none}#dati .torna{display:block;text-align:center;color:inherit;padding:12px}</style></head>
+<body>
+<style>
+#citta{position:fixed;inset:0;background:#e9edf3;color:#10131c;display:grid;place-content:center;justify-items:center;gap:26px;z-index:2;padding:16px}
+#citta svg{width:min(78vw,340px);height:auto}
+.oro{width:64px;height:64px;min-height:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e3b550 45%,#a87420);box-shadow:0 0 0 4px #7d5312}
+#citta p{margin:0;font-size:17px;color:#4d5870}
+</style>
+<section id="citta" hidden aria-label="Modalità città">
+  <svg viewBox="0 0 200 200" role="img" aria-label="Orologio da polso">
+    <rect x="66" y="-10" width="68" height="220" fill="#3b404c"/><circle cx="100" cy="100" r="86" fill="#79828f"/><circle cx="100" cy="100" r="78" fill="#ffffff"/>
+    <g id="tacche"></g>
+    <line id="ore" x1="100" y1="106" x2="100" y2="58" stroke="#10131c" stroke-width="6" stroke-linecap="round"/>
+    <line id="min" x1="100" y1="108" x2="100" y2="36" stroke="#10131c" stroke-width="4" stroke-linecap="round"/>
+    <line id="sec" x1="100" y1="114" x2="100" y2="32" stroke="#1b3da6" stroke-width="1.6"/>
+    <circle cx="100" cy="100" r="5" fill="#1b3da6"/>
+  </svg>
+  <button class="oro" id="entra" aria-label="Accendi il Polso"></button>
+  <p>Matricola <span id="mcitta"></span></p>
+</section>
+
+<style>
+#viste{max-width:460px;margin:auto;padding:10px 16px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#viste [aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:600}
+#centrale h1{margin:0;font:700 26px/1.1 "Bodoni Moda",Didot,serif}
+#centrale .cima{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#centrale .cima button{padding:0 16px}
+#lista{display:grid;gap:10px}
+.ag{background:var(--panel);border-radius:14px;padding:11px 14px 12px;display:grid;gap:7px;width:100%;text-align:left;font-size:15px;line-height:1.25}
+.ag.rosso{background:#9c1f2a;--bg:#5d0c14;--soft:#ffd9d6;--gold:#ffd27a}
+.ag .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ag strong{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.ag .n{font-size:34px;line-height:.9;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ag .n em{font-style:normal;font-size:16px;font-weight:400;color:var(--soft)}
+.ag .bar{height:9px;background:var(--bg)}
+.ag .d{display:flex;flex-wrap:wrap;gap:2px 14px}
+.ag .d span{white-space:nowrap}
+.ag .st{color:var(--gold);font-weight:600}
+</style>
+<nav id="viste" aria-label="Viste del Direttore" hidden><button id="vc">Centrale</button><button id="vp">Polso</button></nav>
+<main id="centrale" hidden>
+  <div class="cima"><h1>Squadra</h1><button id="nuovo">Aggiungi agente</button></div>
+  <div id="lista"></div>
+  <small id="nota" aria-live="polite"></small>
+</main>
+<main id="polso">
+<style>
+header{display:grid;grid-template-columns:44px 1fr auto auto;gap:10px;align-items:center}
+header .oro{width:40px;height:40px;box-shadow:0 0 0 3px #7d5312;margin-left:3px}
+header h1{margin:0;font:700 26px/1.05 "Bodoni Moda",Didot,serif;overflow-wrap:anywhere}
+header button:not(.oro){padding:0 14px;font-size:15px}
+#ecg{position:relative;height:84px;margin:0 -16px;border-block:1px solid color-mix(in srgb,var(--line) 35%,transparent)}
+#ecg canvas{width:100%;height:100%;display:block}
+#bpm{position:absolute;right:16px;top:6px;font-size:14px;color:var(--soft);background:var(--bg);padding:0 6px;transition:background .5s}
+#avviso{margin:0;font-size:16px;min-height:22px;color:var(--gold);font-weight:600}
+</style>
+<header>
+  <button class="oro" id="esci" aria-label="Spegni e torna all’orologio"></button>
+  <div><h1 id="nome"></h1><small>Matricola <span id="matr"></span></small></div>
+  <button id="annulla">Annulla</button>
+  <button id="apri">Dati</button>
+</header>
+<div id="ecg"><canvas aria-hidden="true"></canvas><span id="bpm"></span></div>
+<p id="avviso" aria-live="polite"></p>
+
+<style>
+.vita{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:12px;row-gap:8px;text-align:left;background:none;padding:0;border-radius:6px}
+.vita b{font-size:104px;line-height:.78;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-3px}
+.vita span{font-size:19px;line-height:1.25}
+.bar{grid-column:1/-1;height:14px;border-radius:7px;background:var(--panel);position:relative;overflow:hidden;display:block}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--on);border-radius:7px;transition:width .35s}
+.bar u{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold)}
+.due{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.due button{padding:10px 14px 12px;text-align:left;display:grid;gap:4px}
+.due b{font-size:34px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.due b em{font-style:normal;font-size:18px;font-weight:400;color:var(--soft)}
+.due .bar{height:8px;background:var(--bg)}
+</style>
+<button class="vita" id="pv" aria-label="Modifica i Punti Vita"><b id="pvn"></b><span>Punti Vita<br><small id="pvm"></small></span><span class="bar"><i id="pvb"></i><u></u></span></button>
+<div class="due">
+  <button id="pm" aria-label="Modifica i Punti Mente"><span>Punti Mente</span><b id="pmn"></b><span class="bar"><i id="pmb"></i></span></button>
+  <button id="pi" aria-label="Modifica i Punti Inventario"><span>Inventario</span><b id="pin"></b><span class="bar"><i id="pib"></i></span></button>
+</div>
+
+<style>
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dadi button{padding:9px 4px 10px;display:grid;justify-items:center;gap:1px}
+#dadi b{font-size:28px;line-height:1.05;font-weight:600}
+#dadi .giu b{color:var(--gold)}#dadi .su{background:var(--on);color:var(--onink)}#dadi .su small{color:inherit}
+#dif div{border-top:1.5px solid var(--line);padding-top:6px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+#dif b{font-size:26px;line-height:1;font-weight:600}
+#status button{font-size:16px;padding:0 4px}
+#status [aria-pressed=true]{background:var(--gold);color:#2a1c00;font-weight:600}
+#fab{display:grid;grid-template-columns:1fr 48px 44px 48px;align-items:center;gap:8px}
+#fab b{font-size:30px;text-align:center;font-weight:600}
+#fab button{font-size:26px;line-height:1}
+</style>
+<div class="g4" id="dadi"></div>
+<div class="g3" id="dif"><div><small>Difesa</small><b id="d1"></b></div><div><small>Magica</small><b id="d2"></b></div><div><small>Iniziativa</small><b id="d3"></b></div></div>
+<div class="g3" id="status"></div>
+<div id="fab"><span>Punti Fabula</span><button id="fm" aria-label="Spendi un Punto Fabula">−</button><b id="fn"></b><button id="fp" aria-label="Ottieni un Punto Fabula">+</button></div>
+<button id="arch">Archivio: mosse, armi, oggetti</button>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:460px;max-height:92%;background:#f4f8ff;color:#0c0f18;border-radius:22px 22px 0 0;overflow:auto}
+dialog::backdrop{background:#050a24b8}
+dialog>div,dialog form{padding:18px 16px 22px;display:grid;gap:12px}
+dialog h2{margin:0;font:700 25px/1.1 "Bodoni Moda",Didot,serif;color:#1b3da6}
+dialog button{background:#d6e3fa;color:#0c0f18}
+dialog .forte{background:#1b3da6;color:#fff;font-weight:600}
+dialog .male{background:#a51d28;color:#fff;font-weight:600}
+dialog small{color:#4d5870}
+#cifra{font-size:56px;line-height:1;font-weight:600;text-align:center;min-height:56px}
+#tasti{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tasti button{font-size:26px;min-height:54px}
+.az{display:grid;grid-template-columns:1fr 1fr;gap:8px}.az button{min-height:54px;font-size:18px}
+form .campi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form label.largo{grid-column:1/-1}
+form label{display:grid;gap:4px;font-weight:600;font-size:15px;align-content:end}
+form input,form select{width:100%;min-height:46px;border:1.5px solid #7d8cb5;border-radius:10px;background:#fff;padding:0 10px;font-size:17px;color:#0c0f18}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:12px}.testa button{padding:0 16px}
+</style>
+<dialog id="pad" aria-labelledby="padt"><div>
+  <div class="testa"><h2 id="padt"></h2><button id="padx">Chiudi</button></div>
+  <div id="cifra" aria-live="polite">0</div>
+  <div id="tasti"></div>
+  <div class="az"><button class="male" id="meno"></button><button class="forte" id="piu">Recupera</button></div>
+</div></dialog>
+<style>
+#arch{position:sticky;bottom:12px;background:var(--on);color:var(--onink);font-weight:600;min-height:52px;box-shadow:0 0 0 6px var(--bg)}
+#archivio{height:92%}
+#archivio>div{align-content:start}
+#cerca{width:100%;min-height:46px;border:1.5px solid #7d8cb5;border-radius:10px;background:#fff;padding:0 12px;font-size:17px;color:#0c0f18}
+#temi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#temi button{padding:0 2px;font-size:15px}
+#temi [aria-pressed=true]{background:#1b3da6;color:#fff;font-weight:600}
+#riserva{margin:0;font-weight:600;color:#1b3da6}
+#voci{display:grid}
+#voci h3{margin:14px 0 2px;font:700 20px/1.2 "Bodoni Moda",Didot,serif;color:#1b3da6}
+.vo{border-top:1.5px solid #c3d0ec;padding:11px 0 12px;display:grid;gap:4px}
+.vo .cap{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center}
+.vo .cap>div{display:grid;gap:3px}
+.vo svg{display:block}
+#voci details{border-top:1.5px solid #c3d0ec}
+.vo h4{margin:0;font-size:18px;font-weight:600;line-height:1.2}
+.vo p{margin:0;line-height:1.38}
+.vo .me{font-size:15px;color:#33406b;font-weight:600}
+.vo .bt{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.vo .bt button{padding:0 14px;font-size:15px}
+.vo .bt button:disabled{opacity:.45}
+#archivio details{border-top:1.5px solid #c3d0ec;padding-top:4px}
+#archivio summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:#1b3da6;cursor:pointer}
+#archivio textarea{width:100%;min-height:84px;border:1.5px solid #7d8cb5;border-radius:10px;background:#fff;color:#0c0f18;padding:9px 10px;font:inherit;font-size:17px;resize:vertical}
+#archivio form{padding:0 0 6px}
+</style>
+<dialog id="archivio" aria-labelledby="archt"><div>
+  <div class="testa"><h2 id="archt">Archivio</h2><button id="archx">Chiudi</button></div>
+  <div id="temi"></div>
+  <input id="cerca" type="search" aria-label="Cerca nell’archivio" placeholder="Cerca un nome o un effetto" autocomplete="off">
+  <p id="riserva" aria-live="polite"></p>
+  <details id="nuova"><summary>Scrivi una tua voce</summary><form id="mossa">
+    <label for="mn">Nome<input id="mn" maxlength="40" required></label>
+    <div class="campi"><label for="mc">Costo<input id="mc" type="number" min="0" max="99" value="0"></label><label for="mr">Si paga in<select id="mr"><option value="pm">Punti Mente</option><option value="pi">Inventario</option><option value="fab">Punti Fabula</option></select></label></div>
+    <label for="me">Che cosa fa<textarea id="me" maxlength="400"></textarea></label>
+    <button class="forte">Aggiungi alle mie</button></form></details>
+  <div id="voci"></div>
+</div></dialog>
+<dialog id="dati" aria-labelledby="datit"><form id="modulo">
+  <div class="testa"><h2 id="datit">Dati dell’agente</h2><button type="button" id="datix">Chiudi</button></div>
+  <button type="button" class="forte" id="riposo">Riposa e recupera tutto</button>
+  <button type="button" id="collega" aria-pressed="false">Collega alla centrale</button>
+  <small id="esito" aria-live="polite">La centrale vede i tuoi valori mentre giochi. Serve l’invito del Direttore.</small>
+  <button type="button" class="male" id="togli" hidden>Rimuovi dalla squadra</button>
+  <small id="spiega">Irene Valli è un esempio. Completa il fascicolo su questo telefono: i tuoi dati compariranno qui da soli.</small>
+  <button type="button" id="prendi" hidden>Riprendi i dati dal mio fascicolo</button>
+  <label for="cod">Incolla qui il testo del fascicolo<input id="cod" autocomplete="off" placeholder="Riempie tutti i dati da solo"></label>
+  <small id="codes" aria-live="polite"></small>
+  <div class="campi" id="campi"></div>
+  <small>Difesa fissa: il valore di un’armatura marziale. Con 0 si usa il dado di Destrezza.</small>
+  <small>Identità, Tema e Origine sono un promemoria per chi gioca: servono a invocare un Tratto. Il personaggio non li legge e la centrale non li riceve.</small>
+  <button class="forte">Salva</button>
+  <a class="torna" href="fascicolo.html">Torna al fascicolo</a>
+</form></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='exum-polso-1';
+const C=['DES','INT','VIG','VOL'],TG=[6,8,10,12];
+const ST={Lento:['DES'],Confuso:['INT'],Debole:['VIG'],Scosso:['VOL'],Furente:['DES','INT'],Avvelenato:['VIG','VOL']};
+const F=[['nome','Nome','t'],['matr','Matricola','t'],['pvx','Punti Vita massimi'],['pmx','Punti Mente massimi'],['pix','Punti Inventario massimi'],['liv','Livello'],
+ ['DES','Destrezza di base','d'],['INT','Intuito di base','d'],['VIG','Vigore di base','d'],['VOL','Volontà di base','d'],
+ ['fissa','Difesa fissa'],['bd','Bonus alla Difesa'],['bm','Bonus alla Difesa Magica'],['ini','Iniziativa'],['px','Punti Esperienza'],['zen','Zenit'],['ide','Identità','l'],['tema','Tema','l'],['ori','Origine','l']];
+const INIZIO={nome:'Ire',matr:'0184',liv:6,pvx:64,pmx:51,pix:6,pv:47,pm:41,pi:5,DES:6,INT:8,VIG:10,VOL:8,fissa:10,bd:2,bm:2,ini:-2,px:4,zen:70,fab:2,st:['Scosso'],su:[],citta:false,
+ ide:'Sorella maggiore di chiunque ne abbia bisogno',tema:'Senso di colpa',ori:'Porto Sereno',
+ mie:['Mazza da demolizione','Guarigione','Barriera','Scudo schermato','Corpetto a piastre'],
+ prop:[{n:'Protezione',c:0,r:'pm',e:'Prendi il posto di chi sta per subire un attacco, un incantesimo o un altro pericolo. Una volta, poi di nuovo dal tuo prossimo turno.'},{n:'Guardia del Corpo',c:0,r:'pm',e:'Se in Guardia copri un’altra creatura, anche lei ottiene Resistenza a tutti i danni fino al tuo prossimo turno.'},{n:'Maestria Difensiva',c:0,r:'pm',e:'Con armatura o scudo marziale subisci 1 danno in meno.'}]};
+let S={...INIZIO},storia=[],pad=null,cifra='';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const salva=()=>{if(ospite){scrivi(ospite,S);return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}invia()};
+let ospite=null,mio=null,vista='polso',capo=false,stanza=null,db=null,invitato=true;
+const cambia=f=>{storia.push(JSON.stringify(S));if(storia.length>40)storia.shift();f();salva();disegna()};
+const dado=(c,S0=S)=>{const S=S0;let i=TG.indexOf(S[c]);if(S.su.includes(c))i++;for(const s of S.st)if(ST[s].includes(c))i--;return TG[clamp(i,0,3)]};
+const segno=n=>n<0?'−'+-n:n>0?'+'+n:'0';
+
+function disegna(){
+  const crisi=S.pv<=Math.floor(S.pvx/2);
+  document.body.classList.toggle('crisi',crisi&&!S.citta&&vista==='polso');document.body.classList.toggle('zero',!S.pv&&!S.citta&&vista==='polso');
+  const cen=vista==='centrale';$('viste').hidden=!capo;$('centrale').hidden=!cen;$('vc').setAttribute('aria-pressed',cen);$('vp').setAttribute('aria-pressed',!cen);
+  $('citta').hidden=!S.citta||cen;$('polso').hidden=S.citta||cen;
+  $('nome').textContent=S.nome;$('matr').textContent=$('mcitta').textContent=S.matr;
+  $('pvn').textContent=S.pv;$('pvm').textContent=`su ${S.pvx}, Crisi a ${Math.floor(S.pvx/2)}`;$('pvb').style.width=100*S.pv/S.pvx+'%';
+  for(const k of['pm','pi']){const n=$(k+'n');n.textContent=S[k]+' ';const e=document.createElement('em');e.textContent='/ '+S[k+'x'];n.append(e);$(k+'b').style.width=(S[k+'x']?100*S[k]/S[k+'x']:0)+'%'}
+  $('dadi').innerHTML=C.map(c=>{const d=dado(c),k=d<S[c]?'giu':S.su.includes(c)?'su':'';return `<button data-c="${c}" class="${k}" aria-pressed="${S.su.includes(c)}" aria-label="${c}, d${d}. Tocca per aumentarlo di una taglia"><small>${c}</small><b>d${d}</b><small>${d<S[c]?'base d'+S[c]:d>S[c]?'da d'+S[c]:'base'}</small></button>`}).join('');
+  $('d1').textContent=(S.fissa>0?S.fissa:dado('DES'))+S.bd;$('d2').textContent=dado('INT')+S.bm;$('d3').textContent=segno(S.ini);
+  $('status').innerHTML=Object.keys(ST).map(s=>`<button data-s="${s}" aria-pressed="${S.st.includes(s)}">${s}</button>`).join('');
+  $('fn').textContent=S.fab;$('annulla').disabled=!storia.length;$('annulla').style.opacity=storia.length?1:.45;
+  $('avviso').textContent=S.pv===0?'Zero Punti Vita: Resa o Sacrificio.':crisi?'In Crisi. Avvisa la squadra.':S.st.length>1?'Più status attivi.':S.st.length?`${S.st[0]}: ${ST[S.st[0]].join(' e ')} ridotto.`:'Parametri stabili.';
+}
+
+const NOMI={pv:['Punti Vita','Subisci'],pm:['Punti Mente','Spendi'],pi:['Punti Inventario','Spendi']};
+const mostra=()=>$('cifra').textContent=cifra||'0';
+function apriPad(k){pad=k;cifra='';$('padt').textContent=NOMI[k][0]+': '+S[k]+' su '+S[k+'x'];$('meno').textContent=NOMI[k][1];mostra();$('pad').showModal()}
+function applica(v){const n=+cifra;$('pad').close();if(n)cambia(()=>{S[pad]=clamp(S[pad]+v*n,0,S[pad+'x'])})}
+for(const k of['pv','pm','pi'])$(k).onclick=()=>apriPad(k);
+$('tasti').innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(t=>`<button data-t="${t}"${t==='⌫'?' aria-label="Cancella una cifra"':t==='C'?' aria-label="Azzera"':''}>${t}</button>`).join('');
+$('tasti').onclick=e=>{const t=e.target.dataset.t;if(!t)return;cifra=t==='C'?'':t==='⌫'?cifra.slice(0,-1):(cifra+t).replace(/^0+/,'').slice(0,3);mostra()};
+$('pad').addEventListener('keydown',e=>{if(/^\d$/.test(e.key)){cifra=(cifra+e.key).replace(/^0+/,'').slice(0,3);mostra()}else if(e.key==='Backspace'){cifra=cifra.slice(0,-1);mostra()}});
+$('meno').onclick=()=>applica(-1);$('piu').onclick=()=>applica(1);$('padx').onclick=()=>$('pad').close();
+
+const alterna=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+$('dadi').onclick=e=>{const b=e.target.closest('button');if(b)cambia(()=>S.su=alterna(S.su,b.dataset.c))};
+$('status').onclick=e=>{const s=e.target.dataset.s;if(s)cambia(()=>S.st=alterna(S.st,s))};
+$('fm').onclick=()=>S.fab&&cambia(()=>S.fab--);$('fp').onclick=()=>cambia(()=>S.fab++);
+$('annulla').onclick=()=>{if(storia.length){S=JSON.parse(storia.pop());salva();disegna()}};
+$('esci').onclick=()=>{S.citta=true;salva();disegna();$('entra').focus()};
+$('entra').onclick=()=>{S.citta=false;salva();disegna();misura();$('esci').focus()};
+
+$('campi').innerHTML=F.map(([k,l,t])=>`<label for="f-${k}"${t==='l'?' class="largo"':''}>${l}${t==='d'?`<select id="f-${k}">${TG.map(d=>`<option value="${d}">d${d}</option>`).join('')}</select>`:`<input id="f-${k}" ${t==='t'?'maxlength="24"'+(k==='nome'?' required':''):t==='l'?'maxlength="60"':'type="number" step="1" required'}>`}</label>`).join('');
+$('apri').onclick=()=>{$('codes').textContent='';$('collega').hidden=$('esito').hidden=$('spiega').hidden=!!ospite;$('togli').hidden=!ospite;$('togli').textContent='Rimuovi dalla squadra';for(const[k]of F)$('f-'+k).value=S[k];$('dati').showModal()};
+$('datix').onclick=()=>$('dati').close();
+function daFascicolo(t){try{const m=String(t).match(/EXUM1:([A-Za-z0-9+/=\s]+)/);if(!m)return null;
+  const p=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/\s/g,'')),c=>c.charCodeAt(0)))).p;if(!p||!p.pvx||!TG.includes(+p.VIG))return null;
+  return pulisci({...p,pv:p.pvx,pm:p.pmx,pi:p.pix,fab:3,px:0,st:[],su:[],prop:[]})}catch(e){return null}}
+/* stesso telefono: il fascicolo completo arriva da solo; se cambia, si aggiornano i valori ma non le ferite, gli status e le voci scritte qui */
+const dalF=()=>{try{return localStorage.getItem('exum-consegna')}catch(e){return null}},pF=t=>String(t).match(/EXUM1:(\S+)/)?.[1]||'';
+function unisci(n,nuovo){if(nuovo)return{...S,...n};const o={...S,...n,fab:S.fab,px:S.px,st:S.st,su:S.su,prop:S.prop,mie:[...new Set([...n.mie,...S.mie])]};for(const k of['pv','pm','pi'])o[k]=clamp(S[k]+n[k+'x']-S[k+'x'],0,n[k+'x']);return o}
+function sincro(){const t=dalF(),n=t&&daFascicolo(t);$('prendi').hidden=!n;if(!n)return;const base=JSON.stringify(n);let u=null,c=null;try{u=localStorage.getItem('exum-polso-da');c=localStorage.getItem(KEY)}catch(e){}
+  if(u===base)return;S=unisci(n,!c||S.matr==='0184'&&S.nome===INIZIO.nome);try{localStorage.setItem('exum-polso-da',base);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+$('prendi').onclick=()=>{const n=daFascicolo(dalF()||'');if(!n)return;cambia(()=>{S=unisci(n,false)});for(const[k]of F)$('f-'+k).value=S[k];$('codes').textContent='Fatto: i valori sono quelli del fascicolo. Annulla li ripristina.'};
+$('cod').oninput=()=>{const t=$('cod').value;if(!t)return;const n=daFascicolo(t);$('cod').value='';if(!n){$('codes').textContent='Il testo non contiene un fascicolo completo. Copialo di nuovo per intero.';return}
+  cambia(()=>{S={...S,...n}});for(const[k]of F)$('f-'+k).value=S[k];$('codes').textContent='Fatto: valori, dadi e mosse di '+(S.nome||'questo agente')+'. Annulla li ripristina.'};
+$('modulo').onsubmit=e=>{e.preventDefault();cambia(()=>{for(const[k,,t]of F){const v=$('f-'+k).value;S[k]=t==='t'||t==='l'?v.trim():Math.trunc(+v)||0}
+  S.pvx=Math.max(1,S.pvx);S.pmx=Math.max(0,S.pmx);S.pix=Math.max(0,S.pix);for(const k of['pv','pm','pi'])S[k]=clamp(S[k],0,S[k+'x'])});$('dati').close()};
+$('riposo').onclick=()=>{cambia(()=>{S.pv=S.pvx;S.pm=S.pmx;S.st=[];S.su=[]});$('dati').close()};
+
+/* centrale */
+const CAMPI=Object.keys(INIZIO).filter(k=>k!=='citta');
+const pacco=s=>Object.fromEntries(CAMPI.map(k=>[k,s[k]]));
+const pMie=v=>Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string').map(x=>Object.hasOwn(NOMIX,x)?NOMIX[x]:Object.hasOwn(VECCHI,x)?VECCHI[x]:x))].slice(0,80):[];
+const pProp=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&x.n).slice(0,60).map(x=>({n:String(x.n).slice(0,40),c:clamp(Math.trunc(+x.c)||0,0,99),r:['pm','pi','fab'].includes(x.r)?x.r:'pm',e:String(x.e??'').slice(0,400)})):[];
+function pulisci(d){const o={};for(const k of CAMPI){const v=d?.[k],b=INIZIO[k];if(k==='mie'){o.mie=pMie(v);continue}if(k==='prop'){o.prop=pProp(v);continue}
+    o[k]=typeof b==='string'?String(v??'').slice(0,['ide','tema','ori'].includes(k)?60:24):Array.isArray(b)?(Array.isArray(v)?v.filter(x=>k==='st'?Object.hasOwn(ST,x):C.includes(x)):[]):clamp(Math.trunc(+v)||0,-999,9999)}
+  for(const c of C)if(!TG.includes(o[c]))o[c]=8;o.pvx=Math.max(1,o.pvx);for(const k of['pv','pm','pi'])o[k]=clamp(o[k],0,Math.max(0,o[k+'x']));return o}
+const vivi=new Map(),mano=new Map(),carte=new Map();
+let ultimi={};try{ultimi=JSON.parse(localStorage.getItem('exum-centrale-1')||'{}')||{}}catch(e){}
+
+let collegato=false;try{collegato=localStorage.getItem('exum-collega')==='1'}catch(e){}
+function invia(){if(!stanza)return;stanza.presence({agente:collegato&&invitato?{...pacco(ospite?mio:S),mie:null,prop:null,ide:null,tema:null,ori:null}:null}).catch(()=>{})}
+function statoLink(){$('collega').setAttribute('aria-pressed',collegato);$('collega').textContent=collegato?'Scollega dalla centrale':'Collega alla centrale';
+  $('esito').textContent=!collegato?'La centrale vede i tuoi valori mentre giochi. Serve l’invito del Direttore.':stanza&&invitato&&stanza.connected()?'Collegato. La centrale riceve i tuoi valori.':'In attesa del collegamento. Apri la pagina dall’invito ricevuto per e-mail, con l’accesso effettuato.'}
+$('collega').onclick=()=>{collegato=!collegato;try{localStorage.setItem('exum-collega',collegato?'1':'0')}catch(e){}invia();statoLink()};
+
+const coda=new Map();let scrive=new Set();
+async function scrivi(id,s){coda.set(id,pacco(s));mano.set(id,pulisci(s));if(scrive.has(id)||!db)return;scrive.add(id);
+  try{while(coda.has(id)){const v=coda.get(id);coda.delete(id);await db.doc('agenti/'+id).set(v)}}catch(e){$('nota').textContent='Ultima modifica non salvata. Riprova.'}scrive.delete(id)}
+
+function carta(k,s,tipo,t){let c=carte.get(k);const tag=tipo==='vivo'?'DIV':'BUTTON';
+  if(!c||c.tagName!==tag){c?.remove();c=document.createElement(tag);carte.set(k,c)}
+  const crisi=s.pv<=Math.floor(s.pvx/2),e=(n,cl,x)=>{const a=document.createElement(n);if(cl)a.className=cl;if(x!=null)a.textContent=x;return a};
+  c.className='ag'+(crisi?' rosso':'');c.onclick=tipo==='mano'?()=>entraIn(k):tipo==='spento'?()=>{delete ultimi[k];try{localStorage.setItem('exum-centrale-1',JSON.stringify(ultimi))}catch(e){}elenco()}:null;
+  const r1=e('div','r'),n=e('span','n',s.pv+' ');n.append(e('em','','/ '+s.pvx));r1.append(e('strong','',s.nome||'Senza nome'),n);
+  const b=e('span','bar'),i=e('i');i.style.width=100*s.pv/s.pvx+'%';b.append(i,e('u'));
+  const d1=e('div','d');for(const x of['Mente '+s.pm+' / '+s.pmx,'Inventario '+s.pi+' / '+s.pix,'Fabula '+s.fab])d1.append(e('span','',x));
+  const d2=e('div','d');for(const x of[...C.map(c=>c+' d'+dado(c,s)),'Difesa '+((s.fissa>0?s.fissa:dado('DES',s))+s.bd),'Magica '+(dado('INT',s)+s.bm),'Iniziativa '+segno(s.ini)])d2.append(e('span','',x));
+  const av=[s.pv===0?'Resa o Sacrificio':crisi?'In Crisi':'',...s.st].filter(Boolean).join(', ');
+  c.replaceChildren(r1,b,d1,d2);if(av)c.append(e('div','st',av));
+  if(tipo!=='vivo')c.append(e('small','',tipo==='mano'?'Lo gestisci tu. Tocca per aprire il suo Polso.':'Non collegato, tocca per toglierlo. Ultimi valori: '+new Date(t).toLocaleString('it-IT',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})));
+  return c}
+function elenco(){if(!capo)return;const v=[];
+  for(const[k,x]of vivi)v.push([k,x,'vivo']);
+  for(const[k,x]of Object.entries(ultimi))if(!vivi.has(k)&&x?.s)v.push([k,pulisci(x.s),'spento',+x.t||0]);
+  for(const[k,x]of mano)v.push([k,x,'mano']);
+  v.sort((a,b)=>a[1].matr.localeCompare(b[1].matr)||a[0].localeCompare(b[0]));
+  const vive=new Set(v.map(x=>x[0]));for(const[k,c]of carte)if(!vive.has(k)){c.remove();carte.delete(k)}
+  v.forEach((x,i)=>{const c=carta(...x);if($('lista').children[i]!==c)$('lista').insertBefore(c,$('lista').children[i]||null)});
+  $('nota').textContent=v.length?'':'Nessun agente. Chi apre la pagina dal tuo invito e sceglie «Collega alla centrale» compare qui. Gli altri puoi aggiungerli tu.'}
+function vai(x){if(ospite){S=mio;mio=null;ospite=null;storia=[]}vista=x;try{localStorage.setItem('exum-vista',x)}catch(e){}disegna();elenco();if(x==='polso')misura();scrollTo(0,0)}
+function entraIn(id){mio=S;S={...INIZIO,...mano.get(id),citta:false};ospite=id;storia=[];vista='polso';disegna();misura();scrollTo(0,0)}
+$('vc').onclick=()=>vai('centrale');$('vp').onclick=()=>vai('polso');
+$('nuovo').onclick=()=>{if(!db){$('nota').textContent='Archivio non raggiungibile. Riprova tra qualche istante.';return}
+  const id='m'+Date.now().toString(36);scrivi(id,{...INIZIO,nome:'Agente '+(carte.size+1),matr:'',liv:5,pvx:45,pmx:45,pv:45,pm:45,pi:6,DES:8,INT:8,VIG:8,VOL:8,fissa:0,bd:0,bm:0,ini:0,px:0,zen:0,fab:3,st:[],su:[],mie:[],prop:[],ide:'',tema:'',ori:''});elenco();entraIn(id);$('apri').click()};
+$('togli').onclick=async()=>{const b=$('togli');if(b.textContent!=='Conferma la rimozione'){b.textContent='Conferma la rimozione';return}
+  const id=ospite;$('dati').close();vai('centrale');coda.delete(id);mano.delete(id);elenco();try{await db.doc('agenti/'+id).delete()}catch(e){$('nota').textContent='Rimozione non riuscita. Riprova.'}};
+async function collegamenti(){const cl=window.claude;if(!cl?.use)return;
+  cl.use('room').then(r=>{if(!r)return;stanza=r;invia();statoLink();
+    r.onConnection(()=>statoLink(),()=>{invitato=false;statoLink()});
+    r.onPeers(({peers})=>{if(!capo)return;vivi.clear();
+      for(const p of[...peers].sort((a,b)=>a.updatedAt-b.updatedAt)){const a=p.presence?.agente;if(p.kind!=='viewer'||!a||typeof a!=='object')continue;const k='v'+(p.by||p.peer),s=pulisci(a);vivi.set(k,s);if(p.by)ultimi[k]={s,t:Date.now()}}
+      try{localStorage.setItem('exum-centrale-1',JSON.stringify(ultimi))}catch(e){}elenco()},()=>{})}).catch(()=>{});
+  const u=await cl.use('user').catch(()=>null);capo=(await u?.isOwner?.())??false;if(!capo){db=await cl.use('db').catch(()=>null);if(db)ascoltaRari();return}
+  let v='centrale';try{v=localStorage.getItem('exum-vista')||v}catch(e){}
+  if(!document.querySelector('dialog[open]'))vista=v;disegna();elenco();
+  if(stanza){for(const p of stanza.peers()){const a=p.presence?.agente;if(p.kind==='viewer'&&a&&typeof a==='object')vivi.set('v'+(p.by||p.peer),pulisci(a))}elenco()}
+  db=await cl.use('db').catch(()=>null);if(!db)return;ascoltaRari();
+  db.collection('agenti').onSnapshot(q=>{for(const k of[...mano.keys()])if(!coda.has(k)&&!scrive.has(k)&&k!==ospite)mano.delete(k);for(const d of q.docs)if(!scrive.has(d.id)&&d.id!==ospite)mano.set(d.id,pulisci(d.data()));elenco()},()=>{$('nota').textContent='Gli agenti aggiunti da te non sono raggiungibili.'})}
+
+/* illustrazioni: una forma per modello, il colore indica l'elemento */
+const TINTE={'':'#2a4fc0',luce:'#f4dc86',ombra:'#7550ac',aria:'#4db3a8',fulmine:'#e9b80f',fuoco:'#d8502a',ghiaccio:'#5fb0e6',terra:'#9c6b3d',veleno:'#549f49',bianco:'#ffffff',nero:'#3a4050',bordeaux:'#8e2443',petrolio:'#1f6f78',oliva:'#7c8a3a',sabbia:'#d8c49a',rosa:'#d98aa5',grigio:'#8f9aa8'};
+const FORME=(()=>{const K='#171a21',M='#b9c3cd',D='#7d8996',N='#3b404c',W='#8d5d37',G='#e3b550',U='#ffffff';
+const p=(d,f,s=2)=>`<path d="${d}" fill="${f}" stroke="${K}" stroke-width="${s}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const l=(d,c,w)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+3.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const t=(d,w=1.6,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const o=(x,y,r,f,s=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="${s}"/>`;
+const b=(x,y,r=3)=>o(x,y,r,G,1.5),r=(x,a=38)=>`<g transform="rotate(${a} 32 32)">${x}</g>`;
+const lk=(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3.8" transform="rotate(${a} ${x} ${y})" fill="none" stroke="${K}" stroke-width="5"/><ellipse cx="${x}" cy="${y}" rx="6" ry="3.8" transform="rotate(${a} ${x} ${y})" fill="none" stroke="${M}" stroke-width="2.2"/>`;
+const man=(c,y=46)=>p(`M29 ${y}H35V60H29Z`,c)+t(`M29 ${y+5}H35M29 ${y+9}H35`,1.3);
+const lama=(w,y,c,pt=7)=>p(`M${32-w} ${y+pt}L32 ${y}L${32+w} ${y+pt}V44H${32-w}Z`,M)+t(`M32 ${y+pt}V42`,1.6,D)+p(`M20 43H44V47H20Z`,c)+man(c,47)+b(32,45,2.6);
+const veste=(c,h,x='')=>p(`M22 10L12 16L6 34L14 37L17 28V${h}H47V28L50 37L58 34L52 16L42 10L32 17Z`,c)+t(`M32 17V${h}M22 10L32 24L42 10`)+x;
+const corp=(c,x='')=>p('M20 10L15 20C18 26 17 30 15 34V54H49V34C47 30 46 26 49 20L44 10L38 15H26Z',D)+p('M20 27H44V37H20Z',M)+p('M20 40H44V50H20Z',M)+t('M26 15L32 21L38 15',2.4,c)+t('M15 54H49',2.6,c)+b(32,24,2.6)+x;
+const sc=(c,x='')=>p('M12 12C24 13 28 10 32 7C36 10 40 13 52 12C53 34 48 48 32 58C16 48 11 34 12 12Z',D)+p('M18 18C26 18 29 16 32 14C35 16 38 18 46 18C46 34 42 43 32 50C22 43 18 34 18 18Z',c)+t('M32 14V50',2.6,M)+x;
+const gu=c=>p('M18 58V40L10 30C7 26 12 22 16 25L21 30V12C21 7 27 7 27 12V9C27 4 33 4 33 9V11C33 6 39 6 39 11V14C39 10 45 10 45 15V40L42 58Z',c)+t('M27 12V26M33 11V26M39 14V26M19 48H43',1.6)+p('M22 28H44V34H22Z',M,1.6)+b(31,53,2.4);
+const pis=(c,x='')=>p('M8 18H52V30H32L29 34H26L22 52H11L16 30H8Z',M)+p('M17 32H26L21 51H12Z',c)+t('M12 24H40',1.4,D)+t('M27 31C32 31 32 38 26 38',1.8)+b(45,24,2.4)+x;
+const car=(c,x='')=>p('M4 38L20 28H60V34H34L30 38H22L10 48Z',c)+p('M26 26H61V31H26Z',M)+p('M30 20H44V24H30Z',N)+t('M33 24V26M41 24V26',2)+t('M30 38C32 44 26 45 25 38',1.8)+b(24,32,2.4)+x;
+return{
+asta:c=>r(p('M30 18H34V61H30Z',N)+o(32,13,9,c)+b(32,13,3)+p('M28 24H36V28H28Z',M,1.6)+t('M30 44H34M30 48H34',1.4,G)),
+libro:c=>p('M14 8H48C50 8 51 9 51 11V54H17C15 54 13 53 13 50V11C13 9 13 8 14 8Z',c)+p('M17 49H51V56H17C12 56 12 49 17 49Z',U)+p('M24 17H43V29H24Z',U,1.6)+t('M27 21H40M27 25H36',1.4)+t('M19 8V49',1.8)+b(45,40,2.6),
+balestra:c=>r(p('M29 12H35V60H29Z',c)+l('M8 26C16 12 48 12 56 26',M,3)+t('M8 26L32 36L56 26',1.4)+t('M32 6V36',2.2)+p('M29 4H35L32 0Z',M,1.4)+b(32,42,2.6)),
+arco:c=>l('M20 4C48 14 48 50 20 60',c,4.4)+t('M20 4V60',1.4)+p('M37 25H45V39H37Z',N)+t('M8 32H56',2)+p('M54 28L61 32L54 36Z',M,1.4)+b(41,32,2.4),
+catena:c=>r(man(c,44)+lk(32,38,90)+lk(32,30,0)+lk(32,22,90)+lk(32,14,0)+lk(32,6,90),42),
+cavo:c=>l('M32 14A18 18 0 1 0 50 32A14 14 0 1 0 36 46A9 9 0 1 0 28 34',c,3)+p('M44 46L58 58L54 62L40 50Z',N)+b(50,55,2.2),
+contrappeso:c=>l('M46 54C26 50 50 28 26 24',D,2)+p('M42 48H50V62H42Z',N)+o(20,18,12,c)+t('M13 13C16 9 20 9 22 9',2,U)+b(20,18,3),
+snodo:c=>p('M8 26H12L22 58H16Z',c)+p('M52 26H56L48 58H42Z',c)+lk(15,20,60)+lk(24,13,20)+lk(34,11,0)+lk(44,14,-25)+lk(51,21,-60),
+gancio:c=>lk(32,6,90)+lk(32,14,0)+p('M27 18H37V26H27Z',c)+l('M32 27V36C44 40 40 56 30 55C22 54 20 48 22 44',M,4)+b(32,22,2.2),
+pistola:c=>pis(c),
+revolver:c=>pis(c,o(30,24,7,D)+t('M27 22H33M27 26H33',1.4)),
+segnale:c=>p('M6 14H50V32H30L25 52H13L17 32H6Z',c)+p('M44 11H54V35H44Z',M)+t('M28 33C34 33 33 41 26 40',1.8)+b(14,23,2.6),
+carabina:c=>r(car(c),-18),
+paratia:c=>car(c)+p('M34 10H56V42C50 48 40 48 34 42Z',D)+t('M45 12V44',2,c)+b(45,26,2.8),
+lanciacariche:c=>r(p('M4 24H56V40H4Z',D)+p('M50 20H62V44H50Z',c)+p('M20 40H28V54H18Z',N)+t('M12 24V40M38 24V40',1.8)+b(24,32,3),-18),
+raffio:c=>r(p('M30 16H34V62H30Z',c)+p('M32 1L37 16H27Z',M)+l('M34 18C46 16 48 26 41 29',M,2.6)+b(32,20,2.4)),
+raffiop:c=>r(p('M29.500 18H34.500V63H29.500Z',c)+p('M32 0L39 18H25Z',M)+l('M36 20C50 18 52 30 44 34',M,3)+l('M28 20C14 18 12 30 20 34',M,3)+b(32,22,2.8)),
+mazza:c=>r(p('M29.500 20H34.500V62H29.500Z',W)+p('M14 6H50V24H14Z',M)+p('M14 6H20V24H14Z',c)+p('M44 6H50V24H44Z',c)+p('M29 46H35V60H29Z',c,1.6)+b(32,15,3)),
+ascia:c=>r(p('M29.500 6H34.500V62H29.500Z',W)+p('M34 9C44 8 51 3 53 1C58 12 58 22 53 32C49 27 43 24 34 24Z',c)+t('M52 5C55 13 55 21 52 28',2.2,M)+p('M29 10H22L20 18L29 22Z',M,1.6)+b(32,16,2.4)),
+asciag:c=>'<g transform="translate(3 5) scale(.88)">'+r(p('M29.500 4H34.500V62H29.500Z',W)+p('M34 8C44 8 52 2 55 0C61 12 61 24 55 36C50 28 43 26 34 26Z',c)+p('M30 8C20 8 12 2 9 0C3 12 3 24 9 36C14 28 21 26 30 26Z',c)+t('M54 5C57 14 57 22 54 30M10 5C7 14 7 22 10 30',2.4,M)+b(32,17,3))+'</g>',
+coltello:c=>r(p('M27 38V14C27 8 32 4 37 2V38Z',M)+t('M33 10V34',1.5,D)+p('M22 37H42V41H22Z',N)+p('M28 41H36V60H28Z',c)+b(32,50,2.4)),
+seghetto:c=>r(p('M27 40V8L36 2V8L40 11L36 14L40 18L36 21L40 25L36 28L40 32L36 35V40Z',M)+p('M22 39H42V43H22Z',N)+p('M28 43H36V61H28Z',c)+b(32,51,2.4)),
+bisturi:c=>r(p('M30 24V10L36 2V24Z',M)+p('M28 24H37V60H28Z',c)+t('M31 30H34M31 34H34M31 38H34',1.5)+b(32.500,50,2.4)),
+mannaia:c=>r(p('M22 4H46V36H22Z',M)+o(40,10,2.6,U,1.6)+t('M25 8V33',1.6,D)+p('M22 36H32V60H22Z',c)+b(27,48,2.4),30),
+punteruolo:c=>r(p('M30 34L32 1L34 34Z',c)+p('M24 34H40V42C44 48 40 60 32 60C24 60 20 48 24 42Z',N)+b(32,49,2.6)),
+disco:c=>o(32,32,26,M)+o(32,32,17,c)+o(32,32,6,U)+t('M32 6V12M58 32H52M32 58V52M6 32H12M50 14L46 18M50 50L46 46M14 50L18 46M14 14L18 18',2.4)+b(32,32,2.6),
+bengala:c=>r(p('M27 22H37V61H27Z',c)+p('M27 46H37V52H27Z',U,1.6)+t('M32 18V4M25 16L18 6M39 16L46 6M22 22L12 18M42 22L52 18',2.8,'#e9a90f')+o(32,18,5,'#fff1b0'),28),
+aghi:c=>[-24,0,24].map(a=>r(p('M30.500 20L32 2L33.500 20V44H30.500Z',M,1.5)+p('M29 44H35V58H29Z',c),a+0)).join(''),
+guanto:gu,
+pugno:c=>p('M14 24C14 17 21 17 22 20C22 13 31 13 32 18C33 13 41 14 41 20C43 16 51 18 50 26V38C50 47 44 50 42 52V60H22V52C16 48 14 42 14 36Z','#e9bd98')+t('M22 20V32M32 18V32M41 20V32M14 36C22 33 32 35 34 40',1.8),
+pinza:c=>p('M18 34C6 26 8 8 24 4C18 14 22 22 30 28Z',c)+p('M46 34C58 26 56 8 40 4C46 14 42 22 34 28Z',c)+o(32,33,8,M)+p('M27 40H37V60H27Z',N)+b(32,33,3),
+fasce:c=>p('M16 20C16 10 48 10 48 20V48C48 56 16 56 16 48Z','#e8e2d4')+t('M16 28L48 20M16 36L48 28M16 44L48 36M20 52L48 44',2)+p('M44 44L58 52L54 60L40 50Z','#e8e2d4')+t('M44 53L54 58',2,c),
+bottiglia:c=>r(p('M27 4H37V18C44 22 44 28 44 32V60H20V32C20 28 20 22 27 18Z',c)+p('M20 36H44V50H20Z',U,1.6)+t('M25 41H39M25 45H34',1.5),28),
+chiave:c=>r(p('M28 22V60H36V22C44 18 44 8 38 3V13H26V3C20 8 20 18 28 22Z',M)+p('M28 42H36V60H28Z',c)+o(32,54,1.8,U,1.2)),
+scudo:c=>sc(c,b(32,30,4)),
+scudi:c=>`<g transform="translate(-8 2) scale(.8) rotate(-8 32 32)">${sc(c,b(32,30,4))}</g><g transform="translate(20 8) scale(.8) rotate(8 32 32)">${sc(c,b(32,30,4))}</g>`,
+muro:c=>p('M12 4H52V60H12Z',D)+p('M18 10H46V22H18Z','#cfe3f6')+p('M18 28H46V54H18Z',c)+t('M32 28V54',2.4,M)+b(32,41,4),
+lamal:c=>r(p('M29 44C28 28 30 12 38 1C40 16 38 30 35 44Z',M)+t('M33 40C32 28 34 16 37 8',1.4,D)+p('M23 43H41V47H23Z',c)+man(c,47)+b(32,45,2.4)),
+lamac:c=>r(lama(5,14,c)),
+lamap:c=>r(lama(8,0,c,9)),
+lamas:c=>r(p('M30.500 44L32 0L33.500 44Z',M)+l('M24 46C24 38 40 38 40 46C40 54 36 56 34 57',c,2.4)+man(c,46)+b(32,45,2.4)),
+gilet:c=>p('M20 8L14 14C17 24 16 28 13 32V56H51V32C48 28 47 24 50 14L44 8L32 24Z',c)+t('M32 24V56',2)+p('M18 40H28V49H18Z',M,1.6)+p('M36 40H46V49H36Z',M,1.6)+b(32,32,2.2)+b(32,40,2.2),
+tenuta:c=>veste(c,54,p('M17 38H47V43H17Z',N,1.6)+b(32,40.500,2.4)),
+soprabito:c=>p('M22 6L12 12L5 34L13 37L17 26L13 60H51L47 26L51 37L59 34L52 12L42 6L32 13Z',c)+t('M32 13V60M22 6L32 24L42 6M20 42H27M37 42H44',1.8)+b(28.500,30,2)+b(28.500,38,2),
+corpetto:c=>corp(c),
+corazza:c=>corp(c,p('M15 20C6 16 4 24 6 31L16 30Z',c)+p('M49 20C58 16 60 24 58 31L48 30Z',c)),
+corazzap:c=>corp(c,p('M16 22C2 12 0 26 3 36L16 34Z',c)+p('M48 22C62 12 64 26 61 36L48 34Z',c)+p('M22 2H42V13H22Z',D)+t('M26 8H38',2.4,c)),
+protezioni:c=>[0,30].map(x=>`<g transform="translate(${x} 0)">`+p('M5 12H29V18H5ZM5 44H29V50H5Z',N)+p('M6 16C6 8 28 8 28 16V46C28 56 6 56 6 46Z',D)+p('M9 24C9 14 25 14 25 24V36C25 46 9 46 9 36Z',c)+b(17,30,3)+'</g>').join(''),
+distintivo:c=>p('M32 4L54 12V32C54 46 44 54 32 60C20 54 10 46 10 32V12Z',M)+p('M32 12L47 18V32C47 41 40 47 32 51C24 47 17 41 17 32V18Z',c)+b(32,30,5),
+anello:c=>`<circle cx="32" cy="38" r="18" fill="none" stroke="${K}" stroke-width="12"/><circle cx="32" cy="38" r="18" fill="none" stroke="${M}" stroke-width="8"/>`+p('M16 10H48V28H16Z',M)+p('M21 14H43V24H21Z',c)+b(32,19,3),
+stivale:c=>p('M18 4H40V34C46 38 58 40 58 50V56H18Z',c)+p('M16 54H60V61H16Z',N)+t('M30 14H40M30 21H40M30 28H40',2.4,M)+b(24,46,2.4),
+maschera:c=>p('M10 14C24 6 40 6 54 14V32C54 48 42 58 32 58C22 58 10 48 10 32Z',N)+p('M16 20C26 16 38 16 48 20V31C38 28 26 28 16 31Z',c)+o(22,44,5.500,M)+o(42,44,5.500,M)+t('M29 48H35M29 52H35',2,M),
+berretto:c=>p('M8 28C10 12 54 12 56 28C50 34 14 34 8 28Z',c)+p('M12 32H52V40H12Z',N)+p('M12 40H52C56 48 44 52 32 52C20 52 8 48 12 40Z',D)+b(32,35,4),
+casco:c=>p('M8 40C8 4 56 4 56 40Z',c)+p('M4 38H60V45H4Z',D)+p('M20 24H44V38H20Z','#cfe3f6')+t('M32 26V36M27 31H37',1.8)+t('M14 45C16 56 24 58 28 58',2.6),
+cintura:c=>p('M2 26H62V40H2Z',c)+p('M23 21H41V45H23Z',G)+p('M28 27H36V39H28Z',N)+p('M6 30H16V46H6Z',N)+p('M48 30H58V46H48Z',N),
+medic:c=>p('M22 16V8H42V16',U)+p('M6 16H58V54H6Z',U)+p('M27 23H37V30H44V40H37V47H27V40H20V30H27Z','#d23b3b')+b(12,22,2)+b(52,22,2),
+fiala:c=>r(p('M25 12H39V52C39 60 25 60 25 52Z','#eaf4ff')+p('M25 28H39V52C39 60 25 60 25 52Z',c)+p('M23 4H41V13H23Z',N)+t('M29 34V48',2.2,U),28),
+iniettore:c=>r(p('M25 16H39V48H25Z',c)+p('M22 10H42V16H22Z',N)+p('M29 2H35V10H29Z',M)+p('M28 48H36V54H28Z',M)+t('M32 54V63',2.2)+p('M29 22H35V38H29Z',U,1.5)+t('M29 27H32M29 32H32',1.3)),
+carica:c=>o(32,36,22,N)+p('M12 31H52V41H12Z',c)+p('M27 6H37V15H27Z',M)+t('M37 9C46 8 48 14 46 18',2.4)+[['#d8502a',20],['#e9b80f',28],['#5fb0e6',36],['#549f49',44]].map(a=>o(a[1],36,2.8,a[0],1.2)).join(''),
+rifugio:c=>p('M4 54L32 10L60 54Z',c)+p('M32 10L22 54H42Z',N)+p('M32 24L27 54H37Z','#fff1b0',1.6)+t('M32 10V4M2 54H62',2.4)}})();
+const GLIFI=[[/Assorb/,'M-4 0H4M0 -4L-4 0L0 4'],[/Multi|multi/,'M-4 -3L-1 0L-4 3M1 -3L4 0L1 3'],[/recuper/,'M0 -4V4M-4 0H4'],[/diventa/,'M-4 -2L0 3L4 -2'],[/Immune/,'M-3 0V4H3V0ZM-2 0V-2C-2 -5 2 -5 2 -2V0'],[/ignorano|Colpisce la/,'M-4 4L4 -4M0 -4H4V0'],[/Precisione/,'M-3 0A3 3 0 1 0 3 0A3 3 0 1 0 -3 0M0 -5V5M-5 0H5'],[/Magia|incantesim/,'M0 -5L1 -1L5 0L1 1L0 5L-1 1L-5 0L-1 -1Z'],[/Resistenza/,'M-4 -3H4M-4 0H4M-4 3H4'],[/\+\d alla Difesa/,'M-4 -4H4V0C4 3 0 5 0 5C0 5 -4 3 -4 0Z'],[/extra/,'M0 4V-4M-3 -1L0 -4L3 -1']];
+const figura=(i,c,e)=>{const f=FORME[Object.hasOwn(FORME,i)?i:'distintivo'](TINTE[Object.hasOwn(TINTE,c||'')?c||'':'']);let g='';if(e!=null){const x=GLIFI.find(y=>y[0].test(e));if(x)g=`<g transform="translate(66 66)"><circle r="9.500" fill="#1b3da6" stroke="#fff" stroke-width="2"/><path d="${x[1]}" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></g>`}
+  return `<svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><rect width="80" height="80" rx="14" fill="#dbe7fb"/><g transform="translate(9 9) scale(.97)">${f}</g>${g}</svg>`};
+const FIG={'Asta conduttrice':'asta','Registro conduttore':'libro','Balestra lanciacavi':'balestra','Arco compatto':'arco','Catena da traino':'catena','Pistola d’ordinanza':'pistola','Raffio leggero':'raffio','Raffio pesante':'raffiop','Mazza da demolizione':'mazza','Ascia antincendio':'ascia fuoco','Ascia da sfondamento':'asciag','Coltello di servizio':'coltello','Dischi da taglio':'disco','Oggetto di fortuna, lanciato':'bottiglia veleno','Oggetto di fortuna, in mano':'chiave','Mani nude':'pugno','Guanti rinforzati':'guanto','Scudi accoppiati':'scudi','Lama lunga':'lamal','Lama corta':'lamac','Lama pesante':'lamap','Lama sottile':'lamas','Protezioni leggere':'protezioni','Gilet schermato':'gilet','Tenuta da contatto':'tenuta','Soprabito schermato':'soprabito','Corpetto a piastre':'corpetto','Corazza d’intervento':'corazza','Corazza schermata':'corazza ombra','Corazza pesante':'corazzap','Scudo d’ordinanza':'scudo','Scudo schermato':'scudo ombra','Medicazione rapida':'medic','Fiala di ripresa':'fiala','Stabilizzante':'iniettore veleno','Carica elementale':'carica','Rifugio da campo':'rifugio veleno'};
+/* archivio: gruppo, nome, dati, effetto, costo [risorsa, quantità, per bersaglio] */
+const A=[];
+const met=(t,g,righe)=>{for(const x of righe)A.push({t,g,n:x[0],m:x[1],e:x[2],c:x[3]})};
+met('Azioni','Le azioni del turno',[
+['Attacco','Test di Precisione contro la Difesa','Colpisci con un’arma equipaggiata. Il danno è il dado più alto (TM) più il valore dell’arma. Con due armi della stessa Categoria puoi attaccare due volte, ma TM vale 0.'],
+['Guardia','Fino al tuo prossimo turno','Resistenza a tutti i danni e +2 ai Test Contrapposti. Puoi coprire un’altra creatura: non può essere bersagliata da attacchi in mischia. Una sola volta per turno.'],
+['Incantesimo','Spendi Punti Mente','Lanci un incantesimo che conosci. Se è offensivo serve un Test di Magia contro la Difesa Magica di ogni bersaglio.'],
+['Inventario','Spendi Punti Inventario','Prendi un oggetto dalle scorte e lo usi subito, su di te o su un’altra creatura.'],
+['Intralcio','Test con difficoltà 10','Fingi, distrai, provochi. Se riesci, il bersaglio diventa Confuso, Debole, Lento o Scosso.'],
+['Obiettivo','Test, spesso contro un Orologio','Ti avvicini a uno scopo: trattare, fuggire, fermare un meccanismo. Riempi 1 sezione, 2 se superi di 3, 3 se superi di 6.'],
+['Studio','Test Aperto, di solito INT + INT','Scopri qualcosa su una creatura, un oggetto o un luogo. 7: un indizio. 10: una risposta completa. 13: anche un dettaglio. 16: tutto.'],
+['Equipaggiamento','Un’azione','Cambi gli oggetti equipaggiati con quelli dello zaino. L’armatura è esclusa.'],
+['Abilità','Un’azione','Attivi un’Abilità che lo richiede.'],
+['Gioco di squadra','Se non hai ancora agito nel round','Aiuti il Test di un compagno. Riesce in automatico, ma consuma il tuo turno.']]);
+met('Regole','Creare un agente',[
+['1. Chi è','Modulo a pagina 7 dell’opuscolo','Una frase che lo descrive, un solo sentimento che lo guida e il luogo da cui viene. Sono Identità, Tema e Origine.'],
+['2. Specialità','5 livelli, in due o tre specialità','Ogni livello dà un’Abilità di quella specialità. Alcune si possono prendere più volte.'],
+['3. Caratteristiche','Scegli un profilo e distribuisci i dadi','Tuttofare: d8, d8, d8, d8. Nella media: d10, d8, d8, d6. Specializzato: d10, d10, d6, d6.'],
+['4. Punti massimi','Da scrivere in Dati','Punti Vita: 5 + cinque volte il dado di VIG. Punti Mente: 5 + cinque volte il dado di VOL. Inventario: 6. Aggiungi i bonus delle specialità.'],
+['5. Equipaggiamento','500 zenit','Scegli da Armi e Difese. I modelli marziali richiedono una specialità che li permetta.'],
+['6. Difese','Da scrivere in Dati','Con un’armatura marziale, la sua Difesa va in Difesa fissa. Gli altri bonus vanno nelle due voci Bonus. Riporta anche l’Iniziativa.'],
+['7. Ultimi valori','3 Punti Fabula','In Zenit scrivi quanto è avanzato dai 500, più 2d6 × 10.'],
+['8. L’oggetto personale','Domande a pagina 8 dell’opuscolo','Una cosa senza utilità, legata a un ricordo vero. Una sola.']]);
+met('Regole','Forme nuove',[['Da un reperto','Nessun costo','Accosta il reperto alla custodia: ne apprende la forma. Poi il reperto torna al suo quartiere.'],['Dalla torre','Al prezzo indicato, in zenit','La torre può imprimere una forma che ha già registrato.'],['Residui e coaguli','Dal laboratorio della torre','I residui delle creature pagano o riducono il costo di un Progetto. Un coagulo può essere l’ingrediente speciale delle invenzioni di potenza media o superiore. Decide il Direttore.']]);
+met('Regole','Punti Fabula',[
+['Invocare un Tratto','1 Punto Fabula','Ritiri uno o entrambi i dadi di un Test. Non dopo un fallimento critico.',['fab',1]],
+['Invocare un Legame','1 Punto Fabula','Sommi la forza del Legame al risultato. Una volta per Test.',['fab',1]],
+['Alterare la storia','1 Punto Fabula','Aggiungi o cambi un dettaglio della scena. Se riguarda qualcosa già stabilito, serve il permesso del Direttore.',['fab',1]]]);
+met('Regole','Ottenere Punti Fabula',[['Inizio sessione','+1','Solo se non ne hai.'],['Entra in scena un Cattivo','+1',''],['Fallimento critico','+1','In un tuo Test.'],['Resa','+2','Se ti arrendi a 0 Punti Vita.']]);
+met('Regole','Fine sessione',[['Esperienza','5 punti a testa','Più i Punti Ultima spesi dai Cattivi, più i Punti Fabula spesi dal gruppo divisi per il numero di personaggi. Con 10 o più ne spendi 10 e sali di un livello.']]);
+met('Regole','Status',Object.entries(ST).map(([n,c])=>[n,c.join(' e '),'Riduce di una taglia '+(c.length>1?'i dadi indicati':'il dado indicato')+', mai sotto il d6.']));
+met('Regole','Affinità ai danni',[['Vulnerabile','Danno doppio',''],['Resistente','Danno dimezzato',''],['Immune','Nessun danno',''],['Assorbe','Recupera Punti Vita pari al danno','']]);
+met('Regole','Opportunità, dopo un successo critico',[
+['Afflizione','','Una creatura diventa Confusa, Debole, Lenta o Scossa.'],['Vantaggio','','+4 al prossimo Test, tuo o di un alleato.'],['Progresso','','Riempi o svuoti 2 sezioni di un Orologio.'],['Scansione','','Scopri una Vulnerabilità o un Tratto di una creatura che vedi.'],['Legame','','Crei un Legame o aggiungi un sentimento a uno che hai.'],['Favore','','Ottieni l’appoggio o l’ammirazione di qualcuno.'],['Informazione','','Noti un indizio utile.'],['Rivelazione','','Scopri obiettivi e motivazioni di una creatura.'],['Passo Falso','','Una creatura dice qualcosa di compromettente.'],['Oggetto Perso','','Un oggetto viene distrutto, perso o rubato.'],['Colpo di Scena','','Qualcuno o qualcosa compare all’improvviso.']]);
+met('Oggetti','Medicali e utilità',[
+['Rimedio','3 Punti Inventario','Una creatura recupera 50 Punti Vita.',['pi',3]],['Elisir','3 Punti Inventario','Una creatura recupera 50 Punti Mente.',['pi',3]],['Tonico','2 Punti Inventario','Una creatura guarisce da uno status.',['pi',2]],
+['Scheggia Elementale','2 Punti Inventario','Una creatura subisce 10 danni da aria, fulmine, fuoco, ghiaccio o terra, a scelta.',['pi',2]],['Tenda Magica','4 Punti Inventario','La squadra può riposare anche lontano dalla torre e dalle zone abitate.',['pi',4]]]);
+for(const[c,l]of Object.entries({"Furia": [["Adrenalina", "Grado massimo 5", "In Crisi infliggi 2 danni extra per grado, con qualsiasi mezzo."], ["Frenesia", "Grado unico", "Con flagelli, armi da lancio, pugnali e armi da rissa, due dadi uguali sono sempre un successo critico, tranne il doppio 1."], ["Provocazione", "Grado massimo 5", "Un’azione e 5 PM: Test Contrapposto di VIG + VOL, +1 per grado. Se riesci, il bersaglio diventa Furente e deve prendersela con te."], ["Sopportazione", "Grado massimo 5", "Se usi Guardia senza coprire nessuno, recuperi PV pari al grado per la forza del tuo Legame più alto. VIG o VOL sale di una taglia fino alla fine del tuo prossimo turno."], ["Spirito Indomabile", "Grado massimo 4", "Quando spendi Punti Fabula, in più recuperi 5 PV per grado, oppure 5 PM per grado, oppure guarisci da uno status."]], "Guardiano": [["Doppio Scudo", "Grado unico", "Puoi impugnare due scudi, sommarne i bonus e usarli insieme come arma da rissa: VIG + VIG, TM + 5, più il grado di Maestria Difensiva."], ["Fortezza", "Grado massimo 5", "+3 Punti Vita massimi per grado."], ["Guardia del Corpo", "Grado unico", "Quando usi Guardia e copri qualcuno, anche lui ottiene Resistenza a tutti i danni fino al tuo prossimo turno."], ["Maestria Difensiva", "Grado massimo 5", "Con armatura o scudo marziale, ogni danno che subisci si riduce di 1 per grado."], ["Protezione", "Grado unico", "Prendi il posto di chi sta per subire un attacco, un incantesimo o un altro pericolo. In battaglia, una volta fino al tuo prossimo turno."]], "Maestro d’Armi": [["Breccia", "Grado massimo 3", "Un’azione e 5 PM: attacco in mischia che non fa danni. Distruggi lo scudo o l’armatura del bersaglio, oppure fino al tuo prossimo turno subisce 2 danni extra per grado da ogni fonte."], ["Contrattacco", "Grado unico", "Se un nemico ti attacca in mischia e il risultato del suo Test è pari, lo attacchi subito gratis. TM vale 0."], ["Maestria con Armi da Mischia", "Grado massimo 4", "+1 per grado ai Test di Precisione in mischia."], ["Spezzaossa", "Grado massimo 4", "Un colpo in mischia a segno può rinunciare ai danni: chi è colpito diventa Confuso o Debole, oppure perde 10 PM per grado."], ["Tempesta di Lame", "Grado unico", "Attaccando in mischia spendi 10 PM: colpisci due bersagli, o uno in più se l’attacco era già multi. Massimo tre."]], "Arcanista": [["Arcanismo Rituale", "Grado unico", "Esegui Rituali legati ai domini dei tuoi Arcana, con VOL + VOL."], ["Arcanum di Emergenza", "Grado massimo 6", "In Crisi, evocare un Arcanum costa 5 PM in meno per grado."], ["Cerchio Arcano", "Grado massimo 4", "Se nel tuo turno congedi un Arcanum evocato in un turno precedente e hai un’arma arcana, lanci subito un incantesimo da non più di 5 PM per grado, pagandone il costo."], ["Rigenerazione Arcana", "Grado massimo 2", "Quando evochi un Arcanum recuperi 5 PV per grado."], ["Vincola ed Evoca", "Grado unico", "Un’azione e 40 PM: evochi un Arcanum vincolato e ti fondi con lui. Se la scegli ora, parti con un Arcanum."]], "Entropista": [["Assorbimente", "Grado massimo 5", "Dopo aver subito danni recuperi 2 PM per grado."], ["Entropismo Rituale", "Grado unico", "Esegui Rituali di Entropismo, con INT + VOL."], ["Magia Entropica", "Grado massimo 10", "Ogni grado insegna un incantesimo da Entropista."], ["Rubatempo", "Grado massimo 4", "Un’azione e fino a 5 PM per grado. Ogni 5 PM scegli un effetto diverso: rendere Lento qualcuno, guarirlo da Lento, fargli cambiare equipaggiamento, o far agire un alleato subito dopo di te."], ["Settebello", "Grado unico", "Hai un numero fortunato, che a inizio sessione è 7. Una volta per scena lo sostituisci a un dado del tuo Test: il numero tolto diventa quello nuovo."]], "Lama Oscura": [["Agonia", "Grado massimo 5", "Dopo aver ferito qualcuno con cui hai un Legame, recuperi 2 PV e 2 PM per grado."], ["Cuore di Tenebra", "Grado unico", "Una volta per scena, quando vai in Crisi, puoi creare un Legame di odio con una creatura che vedi e con cui non ne hai."], ["Fendente Oscuro", "Grado massimo 5", "Un’azione: tira il dado di VIG e perdi altrettanti PV. Se non arrivi a 0 attacchi gratis, con danni extra pari a quel numero più il grado, tutti da ombra."], ["Lezione Dolorosa", "Grado massimo 3", "Quando qualcuno ti toglie PV puoi usare subito Studio su di lui, con +1 per grado."], ["Sangue Nero", "Grado unico", "In Crisi hai Resistenza ai danni da ombra e veleno."]], "Chimerista": [["Chimerismo Rituale", "Grado unico", "Esegui Rituali di Chimerismo, con INT + VOL o VIG + VOL, da scegliere ora."], ["Divorare", "Grado massimo 5", "Se ferisci con un incantesimo e hai un’arma arcana, un flagello o un pugnale, recuperi 2 PM per grado."], ["Magimimesi", "Grado massimo 10", "Quando vedi una bestia, un mostro o una pianta lanciare un incantesimo puoi impararlo. Ne ricordi due, più uno per grado. Li lanci con INT + VOL o VIG + VOL, da scegliere ora."], ["Patogenesi", "Grado unico", "I tuoi incantesimi da Chimerista rendono Avvelenate le creature della stessa Specie da cui li hai imparati."], ["Voce Ferale", "Grado unico", "Parli con bestie, mostri e piante."]], "Elementalista": [["Artiglieria Magica", "Grado massimo 3", "Con un’arma arcana, +1 per grado ai Test di Magia degli incantesimi offensivi su due o più bersagli."], ["Cataclisma", "Grado massimo 3", "Con un’arma arcana, su un incantesimo istantaneo puoi spendere fino a 10 PM in più per grado: 5 danni extra ogni 10 PM."], ["Elementalismo Rituale", "Grado unico", "Esegui Rituali di Elementalismo, con INT + VOL."], ["Incantalame", "Grado massimo 4", "Un incantesimo offensivo su un solo bersaglio, da non più di 10 PM per grado, può usare i dadi di un’arma che impugni: arco, flagello, lancia, pugnale, da rissa o spada."], ["Magia Elementale", "Grado massimo 10", "Ogni grado insegna un incantesimo da Elementalista."]], "Spiritista": [["Magia di Supporto", "Grado unico", "Con un’arma arcana, se un tuo incantesimo tocca due o più alleati, uno con cui hai un Legame somma la forza del Legame al suo prossimo Test nella scena."], ["Magia Spirituale", "Grado massimo 10", "Ogni grado insegna un incantesimo da Spiritista."], ["Potere Curativo", "Grado massimo 2", "Con un’arma arcana, gli alleati toccati da un tuo incantesimo recuperano PV pari al grado per il numero dei tuoi Legami."], ["Spiritismo Rituale", "Grado unico", "Esegui Rituali di Spiritismo, con INT + VOL."], ["Vismagus", "Grado unico", "Se non hai abbastanza PM per un incantesimo, puoi pagarlo per intero in PV, al doppio del costo. Non puoi scendere a 0, e quell’incantesimo non ti cura."]], "Artefice": [["Formula Segreta", "Grado massimo 5", "Le pozioni e le magisfere che crei curano 1 punto in più per grado. Con le cariche elementali, infliggono 1 danno in più per grado."], ["Oggetto di Emergenza", "Grado unico", "Una volta per battaglia, se sei in Crisi, hai un’azione Inventario in più nel tuo turno."], ["Pioggia di Pozioni", "Grado massimo 2", "Una pozione che cura una sola creatura può servirne un’altra per grado, ma ognuna recupera la metà."], ["Tecnologie", "Grado massimo 5", "Scegli Alchimia, Infusioni o Magitech, livello base. A ogni grado in più, una tecnologia nuova oppure il livello successivo di una che hai."], ["Visionario", "Grado massimo 5", "Nei Progetti, 100 zenit di materiali gratis per grado e 1 progresso in più al giorno per grado."]], "Sapiente": [["Concentrazione", "Grado massimo 5", "+1 per grado ai Test Aperti di INT + INT e +3 Punti Mente massimi per grado."], ["Intuizione Fulminea", "Grado massimo 3", "Se esaminando qualcosa ottieni 13 o più, puoi fare al Direttore una domanda per grado e avere risposte vere, subito o più tardi. Una volta per soggetto."], ["Memoria Allenata", "Grado unico", "Ricordi alla perfezione ogni scena degli ultimi sette giorni e puoi tornarci con la mente per esaminarla."], ["Sapere è Potere", "Grado unico", "In un Test di Precisione puoi sostituire uno dei due dadi con INT."], ["Valutazione Rapida", "Grado massimo 6", "A inizio battaglia spendi fino a 5 PM per grado. Ogni 5 PM scopri un Tratto di una creatura che vedi, o come reagisce a un tipo di danno."]], "Viandante": [["Cacciatesori", "Grado massimo 2", "In viaggio è più facile fare una scoperta: basta un risultato pari o inferiore al grado + 1."], ["Chiacchiere da Taverna", "Grado massimo 3", "Quando riposi in una locanda, una domanda per grado al Direttore sul posto e su chi ci vive."], ["Compagno Fedele", "Grado massimo 5", "Crei con il Direttore un compagno: bestia, costrutto, elementale o pianta. Agisce al posto tuo quando gli cedi l’azione. PV: grado per il suo dado di VIG, più metà del tuo livello. +1 per grado ai suoi Test di Precisione e Magia."], ["Giramondo", "Grado unico", "Il dado dei tiri di viaggio scende di una taglia, fino al d6."], ["Intraprendente", "Grado massimo 4", "Dopo ogni tiro di viaggio ricarichi 1 PI per grado."]], "Incursore": [["Alta Velocità", "Grado massimo 3", "A inizio battaglia spendi 10 PM: prima di tutti fai un Attacco, un Intralcio o un Obiettivo, con +1 per grado."], ["Ci Si Vede!", "Grado unico", "Un’azione e 1 Punto Fabula: sparisci e ricompari in un’altra scena, dove si trova un compagno."], ["Colpo Basso", "Grado massimo 5", "Se attacchi un solo bersaglio che ha già qualche status, danni extra pari al grado più il numero dei suoi status."], ["Rubaspirito", "Grado massimo 5", "Un’azione: DES + VOL, +1 per grado, contro la Difesa Magica. Da un nemico comune ricarichi 1 PI per grado, da uno potente ottieni un tesoro. Una volta per bersaglio."], ["Schivata", "Grado massimo 3", "Senza armature né scudi marziali, +1 alla Difesa per grado."]], "Oratore": [["Alleato Inaspettato", "Grado unico", "Un’azione e 1 Punto Fabula: una creatura non ostile che ti capisce è disposta ad aiutarti, finché resti gentile e ragionevole."], ["Condanna", "Grado massimo 4", "Un’azione e 5 PM: Test Contrapposto di INT + VOL, +1 per grado. Se riesci, il bersaglio perde 10 PM per grado e diventa Confuso o Scosso."], ["Incoraggiamento", "Grado massimo 6", "In battaglia, un’azione e 5 PM: un compagno recupera 5 PV per grado e un suo dado sale di una taglia fino al tuo prossimo turno."], ["Mi Fido di Te", "Grado massimo 2", "Dopo il Test di un compagno spendi 1 Punto Fabula e invochi un Tratto o un Legame suo. Se hai un Legame con lui, recupera 10 PM per grado."], ["Persuasione", "Grado massimo 2", "Se agisci su un Orologio con parole, fascino o inganno e riesci, spendi fino a 20 PM per grado: una sezione in più ogni 20 PM."]], "Tiratore": [["Colpo di Avvertimento", "Grado massimo 4", "Un colpo a distanza a segno può rinunciare ai danni: chi è colpito diventa Lento o Scosso, oppure perde 10 PM per grado."], ["Fuoco Incrociato", "Grado unico", "Con un’arma a distanza, annulli l’attacco a distanza di qualcuno spendendo PM pari al risultato del suo Test. Non vale contro un successo critico."], ["Maestria con Armi a Distanza", "Grado massimo 4", "+1 per grado ai Test di Precisione a distanza."], ["Occhio di Falco", "Grado massimo 5", "Se usi Guardia senza coprire nessuno: 2 danni extra per grado al prossimo attacco a distanza della scena, oppure un attacco gratuito con arco o arma da fuoco, con TM 0."], ["Raffica", "Grado unico", "Attaccando a distanza spendi 10 PM: colpisci due bersagli, o uno in più se l’attacco era già multi. Massimo tre."]]}))met('Abilità',c,l);
+met('Magie','Arcana',[["Arcanum: Cancello", "Domini: spazio, viaggio, vuoto", "Fusione: Resistenza all’ombra, +1 alla Difesa Magica. Congedo: Porti te e fino a cinque persone in un luogo già visitato, entro un giorno di viaggio. Oppure 30 danni da ombra a chi vuoi.", ["pm", 40]], ["Arcanum: Cielo", "Domini: nebbia, pioggia, tempeste", "Fusione: Resistenza ad aria e fulmine. Con un’azione prevedi il meteo di domani. Congedo: 30 danni da fulmine a chi vuoi.", ["pm", 40]], ["Arcanum: Forgia", "Domini: calore, fuoco, metallo", "Fusione: Resistenza al fuoco. I tuoi danni da fuoco ignorano le Resistenze. Congedo: Crei un’arma, un’armatura o uno scudo comune: le armi fanno danni da fuoco. Oppure 30 danni da fuoco a chi vuoi.", ["pm", 40]], ["Arcanum: Gelo", "Domini: freddo, ghiaccio, silenzio", "Fusione: Resistenza al ghiaccio, immune a Furente. I tuoi danni da ghiaccio ignorano le Resistenze. Congedo: 30 danni da ghiaccio a chi vuoi.", ["pm", 40]], ["Arcanum: Grimorio", "Domini: comprensione, conoscenza, rivelazione", "Fusione: Capisci ogni lingua. INT sale di una taglia. Congedo: Una domanda al Direttore, che risponde il vero. Una volta al giorno.", ["pm", 40]], ["Arcanum: Quercia", "Domini: piante, terra, veleno", "Fusione: Resistenza a terra e veleno, immune ad Avvelenato. Quando recuperi PV, 5 in più. Congedo: Chi vuoi guarisce da Avvelenato e recupera 40 PV. 50 dal livello 20, 60 dal livello 40.", ["pm", 40]], ["Arcanum: Ruota", "Domini: destino, tempo, velocità", "Fusione: Immune a Lento, +1 alla Difesa. Congedo: Chi vuoi diventa Lento e ha un’azione in meno nel prossimo turno.", ["pm", 40]], ["Arcanum: Spada", "Domini: conquista, eroismo, comando", "Fusione: I tuoi attacchi fanno 5 danni extra e ignorano ogni Affinità. Congedo: Nessuno. Un attacco può colpire quanti bersagli vuoi, ma poi l’Arcanum si congeda.", ["pm", 40]], ["Arcanum: Torre", "Domini: giudizio, protezione, sacrificio", "Fusione: Scegli tra aria, fulmine, fuoco, ghiaccio, ombra e terra: i tuoi alleati hanno Resistenza, tu no. Congedo: 30 danni da luce a chi vuoi.", ["pm", 40]]]);
+const uno='una creatura',tre='fino a tre creature',off='Offensivo, INT + VOL. ';
+met('Magie','Elementalista',[
+['Arma Elementale','Un’arma, per la scena','L’arma infligge danni da aria, fulmine, fuoco, ghiaccio o terra. Se è la tua, attacchi subito gratis.',['pm',10]],
+['Colpo in Picchiata','Su di te','Attacco gratuito in mischia, valido anche contro chi vola, che puoi far atterrare. Con lancia o arma da rissa, 5 danni extra.',['pm',10]],
+['Fulgur',off+tre,'TM + 15 danni da fulmine. Opportunità: Confuso.',['pm',10,1]],['Glacies',off+tre,'TM + 15 danni da ghiaccio. Opportunità: Lento.',['pm',10,1]],['Ignis',off+tre,'TM + 15 danni da fuoco. Opportunità: Scosso.',['pm',10,1]],
+['Terra',off+tre,'TM + 15 danni da terra, non contro chi è in aria. Opportunità: un’azione in meno nel prossimo turno.',['pm',10,1]],['Ventus',off+tre,'TM + 15 danni da aria. Opportunità: chi vola atterra.',['pm',10,1]],
+['Iceberg',off+uno,'TM + 25 danni da ghiaccio. Ignora le Resistenze.',['pm',20]],['Saetta',off+uno,'TM + 25 danni da fulmine. Ignora le Resistenze.',['pm',20]],['Vampata',off+uno,'TM + 25 danni da fuoco. Ignora le Resistenze.',['pm',20]],
+['Velo Elementale',tre+', per la scena','Resistenza a un tipo di danno a scelta tra aria, fulmine, fuoco, ghiaccio e terra.',['pm',5,1]],['Vortice','Su di te, per la scena','+2 alla Difesa contro gli attacchi a distanza.',['pm',10]]]);
+met('Magie','Entropista',[
+['Accelerazione',uno+', per la scena','Un’azione in più a ogni turno. Finisce dopo due azioni aggiuntive.',['pm',20]],['Anomalia',off+uno+', per la scena','La prima volta che subisce un danno che Assorbe o a cui è Immune, diventa invece Vulnerabile. Poi finisce.',['pm',20]],
+['Antimagia',uno,'Annulla gli incantesimi con durata «scena» attivi sul bersaglio.',['pm',10]],['Arma Oscura','Un’arma, per la scena','L’arma infligge danni da ombra. Se è la tua, attacchi subito gratis.',['pm',10]],
+['Divinazione','Su di te, per la scena','Obblighi una creatura che vedi a ripetere un Test. Finisce dopo due volte.',['pm',5]],['Furto Spirituale',off+uno,'Perde TM + 15 Punti Mente. Tu ne recuperi la metà.',['pm',5]],['Furto Vitale',off+uno,'TM + 15 danni da ombra. Recuperi Punti Vita pari alla metà.',['pm',10]],
+['Omega',off+uno,'Perde Punti Vita pari a 20 più metà del suo livello.',['pm',20]],['Riflesso',uno+', per la scena','Il primo incantesimo offensivo lanciato sul bersaglio torna a chi lo ha lanciato.',['pm',10]],
+['Scommessa','Fino a 20 Punti Mente','Tiri il dado di Volontà una volta ogni 10 Punti Mente e ne scegli uno. 1: perdi metà dei tuoi PV e PM. 2-3: tutti Avvelenati. 4-6: tutti Lenti. 7-8: fino a tre creature recuperano 50 PV e guariscono dagli status. 9 o più: 30 danni a chi vuoi, di tipo casuale.',['pm',10,2]],
+['Stop',off+uno,'Un’azione in meno nel suo prossimo turno.',['pm',10]],['Umbra',off+tre,'TM + 15 danni da ombra. Opportunità: Debole.',['pm',10,1]]]);
+met('Magie','Spiritista',[
+['Allucinazione',off+tre,'Confuso oppure Scosso, a scelta.',['pm',5,1]],['Arma Spirituale','Un’arma, per la scena','L’arma infligge danni da luce. Se è la tua, attacchi subito gratis.',['pm',10]],['Aura',tre+', per la scena','La Difesa Magica vale 12, se è più bassa.',['pm',5,1]],['Barriera',tre+', per la scena','La Difesa vale 12, se è più bassa.',['pm',5,1]],
+['Collera',off+uno,'Furente. Nel prossimo turno non può usare Guardia né Incantesimo.',['pm',10]],['Guarigione',tre,'Recuperano 40 Punti Vita ciascuna. 50 dal livello 20, 60 dal livello 40.',['pm',10,1]],['Lux',off+tre,'TM + 15 danni da luce. Opportunità: Confuso.',['pm',10,1]],
+['Pietà',uno+', per la scena','La prima volta che scenderebbe a 0 Punti Vita, resta a 1.',['pm',20]],['Purificazione',tre,'Guariscono da tutti gli status.',['pm',5,1]],['Rinforzo',tre+', per la scena','Immuni a uno status a scelta.',['pm',5,1]],
+['Risveglio',uno+', per la scena','Una Caratteristica a scelta sale di una taglia, fino al d12. Segnalo toccando il dado sul Polso.',['pm',20]],['Torpore',off+tre,'Debole oppure Lento, a scelta.',['pm',5,1]]]);
+const arma=(g,k,l)=>{met('Armi',g,l.map(([n,t,d,mani,x])=>[n,t,'TM + '+d+' danni fisici. '+mani+'.'+(x?' '+x:'')]));for(const v of A)if(v.t==='Armi'&&v.g===g)v.k=k[v.n]||k['']};
+const M1='Una mano, mischia',M2='Due mani, mischia',D1='Una mano, distanza',D2='Due mani, distanza',mz='Marziale.';
+arma('Conduttori',{"": "arcana"},[['Bastone','VOL + VOL',6,M2],['Tomo','INT + INT',6,M2]]);
+arma('Da tiro',{"": "arco"},[['Balestra','DES + INT',8,D2],['Arco Corto','DES + DES',8,D2]]);
+arma('Catene e armi da fuoco',{"Frusta-Catena": "flagello", "Pistola": "da fuoco"},[['Frusta-Catena','DES + DES',8,M2],['Pistola','DES + INT',8,D1,mz]]);
+arma('Raffi',{"": "lancia"},[['Lancia Leggera','DES + VIG',8,M1,mz],['Lancia Pesante','DES + VIG',12,M2,mz]]);
+arma('Da demolizione',{"": "pesante"},[['Martello di Ferro','VIG + VIG',6,M1],['Ascia','VIG + VIG',10,M1,mz],['Ascia da Guerra','VIG + VIG',14,M2,mz]]);
+arma('Da servizio e da lancio',{"Pugnale d’Acciaio": "pugnale", "": "da lancio"},[['Pugnale d’Acciaio','DES + INT, +1',4,M1],['Shuriken','DES + INT',4,D1],['Improvvisata, a distanza','DES + VIG',2,D1,'Si rompe dopo l’attacco.']]);
+arma('A corpo libero',{"": "da rissa"},[['Colpo Senz’Armi','DES + VIG',0,M1],['Tirapugni di Ferro','DES + VIG',6,M1],['Improvvisata, in mischia','DES + VIG',2,M1,'Si rompe dopo l’attacco.'],['Scudi Gemelli','VIG + VIG',5,M2,'Solo con l’Abilità Doppio Scudo, più il livello di Maestria Difensiva.']]);
+arma('Lame',{"": "spada"},[['Katana','DES + INT, +1',10,M2,mz],['Spada di Bronzo','DES + VIG, +1',6,M1,mz],['Spadone','DES + VIG, +1',10,M2,mz],['Stocco','DES + INT, +1',6,M1,mz]]);
+met('Difese','Armature',[['Abito da Viaggio','Iniziativa −1','Difesa: dado di DES +1. Magica: dado di INT +1.'],['Camicia di Seta','Iniziativa −1','Difesa: dado di DES. Magica: dado di INT +2.'],['Tunica da Lotta','Nessuna penalità','Difesa: dado di DES +1. Magica: dado di INT +1.'],['Veste del Saggio','Iniziativa −2','Difesa: dado di DES +1. Magica: dado di INT +2.'],['Brigantina','Marziale, Iniziativa −2','Difesa 10. Magica: dado di INT.'],['Corazza di Bronzo','Marziale, Iniziativa −3','Difesa 11. Magica: dado di INT.'],['Corazza Runica','Marziale, Iniziativa −3','Difesa 11. Magica: dado di INT +1.'],['Corazza d’Acciaio','Marziale, Iniziativa −4','Difesa 12. Magica: dado di INT.']]);
+met('Difese','Scudi',[['Scudo di Bronzo','','Difesa +2.'],['Scudo Runico','Marziale','Difesa +2, Difesa Magica +2.']]);
+
+// nomi in uso a Sensprit: manuale -> Exum
+for(const v of A)if(['Rimedio','Elisir','Tonico'].includes(v.n))v.k='pozione';
+const PREZZI={"Bastone": 100, "Tomo": 100, "Balestra": 150, "Arco Corto": 200, "Frusta-Catena": 150, "Pistola": 250, "Lancia Leggera": 200, "Lancia Pesante": 200, "Martello di Ferro": 200, "Ascia": 250, "Ascia da Guerra": 250, "Pugnale d’Acciaio": 150, "Shuriken": 150, "Tirapugni di Ferro": 150, "Katana": 200, "Spada di Bronzo": 200, "Spadone": 200, "Stocco": 200, "Abito da Viaggio": 100, "Camicia di Seta": 100, "Tunica da Lotta": 150, "Veste del Saggio": 200, "Brigantina": 150, "Corazza di Bronzo": 200, "Corazza Runica": 250, "Corazza d’Acciaio": 300, "Scudo di Bronzo": 100, "Scudo Runico": 150};
+for(const v of A)if(['Armi','Difese'].includes(v.t)&&PREZZI[v.n])v.z=PREZZI[v.n];
+const NOMIX={"Bastone": "Asta conduttrice", "Tomo": "Registro conduttore", "Balestra": "Balestra lanciacavi", "Arco Corto": "Arco compatto", "Frusta-Catena": "Catena da traino", "Pistola": "Pistola d’ordinanza", "Lancia Leggera": "Raffio leggero", "Lancia Pesante": "Raffio pesante", "Martello di Ferro": "Mazza da demolizione", "Ascia": "Ascia antincendio", "Ascia da Guerra": "Ascia da sfondamento", "Pugnale d’Acciaio": "Coltello di servizio", "Shuriken": "Dischi da taglio", "Colpo Senz’Armi": "Mani nude", "Tirapugni di Ferro": "Guanti rinforzati", "Katana": "Lama lunga", "Spada di Bronzo": "Lama corta", "Spadone": "Lama pesante", "Stocco": "Lama sottile", "Abito da Viaggio": "Protezioni leggere", "Tunica da Lotta": "Tenuta da contatto", "Camicia di Seta": "Gilet schermato", "Veste del Saggio": "Soprabito schermato", "Brigantina": "Corpetto a piastre", "Corazza di Bronzo": "Corazza d’intervento", "Corazza Runica": "Corazza schermata", "Corazza d’Acciaio": "Corazza pesante", "Scudo di Bronzo": "Scudo d’ordinanza", "Scudo Runico": "Scudo schermato", "Scudi Gemelli": "Scudi accoppiati", "Improvvisata, a distanza": "Oggetto di fortuna, lanciato", "Improvvisata, in mischia": "Oggetto di fortuna, in mano", "Rimedio": "Medicazione rapida", "Elisir": "Fiala di ripresa", "Tonico": "Stabilizzante", "Scheggia Elementale": "Carica elementale", "Tenda Magica": "Rifugio da campo"};
+const VECCHI={"Balestra a cavo": "Balestra lanciacavi", "Asta d’intervento": "Raffio leggero", "Asta pesante": "Raffio pesante", "Lame da lancio": "Dischi da taglio", "Fodera schermata": "Gilet schermato"};
+for(const v of A)if(['Armi','Difese','Oggetti'].includes(v.t)&&NOMIX[v.n]){v.o=v.n+(v.k?', '+v.k:'');v.n=NOMIX[v.n]}
+/* rari: elenco completo solo per il Direttore, agli altri arriva ciò che è consegnato */
+let rari=[];const dati_=new Map();
+const pRaro=(d,id)=>({t:'Reperti',id:String(id),n:String(d?.n??'').slice(0,60),o:[d?.o,d?.k].filter(Boolean).join(', ').slice(0,80),g:String(d?.g??'Altro').slice(0,40),m:String(d?.m??'').slice(0,80),e:String(d?.e??'').slice(0,600),z:clamp(Math.trunc(+d?.z)||0,0,99999),i:Object.hasOwn(FORME,d?.i)?d.i:'distintivo',c0:Object.hasOwn(TINTE,d?.c)?d.c:'',raw:d,r:String(d?.r??'').slice(0,120)});
+const elencoRari=()=>capo&&rari.length?rari:[...dati_.values()];
+const ridisegna=()=>{if($('archivio').open)voci()};
+async function consegna(v,si,da=''){try{si?await db.doc('consegnati/'+v.id).set({...v.raw,r:da.trim().slice(0,120)}):await db.doc('consegnati/'+v.id).delete();riserva(si?v.n+': ora la squadra lo vede in Reperti.':v.n+': ritirato.')}catch(e){riserva('Operazione non riuscita. Riprova.')}}
+function ascoltaRari(){db.collection('consegnati').onSnapshot(q=>{dati_.clear();for(const d of q.docs)dati_.set(d.id,pRaro(d.data(),d.id));ridisegna()},()=>{});
+  if(capo)db.doc('riserva/rari').get().then(x=>{const v=x.exists&&x.data().voci;if(Array.isArray(v)){rari=v.map(y=>pRaro(y,y.id));ridisegna()}}).catch(()=>{})}
+const TEMI=['Le mie','Azioni','Abilità','Magie','Armi','Difese','Oggetti','Reperti','Regole'],RIS={pm:'Punti Mente',pi:'Inventario',fab:'Punti Fabula'};
+let tema='Le mie';const aperti=new Set();
+$('temi').innerHTML=TEMI.map(t=>`<button data-t="${t}">${t}</button>`).join('');
+const piana=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const conDadi=x=>x.replace(/(DES|INT|VIG|VOL) \+ (DES|INT|VIG|VOL)/g,(t,a,b)=>`${t} (d${dado(a)} + d${dado(b)})`);
+const riserva=x=>$('riserva').textContent=(x?x+' ':'')+`Restano ${S.pm} Mente, ${S.pi} Inventario, ${S.fab} Fabula.`;
+function usa(n,k,q){if(S[k]<q)return;cambia(()=>S[k]-=q);riserva(`${n}: ${q} ${RIS[k]} in meno.`);voci()}
+function voce(v,pos){const e=(n,cl,x)=>{const a=document.createElement(n);if(cl)a.className=cl;if(x!=null)a.textContent=x;return a},d=e('div','vo'),b=e('div','bt');
+  const ic=v.i?[v.i,v.c0,v.e]:FIG[v.n]?.split(' ');let q=d;if(ic){const w=e('div','cap'),x=e('div');w.innerHTML=figura(ic[0],ic[1],v.i?v.e:null);w.append(x);d.append(w);q=x}
+  q.append(e('h4','',v.n));let m=v.m||'';if(m)m=m[0].toUpperCase()+m.slice(1);if(m)q.append(e('p','me',conDadi(m)));if(v.z)q.append(e('small','',v.z+' zenit'));if(v.e)d.append(e('p','',v.e));{const dc=dati_.get(v.id),da=dc?dc.r:v.r;if(v.t==='Reperti'&&da)d.append(e('p','me',(dc?'Appresa da: ':'Provenienza prevista: ')+da))}if(v.o)d.append(e('small','','Nel manuale: '+v.o));if(v.n==='Invocare un Tratto'){const x=[['Identità',S.ide],['Tema',S.tema],['Origine',S.ori]].filter(y=>y[1]);d.append(e('p','',x.length?x.map(y=>y.join(': ')).join('. ')+'.':'Scrivi i tuoi Tratti in Dati.'))}
+  const bot=(x,f,off)=>{const a=e('button','',x);a.onclick=f;a.disabled=!!off;b.append(a)};
+  if(v.c&&v.c[1]){const[k,q,per]=v.c;for(let i=1;i<=(per===1?3:per===2?2:1);i++)bot((per===1?(i===1?'1 bersaglio':i+' bersagli')+', ':per===2?(i===1?'1 dado, ':'2 dadi, '):'Usa, ')+q*i+' '+(k==='pm'?'PM':k==='pi'?'PI':'Fabula'),()=>usa(v.n,k,q*i),S[k]<q*i)}
+  if(v.t==='Reperti'&&capo){const dato=dati_.has(v.id);bot(dato?'Ritira dalla squadra':'Consegna alla squadra',()=>{if(dato)return consegna(v,false);const f=e('form'),i=e('input'),a=e('button','forte','Consegna');i.maxLength=120;i.value=v.r;i.placeholder='Un remo, dal Rione Lampare';i.setAttribute('aria-label','Reperto e luogo di provenienza');f.append(e('small','','Quale reperto, e da dove? Facoltativo.'),i,a);f.onsubmit=x=>{x.preventDefault();consegna(v,true,i.value)};b.replaceWith(f);i.focus()})}
+  if(pos!=null)bot('Elimina',()=>{cambia(()=>S.prop=S.prop.filter((_,i)=>i!==pos));riserva(v.n+' eliminata. Per recuperarla, chiudi e tocca Annulla.');voci()});
+  else if(v.t!=='Azioni'&&v.t!=='Regole'){const c=S.mie.includes(v.n);bot(c?'Togli dalle mie':'Aggiungi alle mie',()=>{cambia(()=>S.mie=alterna(S.mie,v.n));voci()})}
+  if(b.children.length)d.append(b);return d}
+function voci(){const q=piana($('cerca').value.trim()),fr=document.createDocumentFragment(),ok=v=>!q||piana([v.n,v.o,v.m,v.e,v.g].join(' ')).includes(q);
+  for(const b of $('temi').children)b.setAttribute('aria-pressed',!q&&b.dataset.t===tema);
+  $('nuova').hidden=!!q||tema!=='Le mie';let n=0,g='';
+  const tit=x=>{const h=document.createElement('h3');h.textContent=x;fr.append(h)};
+  if(q||tema==='Le mie'){S.prop.forEach((x,i)=>{const v={n:x.n,m:x.c?x.c+' '+RIS[x.r]:'',e:x.e,c:[x.r,x.c]};if(ok(v)){fr.append(voce(v,i));n++}});
+    if(!q)for(const v of[...A,...elencoRari()])if(S.mie.includes(v.n)&&(v.t!=='Regole')){fr.append(voce(v));n++}}
+  if(q||tema!=='Le mie')for(const v of A)if(ok(v)&&(q||v.t===tema)){const w=(q?v.t+': ':'')+v.g;if(w!==g)tit(g=w);fr.append(voce(v));n++}
+  if(q)for(const v of elencoRari())if(ok(v)){const w='Reperti: '+v.g;if(w!==g)tit(g=w);fr.append(voce(v));n++}
+  if(!q&&tema==='Reperti'){const gr=new Map();for(const v of elencoRari()){if(!gr.has(v.g))gr.set(v.g,[]);gr.get(v.g).push(v);n++}
+    for(const[k,l]of gr){const D=document.createElement('details'),u=document.createElement('summary');const cons=l.filter(v=>dati_.has(v.id)).length;u.textContent=k+' ('+l.length+')'+(capo&&cons?', consegnati '+cons:'');D.open=!capo||aperti.has(k);const riempi=()=>{if(D.open&&D.children.length===1)for(const v of l)D.append(voce(v))};D.append(u);riempi();D.ontoggle=()=>{D.open?aperti.add(k):aperti.delete(k);riempi()};fr.append(D)}}
+  if(!n){const p=document.createElement('p');p.textContent=!q&&tema==='Reperti'?'La custodia non ha ancora appreso forme nuove.':q?'Nessuna voce trovata.':'Qui restano le tue voci. Aggiungile da Abilità, Magie, Armi, Difese e Oggetti, oppure scrivile tu.';fr.append(p)}
+  $('voci').replaceChildren(fr)}
+$('temi').onclick=e=>{const t=e.target.dataset.t;if(t){tema=t;$('cerca').value='';voci()}};
+$('cerca').oninput=voci;$('archx').onclick=()=>$('archivio').close();
+$('arch').onclick=()=>{riserva();voci();$('archivio').showModal();$('archivio').scrollTop=0;$('archx').focus()};
+$('mossa').onsubmit=e=>{e.preventDefault();const n=$('mn').value.trim();if(!n)return;cambia(()=>S.prop=pProp([...S.prop,{n,c:$('mc').value,r:$('mr').value,e:$('me').value.trim()}]));e.target.reset();$('nuova').open=false;voci()};
+
+/* battito */
+const cv=document.querySelector('#ecg canvas'),cx=cv.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion:reduce)');
+let W=0,H=0,fase=0,prima=0,punti=[];
+function misura(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);punti=Array(Math.ceil(W/2)).fill(0);for(let i=0;i<punti.length;i++)punti[i]=onda((i*2/130)%1)}
+const g=(x,c,w)=>Math.exp(-(((x-c)/w)**2));
+const onda=x=>S.pv?.13*g(x,.2,.035)-.16*g(x,.36,.012)+g(x,.4,.014)-.3*g(x,.44,.014)+.22*g(x,.66,.05):0;
+const ritmo=()=>S.pv?Math.round(68+72*(1-S.pv/S.pvx)):0;
+function traccia(){cx.clearRect(0,0,W,H);cx.beginPath();punti.forEach((v,i)=>cx[i?'lineTo':'moveTo'](i*2,H*.68-v*H*.52));cx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--line');cx.lineWidth=2.6;cx.lineJoin='round';cx.stroke();const y=H*.68-punti[punti.length-1]*H*.52;cx.beginPath();cx.arc(W-5,y,4.5,0,7);cx.fillStyle='#fff';cx.fill()}
+let resto=0;
+function giro(t){requestAnimationFrame(giro);const dt=Math.min(60,t-prima);prima=t;if(S.citta||vista!=='polso'||!W)return;
+  if(!quieto.matches){resto+=dt*.055;while(resto>=1){resto--;fase+=ritmo()/60/55;if(fase>=1)fase-=1;punti.push(onda(fase));punti.shift()}}
+  traccia();$('bpm').textContent=ritmo()+' battiti al minuto'}
+const ro=new ResizeObserver(misura);
+
+/* orologio */
+$('tacche').innerHTML=[...Array(12)].map((_,i)=>`<line x1="100" y1="28" x2="100" y2="${i%3?36:42}" stroke="#10131c" stroke-width="${i%3?2:4}" transform="rotate(${i*30} 100 100)"/>`).join('');
+function ora(){const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;$('ore').setAttribute('transform',`rotate(${h*30} 100 100)`);$('min').setAttribute('transform',`rotate(${m*6} 100 100)`);$('sec').setAttribute('transform',`rotate(${s*6} 100 100)`)}
+setInterval(ora,1000);
+
+function avvia(d){try{const v=d&&d.nome?d:JSON.parse(localStorage.getItem(KEY)||'null');if(v){S={...INIZIO,...(v.matr==='0184'?{}:{mie:[],prop:[],ide:'',tema:'',ori:''}),...v};S.mie=pMie(S.mie)}}catch(e){}
+  sincro();disegna();statoLink();ora();ro.observe(cv);misura();requestAnimationFrame(giro);collegamenti()}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>mio||S);
+hot?.ready?hot.ready(avvia):avvia(hot?.data);
+}
+</script>
+<script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')</script></body>
+</html>
