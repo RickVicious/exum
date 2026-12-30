@@ -22,7 +22,7 @@ small{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c0f18"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="img/icona-192.png"><link rel="apple-touch-icon" href="img/icona-192.png"><style>#collega,#collega+#esito{display:none}#dati .torna{display:block;text-align:center;color:inherit;padding:12px}.via{position:sticky;bottom:0;z-index:5;display:flex;background:#0c0f18}.via a{flex:1 1 auto;color:#fff;text-align:center;text-decoration:none;padding:15px 4px calc(15px + env(safe-area-inset-bottom));font-size:16px}@media(max-width:350px){.via a{font-size:14px}}.via a[aria-current]{background:#1b3da6}
-.via{position:fixed;left:0;right:0}main{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}#polso #arch{bottom:calc(58px + env(safe-area-inset-bottom))!important}</style></head>
+.via{position:fixed;left:0;right:0}main{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}#polso #arch{bottom:calc(58px + env(safe-area-inset-bottom))!important}</style><style>#senza{display:none;text-align:center;max-width:330px}.vuoto #senza{display:grid;gap:12px}.vuoto #entra,.vuoto #matcitta{display:none}#citta.vuoto{gap:20px;padding-bottom:70px}#citta.vuoto svg{width:min(48vw,28vh,240px)}#senza h1{margin:0;font:700 27px/1.15 'Bodoni Moda',Didot,serif;color:#1b3da6}#senza a{background:#1b3da6;color:#fff;text-decoration:none;font-weight:600;font-size:18px;border-radius:12px;padding:14px}#senza button{background:none;color:#1b3da6;text-decoration:underline;font-size:16px}</style></head>
 <body>
 <style>
 #citta{position:fixed;inset:0;background:#e9edf3;color:#10131c;display:grid;place-content:center;justify-items:center;gap:26px;z-index:2;padding:16px}
@@ -40,7 +40,8 @@ small{font-size:14px;color:var(--soft)}
     <circle cx="100" cy="100" r="5" fill="#1b3da6"/>
   </svg>
   <button class="oro" id="entra" aria-label="Accendi il Polso"></button>
-  <p>Matricola <span id="mcitta"></span></p>
+  <p id="matcitta">Matricola <span id="mcitta"></span></p>
+  <div id="senza"><h1>Nessun agente associato</h1><p>Completa il fascicolo: i tuoi dati arriveranno qui da soli. <span id="quante"></span></p><a href="fascicolo.html">Apri il fascicolo</a><button type="button" id="codice">Ho il codice di un fascicolo</button></div>
 </section>
 
 <style>
@@ -196,7 +197,7 @@ form input,form select{width:100%;min-height:46px;border:1.5px solid #7d8cb5;bor
   <button type="button" id="collega" aria-pressed="false">Collega alla centrale</button>
   <small id="esito" aria-live="polite">La centrale vede i tuoi valori mentre giochi. Serve l’invito del Direttore.</small>
   <button type="button" class="male" id="togli" hidden>Rimuovi dalla squadra</button>
-  <small id="spiega">Irene Valli è un esempio. Completa il fascicolo su questo telefono: i tuoi dati compariranno qui da soli.</small>
+  <small id="spiega">I dati arrivano dal fascicolo salvato su questo telefono, appena è completo.</small>
   <button type="button" id="prendi" hidden>Riprendi i dati dal mio fascicolo</button>
   <label for="cod">Incolla qui il testo del fascicolo<input id="cod" autocomplete="off" placeholder="Riempie tutti i dati da solo"></label>
   <small id="codes" aria-live="polite"></small>
@@ -215,10 +216,7 @@ const ST={Lento:['DES'],Confuso:['INT'],Debole:['VIG'],Scosso:['VOL'],Furente:['
 const F=[['nome','Nome','t'],['matr','Matricola','t'],['pvx','Punti Vita massimi'],['pmx','Punti Mente massimi'],['pix','Punti Inventario massimi'],['liv','Livello'],
  ['DES','Destrezza di base','d'],['INT','Intuito di base','d'],['VIG','Vigore di base','d'],['VOL','Volontà di base','d'],
  ['fissa','Difesa fissa'],['bd','Bonus alla Difesa'],['bm','Bonus alla Difesa Magica'],['ini','Iniziativa'],['px','Punti Esperienza'],['zen','Zenit'],['ide','Identità','l'],['tema','Tema','l'],['ori','Origine','l']];
-const INIZIO={nome:'Ire',matr:'0184',liv:6,pvx:64,pmx:51,pix:6,pv:47,pm:41,pi:5,DES:6,INT:8,VIG:10,VOL:8,fissa:10,bd:2,bm:2,ini:-2,px:4,zen:70,fab:2,st:['Scosso'],su:[],citta:false,
- ide:'Sorella maggiore di chiunque ne abbia bisogno',tema:'Senso di colpa',ori:'Porto Sereno',
- mie:['Mazza da demolizione','Guarigione','Barriera','Scudo schermato','Corpetto a piastre'],
- prop:[{n:'Protezione',c:0,r:'pm',e:'Prendi il posto di chi sta per subire un attacco, un incantesimo o un altro pericolo. Una volta, poi di nuovo dal tuo prossimo turno.'},{n:'Guardia del Corpo',c:0,r:'pm',e:'Se in Guardia copri un’altra creatura, anche lei ottiene Resistenza a tutti i danni fino al tuo prossimo turno.'},{n:'Maestria Difensiva',c:0,r:'pm',e:'Con armatura o scudo marziale subisci 1 danno in meno.'}]};
+const INIZIO={nome:'',matr:'',liv:5,pvx:45,pmx:45,pix:6,pv:45,pm:45,pi:6,DES:8,INT:8,VIG:8,VOL:8,fissa:0,bd:0,bm:0,ini:0,px:0,zen:0,fab:3,st:[],su:[],citta:false,ide:'',tema:'',ori:'',mie:[],prop:[]};
 let S={...INIZIO},storia=[],pad=null,cifra='';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const salva=()=>{if(ospite){scrivi(ospite,S);return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}invia()};
@@ -231,8 +229,8 @@ function disegna(){
   const crisi=S.pv<=Math.floor(S.pvx/2);
   document.body.classList.toggle('crisi',crisi&&!S.citta&&vista==='polso');document.body.classList.toggle('zero',!S.pv&&!S.citta&&vista==='polso');
   const cen=vista==='centrale';$('viste').hidden=!capo;$('centrale').hidden=!cen;$('vc').setAttribute('aria-pressed',cen);$('vp').setAttribute('aria-pressed',!cen);
-  $('citta').hidden=!S.citta||cen;$('polso').hidden=S.citta||cen;
-  $('nome').textContent=S.nome;$('matr').textContent=$('mcitta').textContent=S.matr;
+  const vuoto=!S.nome;$('citta').hidden=!(S.citta||vuoto)||cen;$('polso').hidden=S.citta||vuoto||cen;$('citta').classList.toggle('vuoto',vuoto);if(vuoto){let m=0;try{m=JSON.parse(localStorage.getItem('exum-stato')).m}catch(e){}$('quante').textContent=m?(m===1?'Manca una voce.':'Mancano '+m+' voci.'):''}
+  $('nome').textContent=S.nome;$('matr').textContent=$('mcitta').textContent=S.matr||'da assegnare';
   $('pvn').textContent=S.pv;$('pvm').textContent=`su ${S.pvx}, Crisi a ${Math.floor(S.pvx/2)}`;$('pvb').style.width=100*S.pv/S.pvx+'%';
   for(const k of['pm','pi']){const n=$(k+'n');n.textContent=S[k]+' ';const e=document.createElement('em');e.textContent='/ '+S[k+'x'];n.append(e);$(k+'b').style.width=(S[k+'x']?100*S[k]/S[k+'x']:0)+'%'}
   $('dadi').innerHTML=C.map(c=>{const d=dado(c),k=d<S[c]?'giu':S.su.includes(c)?'su':'';return `<button data-c="${c}" class="${k}" aria-pressed="${S.su.includes(c)}" aria-label="${c}, d${d}. Tocca per aumentarlo di una taglia"><small>${c}</small><b>d${d}</b><small>${d<S[c]?'base d'+S[c]:d>S[c]?'da d'+S[c]:'base'}</small></button>`}).join('');
@@ -258,6 +256,7 @@ $('status').onclick=e=>{const s=e.target.dataset.s;if(s)cambia(()=>S.st=alterna(
 $('fm').onclick=()=>S.fab&&cambia(()=>S.fab--);$('fp').onclick=()=>cambia(()=>S.fab++);
 $('annulla').onclick=()=>{if(storia.length){S=JSON.parse(storia.pop());salva();disegna()}};
 $('esci').onclick=()=>{S.citta=true;salva();disegna();$('entra').focus()};
+$('codice').onclick=()=>$('apri').click();
 $('entra').onclick=()=>{S.citta=false;salva();disegna();misura();$('esci').focus()};
 
 $('campi').innerHTML=F.map(([k,l,t])=>`<label for="f-${k}"${t==='l'?' class="largo"':''}>${l}${t==='d'?`<select id="f-${k}">${TG.map(d=>`<option value="${d}">d${d}</option>`).join('')}</select>`:`<input id="f-${k}" ${t==='t'?'maxlength="24"'+(k==='nome'?' required':''):t==='l'?'maxlength="60"':'type="number" step="1" required'}>`}</label>`).join('');
@@ -270,7 +269,7 @@ function daFascicolo(t){try{const m=String(t).match(/EXUM1:([A-Za-z0-9+/=\s]+)/)
 const dalF=()=>{try{return localStorage.getItem('exum-consegna')}catch(e){return null}},pF=t=>String(t).match(/EXUM1:(\S+)/)?.[1]||'';
 function unisci(n,nuovo){if(nuovo)return{...S,...n};const o={...S,...n,fab:S.fab,px:S.px,st:S.st,su:S.su,prop:S.prop,mie:[...new Set([...n.mie,...S.mie])]};for(const k of['pv','pm','pi'])o[k]=clamp(S[k]+n[k+'x']-S[k+'x'],0,n[k+'x']);return o}
 function sincro(){const t=dalF(),n=t&&daFascicolo(t);$('prendi').hidden=!n;if(!n)return;const base=JSON.stringify(n);let u=null,c=null;try{u=localStorage.getItem('exum-polso-da');c=localStorage.getItem(KEY)}catch(e){}
-  if(u===base)return;S=unisci(n,!c||S.matr==='0184'&&S.nome===INIZIO.nome);try{localStorage.setItem('exum-polso-da',base);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  if(u===base)return;S=unisci(n,!c||!S.nome);try{localStorage.setItem('exum-polso-da',base);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 $('prendi').onclick=()=>{const n=daFascicolo(dalF()||'');if(!n)return;cambia(()=>{S=unisci(n,false)});for(const[k]of F)$('f-'+k).value=S[k];$('codes').textContent='Fatto: i valori sono quelli del fascicolo. Annulla li ripristina.'};
 $('cod').oninput=()=>{const t=$('cod').value;if(!t)return;const n=daFascicolo(t);$('cod').value='';if(!n){$('codes').textContent='Il testo non contiene un fascicolo completo. Copialo di nuovo per intero.';return}
   cambia(()=>{S={...S,...n}});for(const[k]of F)$('f-'+k).value=S[k];$('codes').textContent='Fatto: valori, dadi e mosse di '+(S.nome||'questo agente')+'. Annulla li ripristina.'};
@@ -560,7 +559,7 @@ $('tacche').innerHTML=[...Array(12)].map((_,i)=>`<line x1="100" y1="28" x2="100"
 function ora(){const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=d.getHours()%12+m/60;$('ore').setAttribute('transform',`rotate(${h*30} 100 100)`);$('min').setAttribute('transform',`rotate(${m*6} 100 100)`);$('sec').setAttribute('transform',`rotate(${s*6} 100 100)`)}
 setInterval(ora,1000);
 
-function avvia(d){try{const v=d&&d.nome?d:JSON.parse(localStorage.getItem(KEY)||'null');if(v){S={...INIZIO,...(v.matr==='0184'?{}:{mie:[],prop:[],ide:'',tema:'',ori:''}),...v};S.mie=pMie(S.mie)}}catch(e){}
+function avvia(d){try{const v=d&&d.nome?d:JSON.parse(localStorage.getItem(KEY)||'null');if(v&&!(v.nome==='Ire'&&v.matr==='0184'&&!localStorage.getItem('exum-polso-da'))){S={...INIZIO,...(v.matr==='0184'?{}:{mie:[],prop:[],ide:'',tema:'',ori:''}),...v};S.mie=pMie(S.mie)}}catch(e){}
   sincro();disegna();statoLink();ora();ro.observe(cv);misura();requestAnimationFrame(giro);collegamenti()}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>mio||S);
