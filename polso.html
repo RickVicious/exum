@@ -32,12 +32,16 @@ small{font-size:14px;color:var(--soft)}
 </style>
 <section id="citta" hidden aria-label="Modalità città">
   <svg viewBox="0 0 200 200" role="img" aria-label="Orologio da polso">
-    <rect x="66" y="-10" width="68" height="220" fill="#3b404c"/><circle cx="100" cy="100" r="86" fill="#79828f"/><circle cx="100" cy="100" r="78" fill="#ffffff"/>
+    <g stroke-linejoin="round" stroke-linecap="round"><path d="M66 -10H134V210H66Z" fill="#3b404c"/><path d="M112 -10H134V210H112Z" fill="#2b313b"/><path d="M69 -10H74V210H69Z" fill="#5a6371"/><path d="M66 -10V210M134 -10V210" stroke="#171a21" stroke-width="3" fill="none"/><path d="M78 -10V210M122 -10V210" stroke="#8b95a3" stroke-width="1.300" stroke-dasharray="4 3.500" fill="none"/><path d="M100 194h.01M100 204h.01" stroke="#171a21" stroke-width="5"/>
+    <path d="M58 22L66 6H134L142 22M58 178L66 194H134L142 178" fill="#79828f" stroke="#171a21" stroke-width="3"/>
+    <path d="M183 90H195V110H183Z" fill="#98a2af" stroke="#171a21" stroke-width="2.600"/><path d="M186 95H194M186 100H194M186 105H194" stroke="#4a515d" stroke-width="1.500"/>
+    <circle cx="100" cy="100" r="87" fill="#8d97a5" stroke="#171a21" stroke-width="3"/><path d="M161.500 38.500A87 87 0 0 1 38.500 161.500A92 92 0 0 0 161.500 38.500Z" fill="#5a6371"/><path d="M30 78A74 74 0 0 1 78 30" stroke="#dfe5ec" stroke-width="3.500" fill="none"/>
+    <circle cx="100" cy="100" r="77" fill="#ffffff" stroke="#171a21" stroke-width="2.400"/><path d="M23 100A77 77 0 0 1 177 100A77 72 0 0 0 23 100Z" fill="#0c1a4a" opacity=".12"/><circle cx="100" cy="100" r="50" fill="none" stroke="#c3cede" stroke-width="1"/><circle cx="100" cy="100" r="72" fill="none" stroke="#8d97a5" stroke-width="4" stroke-linecap="butt" stroke-dasharray="1.200 6.340" transform="rotate(-90.500 100 100)"/></g>
     <g id="tacche"></g>
     <line id="ore" x1="100" y1="106" x2="100" y2="58" stroke="#10131c" stroke-width="6" stroke-linecap="round"/>
     <line id="min" x1="100" y1="108" x2="100" y2="36" stroke="#10131c" stroke-width="4" stroke-linecap="round"/>
     <line id="sec" x1="100" y1="114" x2="100" y2="32" stroke="#1b3da6" stroke-width="1.6"/>
-    <circle cx="100" cy="100" r="5" fill="#1b3da6"/>
+    <circle cx="100" cy="100" r="6" fill="#e3b550" stroke="#7d5312" stroke-width="1.500"/><circle cx="98.500" cy="98.500" r="1.800" fill="#fff3c0"/><path d="M48 60A66 66 0 0 1 92 35L70 92Z" fill="#ffffff" opacity=".35"/>
   </svg>
   <button class="oro" id="entra" aria-label="Accendi il Polso"></button>
   <p id="matcitta">Matricola <span id="mcitta"></span></p>
@@ -342,10 +346,13 @@ async function collegamenti(){const cl=window.claude;if(!cl?.use)return;
 /* illustrazioni: una forma per modello, il colore indica l'elemento */
 const TINTE={'':'#2a4fc0',luce:'#f4dc86',ombra:'#7550ac',aria:'#4db3a8',fulmine:'#e9b80f',fuoco:'#d8502a',ghiaccio:'#5fb0e6',terra:'#9c6b3d',veleno:'#549f49',bianco:'#ffffff',nero:'#3a4050',bordeaux:'#8e2443',petrolio:'#1f6f78',oliva:'#7c8a3a',sabbia:'#d8c49a',rosa:'#d98aa5',grigio:'#8f9aa8'};
 const FORME=(()=>{const K='#171a21',M='#b9c3cd',D='#7d8996',N='#3b404c',W='#8d5d37',G='#e3b550',U='#ffffff';
-const p=(d,f,s=2)=>`<path d="${d}" fill="${f}" stroke="${K}" stroke-width="${s}" stroke-linejoin="round" stroke-linecap="round"/>`;
-const l=(d,c,w)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+3.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// luce in alto a sinistra e ombra in basso a destra, ritagliate nella sagoma
+let nc=0;const tn=(h,k)=>/^#[0-9a-f]{6}$/i.test(h)?'#'+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16);return Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0')}).join(''):h;
+const ch=(f,F)=>{const a='ic'+(++nc),b='ic'+(++nc),bi=f===U;return`<clipPath id="${a}">${F(0,0)}</clipPath><clipPath id="${b}">${F(-3.6,-3)}</clipPath><g clip-path="url(#${a})">${F(0,0,bi?'#cfdcec':tn(f,-.24))}<g clip-path="url(#${b})">${F(0,0,bi?U:tn(f,.38))}${F(1.7,1.5,f)}</g></g>`};
+const p=(d,f,s=2)=>(s<2?`<path d="${d}" fill="${f}"/>`:ch(f,(x,y,c)=>`<path d="${d}" ${c?`fill="${c}"`:''} transform="translate(${x} ${y})"/>`))+`<path d="${d}" fill="none" stroke="${K}" stroke-width="${s}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const l=(d,c,w)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+3.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${tn(c,.45)}" stroke-width="${(w*.3).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-.5 -.5)"/>`;
 const t=(d,w=1.6,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const o=(x,y,r,f,s=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${K}" stroke-width="${s}"/>`;
+const o=(x,y,r,f,s=2)=>(r<5?`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle cx="${x-r*.3}" cy="${y-r*.32}" r="${(r*.34).toFixed(2)}" fill="${tn(f,.65)}"/>`:ch(f,(X,Y,c)=>`<circle cx="${x+X}" cy="${y+Y}" r="${r}" ${c?`fill="${c}"`:''}/>`))+`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${K}" stroke-width="${s}"/>`;
 const b=(x,y,r=3)=>o(x,y,r,G,1.5),r=(x,a=38)=>`<g transform="rotate(${a} 32 32)">${x}</g>`;
 const lk=(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3.8" transform="rotate(${a} ${x} ${y})" fill="none" stroke="${K}" stroke-width="5"/><ellipse cx="${x}" cy="${y}" rx="6" ry="3.8" transform="rotate(${a} ${x} ${y})" fill="none" stroke="${M}" stroke-width="2.2"/>`;
 const man=(c,y=46)=>p(`M29 ${y}H35V60H29Z`,c)+t(`M29 ${y+5}H35M29 ${y+9}H35`,1.3);
