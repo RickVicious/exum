@@ -521,7 +521,7 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
   const bx=bordo(BB,A)+4,by=A-2;return`<clipPath id="${id}f"><path d="${BRX}"/></clipPath><g clip-path="url(#${id}f)">${s}</g>`+p(BRX,'none')+c(bx,by,6.2,'#e3b550',2,'#7d5312')+c(bx-2,by-2,2,'#fff3c0',0)})();
  if(!M)o+=`<g transform="translate(100 30) scale(7.949 6.435)">${ACCENNO(SENO[r.fisico||0]).replaceAll('@i',id)}</g>`;
  o+=r.braccio?mir(un)+mir(tr+ep):un+tr+ep;
- o+='</g>';{const Z=spalle(r);if(Z){piega.passo=18;o=o.slice(0,t1)+piega(o.slice(t1),Z);piega.passo=4}}
+ o+='</g>';{const Z=spalle(r);if(Z){piega.passo=r.corpo?18:8;o=o.slice(0,t1)+piega(o.slice(t1),Z);piega.passo=4}}
   // orecchie e volto
  t2=o.length;o+='<g transform="translate(0 -4)">';o+=due(p(`M${100-W+3} 88C${100-W-9} 80 ${100-W-9} 108 ${100-W+4} 111Z`,sk,2.4)+l(`M${100-W-2} 93C${100-W-5} 96 ${100-W-2} 101 ${100-W+1} 103`,sd,2));
  if(r.orec===1)o+=due(c(100-W-1,110,2.600,'#e3b550',1.2,'#7d5312'));if(r.orec===2)o+=due(`<circle cx="${100-W-1}" cy="116" r="6" fill="none" stroke="#7d5312" stroke-width="4"/><circle cx="${100-W-1}" cy="116" r="6" fill="none" stroke="#e9c25f" stroke-width="2"/>`);if(r.orec===3)o+=due(l(`M${100-W-1} 110V116`,'#7d5312',1.6)+p(`M${100-W-1} 115L${100-W-5} 124L${100-W-1} 129L${100-W+3} 124Z`,'#62a9dc',1.6));if(r.orec===7)o+=due(c(100-W-1,110,3.200,'#62a9dc',1.300)+c(100-W-2,109,1,'#fbfdff',0));if(r.orec===8)o+=due(c(100-W-1,109,4.200,'#23262f',1.800)+c(100-W-1,109,1.800,'#8b95a3',0));if(r.orec===9)o+=due(`<circle cx="${100-W-1}" cy="121" r="11" fill="none" stroke="#7d5312" stroke-width="4"/><circle cx="${100-W-1}" cy="121" r="11" fill="none" stroke="#e9c25f" stroke-width="2"/>`);if(r.orec===4)o+=c(100-W-1,111,3,'#cdd5de',1.4);if(r.orec===5)o+=due(c(100-W-.5,110.500,2.400,'#e3b550',1.1,'#7d5312')+c(100-W-4,106,2,'#e3b550',1.1,'#7d5312')+c(100-W-6,100.500,1.800,'#e3b550',1.1,'#7d5312'));if(r.orec===6)o+=due(l(`M${100-W-1} 109V114`,'#7d5312',1.6)+p(`M${100-W-1} 113C${100-W-7} 119 ${100-W-6} 129 ${100-W-1} 135C${100-W+4} 129 ${100-W+5} 119 ${100-W-1} 113Z`,'#2f8a5b',1.7)+l(`M${100-W-1} 117V132`,'#d9f0e2',1.1));o+='</g>';
@@ -726,7 +726,7 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
 /* corporatura e statura: una deformazione che si porta dietro corpo e divisa insieme.
    T = larghezza del tronco alle altezze 18 22 30 38 46 54 64 78 97; b = spessore delle braccia; p = curva della pancia; B = spalle e n = collo nella fototessera */
 /* quanto si nota il seno sotto la divisa, per corporatura: solo un accenno */
-const SENO=[1,.65,.8,.85,.8,1.15,1.3,1.05,.8,.85,1.2,1.1,1.1,1,1,.7],ACCENNO=e=>{const g=x=>x+`<g transform="scale(-1 1)">${x}</g>`,f=(k,d)=>`<filter id="@i${k}" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="${d}"/></filter>`,v=n=>(n*e).toFixed(3);return`<defs>${f('p',.62)}${f('q',1.15)}</defs>`+g(`<path d="M7.600 31C7.800 34.500 6.600 37.600 4.300 37.600C2.400 37.600 1.500 35.300 1.500 33Z" fill="#0d0f15" opacity="${v(.17)}" filter="url(#@iq)"/><path d="M7.900 27.800C8.500 32 6.900 35 4.200 35C2.300 35 1.100 33.600 1 31.500C1.900 32.600 2.900 33 4 32.800C6 32.400 7.300 30.600 7.900 27.800Z" fill="#0d0f15" opacity="${v(.4)}" filter="url(#@ip)"/><path d="M1.800 28.600C1.800 26.900 2.800 26 4 26C5.300 26 6.100 27.100 6 28.500C5.900 30 5 31 3.900 31C2.700 31 1.800 30 1.800 28.600Z" fill="#ffffff" opacity="${v(.11)}" filter="url(#@iq)"/>`)};
+const SENO=[1,.65,.8,.85,.8,1.15,1.3,1.05,.8,.85,1.2,1.1,1.1,1,1,.7],ACCENNO=e=>{const g=x=>x+`<g transform="scale(-1 1)">${x}</g>`;return g(`<path d="M7.500 30.600C7.100 33 5.800 34.100 4.300 34.100C3 34.100 1.900 33.300 1.300 31.900C1.500 35 2.700 39 4.500 43.500C6.300 39.500 7.500 35.500 7.500 30.600Z" fill="#171a21" opacity="${(.2*Math.min(1.1,e)).toFixed(3)}"/>`)};
 const FIS=[null,
  {T:[.96,.9,.86,.84,.86,.87,.84,.8,.9],b:.78,p:0,B:.88,n:.92,g:1.9,l:.9},
  {T:[.98,.95,.92,.9,.92,.93,.9,.88,.95],b:.87,p:0,B:.94,n:.96,g:1.2,l:.55},
@@ -747,20 +747,20 @@ const FIS=[null,
  inter=(X,Y,x)=>{if(x<=X[0])return Y[0];for(let i=1;i<X.length;i++)if(x<=X[i]){const t=(x-X[i-1])/(X[i]-X[i-1]),u=t*t*(3-2*t);return Y[i-1]+(Y[i]-Y[i-1])*u}return Y[Y.length-1]};
 function sagoma(r){const M=r.corpo,f=FIS[r.fisico||0]||{T:YT.map(()=>1),b:1,p:0},[la,ta]=STA[r.statura||0],T=M?[8.4,8.6,8.7,8.5,9.4,10.8,13,30,30]:[7.3,7.5,7.6,7.2,8.2,10.4,13,30,30];if(M&&la===1&&!r.fisico)return null;
  const se=M?0:SENO[r.fisico||0],yy=y=>y>=93?y:y>=50?93-(93-y)*la:y>=18?93-43*la-(50-y)*ta:93-43*la-32*ta-(18-y),liscio=u=>(u=Math.min(1,Math.max(0,u)),u*u*(3-2*u)),
-  largo=y=>inter(YT,f.T,y)*(M?1:inter([20,28,34,43,49,58,66],[1,1+.05*se,1+.015*se,.945,.985,1.03,1],y)),q=y=>inter(YT,T,y),
+  largo=y=>inter(YT,f.T,y)*(M?1:inter([21,25.5,30,35.5,42.5,49,58,66],[1,1+.05*se,1+.17*se,1-.01*se,.92,.985,1.03,1],y)),q=y=>inter(YT,T,y),
   // il braccio: scende dritto dalla spalla al polso; si sposta con la spalla in alto e con i fianchi in basso, e si ingrossa attorno al proprio asse
   s0=q(22)*(f.T[1]-1),s1=Math.max(...[40,44,48].map(y=>q(y)*(largo(y)-1)))*.82+(f.g||0),asse=y=>(M?inter([20,24,28,34,40,46,53],[8.1,10.3,11.5,12.4,12.9,13,12.9],y):inter([23,27,31,37,42,48,55],[6.6,8.6,9.5,10.2,10.6,11,11.2],y)),
   grosso=y=>1+(f.b-1)*inter([19,27,35,44,50,53],[.1,1,1,.55,.2,0],y),
-  arto=(a,y)=>{const u=Math.min(1,Math.max(0,(y-22)/28)),c=asse(y),h=2.8;return c+s0+(s1-s0)*u+(Math.abs(a-c)<h?(a-c)*grosso(y):(a-c)+Math.sign(a-c)*h*(grosso(y)-1))};
+  arto=(a,y)=>{const u=Math.min(1,Math.max(0,(y-22)/28)),c=asse(y),h=2.8;return c+s0+(s1-s0)*u+se*1.25*liscio((y-22)/7)+(Math.abs(a-c)<h?(a-c)*grosso(y):(a-c)+Math.sign(a-c)*h*(grosso(y)-1))};
  const W=(x,y)=>{const g=x<0?-1:1;let a=Math.abs(x),Y=y;
-  if(se&&y<40){const dx=a-3.7,dy=y-29.6,d=Math.hypot(dx,dy)/4.8;if(d<1){const k=se*.3*(1-d)*(1-d)*(1+2*d);a=Math.max(0,a+dx*k);Y+=dy*k}}
+  if(se&&y<42){const dx=a-3.9,dy=y-29.4,d=Math.hypot(dx/4.6,dy/(dy>0?5.6:5));if(d<1){const k=(1-d*d)*(1-d*d);a=Math.max(a*.55,a+dx*k*se*.62);Y+=dy*k*se*.5+k*se*.9}}
   const t=largo(y),e=q(y);let X;if(a<=e)X=a*t;else{const v=y>50?liscio((56-y)/5)*liscio((a-e)/1.6):liscio((a-e)/1.6);X=(e*t+a-e)*(1-v)+arto(a,y)*v}
   if(y<17)X=a*(1+((f.n||1)-1)*.9);
   if(f.p&&y>34&&y<56&&a<e)Y+=f.p*Math.sin((y-34)/22*Math.PI)*(1-(a/e)**2);
   if(y>56){const h=Math.min(1,(y-56)/16),z=Math.min(1,a/.35),c=M?4.9:4.3;if(t<1)X+=c*(1-t)*h*z;X+=(f.l||0)*Math.min(1,(y-56)/41)*z}
   return[g*X,yy(Y)]};
  W.arto=(x,y)=>[(x<0?-1:1)*arto(Math.abs(x),y),yy(y)];return W}
-function spalle(r){const f=FIS[r.fisico||0];if(!f)return null;return(x,y)=>{const a=Math.abs(x-100),g=x<100?-1:1,k=Math.min(1,Math.max(0,(y-150)/22)),c=24;return[100+g*(a<=c?a*f.n:c*f.n+(a-c)*(1+(f.B-1)*k)),y]}}
+function spalle(r){const se=r.corpo?0:SENO[r.fisico||0],f=FIS[r.fisico||0]||{n:1,B:1};if(!r.fisico&&r.corpo)return null;return(x,y)=>{let a=Math.abs(x-100);const g=x<100?-1:1;if(se){const dx=a-26,dy=y-212,d=Math.hypot(dx/30,dy/36);if(d<1){const k=(1-d*d)*(1-d*d)*se;a=Math.max(a*.6,a+dx*k*.5);y+=dy*k*.4+k*5}}const k=Math.min(1,Math.max(0,(y-150)/22)),c=24;return[100+g*(a<=c?a*f.n:c*f.n+(a-c)*(1+(f.B-1)*k)),y]}}
 /* la custodia e gli oggetti appesi non si deformano: si spostano interi e restano della stessa misura su ogni corpo */
 function rigido(k,x){if(k==='custodia'||k==='custodia_sx')return x.replace(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) rotate\(0\) scale\(\.18\)">[\s\S]*?<\/g>(?:<path[^>]*>){2}/,(z,a,b)=>`<g data-fermo="${a} ${b}">${x.startsWith('<g transform="translate(0 4)')?z.replace('scale(.18)','scale(.1875)'):z}</g>`);
  if(k==='libri'||k==='taccuino')return x.replace(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) rotate/g,(z,a,b)=>`<g data-fermo="${a} ${b}" transform="translate(${a} ${b}) rotate`);
@@ -803,7 +803,7 @@ function figurino(r,vb,w=200,h=229,X){const L0=FIGD[r.corpo?'m':'f'],L=r.apre?{.
  let x=(k===1?pi+ga:ga+pi)+L.d[g]+`<g data-arto="1">${L.h[r.mani]}</g>`+L.g[g]+(r.corpo?'':ACCENNO(SENO[r.fisico||0]))+fa+L.e[g][ch]+(r.collo===1&&!tu?L.x[0].replaceAll('#1a5fa8','#171a21').replaceAll('#3b8fe0','#23262f'):r.collo===2?L.x[1].replaceAll('#3b8fe0','#f2d25c').replaceAll('#f0c667','#b5651d'):r.collo>2?`<g${r.corpo?'':' transform="translate(0 4) scale(.94 .96)"'}>${COL[r.collo-3]}</g>`:'');
  if(X)x=X.sotto+(()=>{const ac=r.corpo?'':ACCENNO(SENO[r.fisico||0]);return x.replace(L.g[g]+ac+fa,()=>L.g[g]+ac+(X.ruolo||'')+fa+(X.sopra||''))})()+X.davanti;
  x=x.replaceAll('@s','fill="none" stroke="#171a21"').replaceAll('@l','stroke-linecap="round" stroke-linejoin="round" ').replaceAll('@i',id).replaceAll('@k',sk).replaceAll('@K',tono(sk,-.2)).replaceAll('@c',cam).replaceAll('@m',CUC[r.cucito||0]);
- const W=sagoma(r);if(W)x=piega(x,W);
+ const W=sagoma(r);if(W){piega.passo=r.corpo?4:1.5;x=piega(x,W);piega.passo=4}
  return`<svg viewBox="${vb||'-42.4 5.5 84.8 97'}" width="${w}" height="${h}" aria-hidden="true">${X?X.fondo:'<rect x="-60" y="0" width="120" height="110" fill="#dcebf8"/>'}${x}</svg>`}
 const COL=(()=>{const f=(d,c,w=.45)=>`<path d="${d}" fill="${c}" stroke="#171a21" stroke-width="${w}" stroke-linejoin="round"/>`,g=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;return[
  f('M0 20L-3.600 18.200V22Z','#b23a35')+f('M0 20L3.600 18.200V22Z','#b23a35')+f('M-.8 19.200H.8V20.900H-.8Z','#8f2d29',.35),
