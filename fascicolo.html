@@ -720,7 +720,12 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
  // metà e metà: nelle parti specchiate i due colori si scambiano (vedi mir)
  const tn=(x,dietro)=>{if(!mk2)return x;x=x.replaceAll(`fill="${H}"`,`fill="url(#${id}a)"`).replaceAll(`stroke="${H}"`,`stroke="url(#${id}a)"`).replaceAll(`fill="${HD}"`,`fill="url(#${id}b)"`);return dietro?x.replaceAll(`stroke="${HD}"`,`stroke="url(#${id}b)"`):x},dt=defs?`<defs>${defs}</defs>`:'';
  if(solo)return[dt+tn(o.slice(fondo.length,t1),1),tn(o.slice(t2))];
- return`<svg viewBox="0 0 200 229" width="${w}" height="${h}" aria-hidden="true">${mk2?dt+o.slice(0,fondo.length)+tn(o.slice(fondo.length,t1),1)+o.slice(t1,t2)+tn(o.slice(t2)):o}</svg>`}
+ return`<svg viewBox="0 0 200 229" width="${w}" height="${h}" aria-hidden="true">${o.slice(0,fondo.length)}<svg x="0" y="0" width="200" height="229" viewBox="0 0 200 229">${busto(r,ritratto(r,0,0,1))}</svg></svg>`}
+/* il busto della fototessera e' la figura intera vista da vicino; si tiene in memoria finche' la divisa non cambia */
+const VESTITI_=['apre','braccio','camicia','collo','corpo','cucito','fisico','giacca','giro','mani','pelle','scarpe','sotto','statura','strisce'],BUSTI=new Map;
+function busto(r,[a,b]){const q={...r,statura:0};for(const k in q)if(!VESTITI_.includes(k))delete q[k];const k=JSON.stringify(q);let x=BUSTI.get(k);
+ if(!x){const c=r.corpo?14.6:17.9,y=r.corpo?138:134.5;x=intero({...r,statura:0,testa:['\u0001','\u0002']},0);x=`<g transform="translate(100 ${(y-c/.148).toFixed(2)}) scale(6.7568)">${x.slice(x.indexOf('>')+1,x.lastIndexOf('</svg>'))}</g>`;if(BUSTI.size>40)BUSTI.clear();BUSTI.set(k,x)}
+ return x.replace('\u0001',()=>a).replace('\u0002',()=>b)}
 
 /* figurino intero, a livelli, dalla guida della divisa */
 /* corporatura e statura: una deformazione che si porta dietro corpo e divisa insieme.
@@ -745,7 +750,7 @@ const FIS=[null,
  {T:[1.02,1,.9,.82,.84,.86,.83,.8,.92],b:.8,p:0,B:.97,n:.9,g:2.4,l:1.1}],
  STA=[[1,1],[.76,.95],[.88,.98],[1.1,1.01],[1.2,1.03]],YT=[18,22,30,38,46,54,64,78,97],
  inter=(X,Y,x)=>{if(x<=X[0])return Y[0];for(let i=1;i<X.length;i++)if(x<=X[i]){const t=(x-X[i-1])/(X[i]-X[i-1]),u=t*t*(3-2*t);return Y[i-1]+(Y[i]-Y[i-1])*u}return Y[Y.length-1]};
-function sagoma(r){const M=r.corpo,f=FIS[r.fisico||0]||{T:YT.map(()=>1),b:1,p:0},[la,ta]=STA[r.statura||0],T=M?[8.4,8.6,8.7,8.5,9.4,10.8,13,30,30]:[7.3,7.5,7.6,7.2,8.2,10.4,13,30,30];if(M&&la===1&&!r.fisico)return null;
+function sagoma(r){const M=r.corpo,f0=FIS[r.fisico||0]||{T:YT.map(()=>1),b:1,p:0},f=!M&&r.fisico===10?{...f0,T:[1,1.04,1.07,.985,1.06,1.15,1.15,1.08,1]}:f0,[la,ta]=STA[r.statura||0],T=M?[8.4,8.6,8.7,8.5,9.4,10.8,13,30,30]:[7.3,7.5,7.6,7.2,8.2,10.4,13,30,30];if(M&&la===1&&!r.fisico)return null;
  const se=M?0:SENO[r.fisico||0],yy=y=>y>=93?y:y>=50?93-(93-y)*la:y>=18?93-43*la-(50-y)*ta:93-43*la-32*ta-(18-y),liscio=u=>(u=Math.min(1,Math.max(0,u)),u*u*(3-2*u)),
   largo=y=>inter(YT,f.T,y),q=y=>inter(YT,T,y),
   // il braccio: scende dritto dalla spalla al polso; si sposta con la spalla in alto e con i fianchi in basso, e si ingrossa attorno al proprio asse
@@ -814,7 +819,7 @@ function figurino(r,vb,w=200,h=229,X){const L0=FIGD[r.corpo?'m':'f'],L=r.apre?{.
  if(X)x=X.sotto+(()=>{const ac=r.corpo?'':ACCENNO(SENO[r.fisico||0]);return x.replace(L.g[g]+ac+fa,()=>L.g[g]+ac+(X.ruolo||'')+fa+(X.sopra||''))})()+X.davanti;
  x=x.replaceAll('@s','fill="none" stroke="#171a21"').replaceAll('@l','stroke-linecap="round" stroke-linejoin="round" ').replaceAll('@i',id).replaceAll('@k',sk).replaceAll('@K',tono(sk,-.2)).replaceAll('@c',cam).replaceAll('@m',CUC[r.cucito||0]);
  const W=sagoma(r);if(W){piega.passo=r.corpo?4:2.2;x=piega(x,W);piega.passo=4}
- return`<svg viewBox="${vb||'-42.4 5.5 84.8 97'}" width="${w}" height="${h}" aria-hidden="true">${X?X.fondo:'<rect x="-60" y="0" width="120" height="110" fill="#dcebf8"/>'}${x}</svg>`}
+ return`<svg viewBox="${vb||'-42.4 5.5 84.8 97'}" width="${w}" height="${h}" aria-hidden="true">${r.testa?'':X?X.fondo:'<rect x="-60" y="0" width="120" height="110" fill="#dcebf8"/>'}${x}</svg>`}
 const COL=(()=>{const f=(d,c,w=.45)=>`<path d="${d}" fill="${c}" stroke="#171a21" stroke-width="${w}" stroke-linejoin="round"/>`,g=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;return[
  f('M0 20L-3.600 18.200V22Z','#b23a35')+f('M0 20L3.600 18.200V22Z','#b23a35')+f('M-.8 19.200H.8V20.900H-.8Z','#8f2d29',.35),
  f('M1.600 20.500L5 19.800L6.200 35L2.200 35.600Z','#8f2d29')+g('M2.900 33.200V35M4 33V34.900M5.100 32.800V34.700','#cf5a50',.4)+f('M-5.800 15C-2.600 17.600 2.600 17.600 5.800 15L6.600 19.400C2.700 22.600 -2.700 22.600 -6.600 19.400Z','#b23a35')+g('M-4.600 18.400C-1.800 20.200 1.800 20.200 4.600 18.400','#cf5a50',.5),
@@ -825,7 +830,7 @@ const COL=(()=>{const f=(d,c,w=.45)=>`<path d="${d}" fill="${c}" stroke="#171a21
 const RUOLO={'Guardiano':['mischia'],'Maestro d’Armi':['spallacci'],'Arcanista':['amuleto','anelli'],'Entropista':['cintura','dadi'],'Lama Oscura':['spuntoni'],'Chimerista':['fiale','taccuino'],'Elementalista':['pietre'],'Spiritista':['lanterna'],'Artefice':['tecnica','occhiali'],'Sapiente':['libri'],'Viandante':['zaino','spallacci'],'Incursore':['grimaldelli'],'Tiratore':['bandoliera']},COMUNI=['fiale','taccuino','libri','occhiali'];
 const TIENE={'Asta conduttrice':'asta','Registro conduttore':'libro','Balestra lanciacavi':'balestra','Arco compatto':'arco','Catena da traino':'catena','Pistola d’ordinanza':'pistola','Raffio leggero':'raffio','Raffio pesante':'raffiop','Mazza da demolizione':'mazza','Ascia antincendio':'ascia','Ascia da sfondamento':'asciag','Coltello di servizio':'coltello','Dischi da taglio':'disco','Oggetto di fortuna, lanciato':'bottiglia','Oggetto di fortuna, in mano':'chiave','Guanti rinforzati':'guanto','Scudi accoppiati':'scudo','Lama lunga':'lamal','Lama corta':'lamac','Lama pesante':'lamap','Lama sottile':'lamas','Scudo d’ordinanza':'scudo','Scudo schermato':'scudos'};
 const VESTE={'Protezioni leggere':'leggere','Gilet schermato':'gilet','Tenuta da contatto':'contatto','Soprabito schermato':'soprabito','Corpetto a piastre':'corpetto','Corazza d’intervento':'intervento','Corazza schermata':'schermata','Corazza pesante':'pesante'};
-function intero(r,dentro,{classi=[],m1='',m2='',arm='',fod='#2a4fc0',tinta=''}={},w=300,h=400){const L=FIGD[r.corpo?'m':'f'],[die,dav]=ritratto(r,0,0,1),M=r.corpo,s=.148,cy=M?14.6:17.9,tT=`translate(${-100*s} ${cy-(M?138:134.5)*s}) scale(${s})`,sp=x=>`<g transform="scale(-1 1)">${x}</g>`,Q=k=>rigido(k,L.q[k]||'');
+function intero(r,dentro,{classi=[],m1='',m2='',arm='',fod='#2a4fc0',tinta=''}={},w=300,h=400){const L=FIGD[r.corpo?'m':'f'],[die,dav]=r.testa||ritratto(r,0,0,1),M=r.corpo,s=.148,cy=M?14.6:17.9,tT=`translate(${-100*s} ${cy-(M?138:134.5)*s}) scale(${s})`,sp=x=>`<g transform="scale(-1 1)">${x}</g>`,Q=k=>rigido(k,L.q[k]||'');
  let sotto='',ruolo='',sopra='',davanti='';
  for(const c of classi)for(const k of RUOLO[c]||[]){if(!dentro&&!COMUNI.includes(k))continue;if(k==='zaino')sotto+=Q(k);else if(k==='mischia'||k==='tecnica')ruolo+=tingi(Q(k),tinta);else if(k==='lanterna')davanti+=m2||doppia(m1)?'':sp(Q(k));else davanti+=k==='spuntoni'?tingi(Q(k),tinta):Q(k)}
  if(dentro){if(VESTE[arm])sopra=tingi(L.r[VESTE[arm]],tinta);
