@@ -726,7 +726,7 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
 /* corporatura e statura: una deformazione che si porta dietro corpo e divisa insieme.
    T = larghezza del tronco alle altezze 18 22 30 38 46 54 64 78 97; b = spessore delle braccia; p = curva della pancia; B = spalle e n = collo nella fototessera */
 /* quanto si nota il seno sotto la divisa, per corporatura: solo un accenno */
-const SENO=[1,.65,.8,.85,.8,1.15,1.3,1.05,.8,.85,1.2,1.1,1.1,1,1,.7],ACCENNO=e=>{const g=x=>x+`<g transform="scale(-1 1)">${x}</g>`;return g(`<path d="M7.500 30.600C7.100 33 5.800 34.100 4.300 34.100C3 34.100 1.900 33.300 1.300 31.900C1.500 35 2.700 39 4.500 43.500C6.300 39.500 7.500 35.500 7.500 30.600Z" fill="#171a21" opacity="${(.2*Math.min(1.1,e)).toFixed(3)}"/>`)};
+const SENO=[1,.65,.8,.85,.8,1.15,1.3,1.05,.8,.85,1.2,1.1,1.1,1,1,.7],ACCENNO=()=>'';
 const FIS=[null,
  {T:[.96,.9,.86,.84,.86,.87,.84,.8,.9],b:.78,p:0,B:.88,n:.92,g:1.9,l:.9},
  {T:[.98,.95,.92,.9,.92,.93,.9,.88,.95],b:.87,p:0,B:.94,n:.96,g:1.2,l:.55},
@@ -747,22 +747,28 @@ const FIS=[null,
  inter=(X,Y,x)=>{if(x<=X[0])return Y[0];for(let i=1;i<X.length;i++)if(x<=X[i]){const t=(x-X[i-1])/(X[i]-X[i-1]),u=t*t*(3-2*t);return Y[i-1]+(Y[i]-Y[i-1])*u}return Y[Y.length-1]};
 function sagoma(r){const M=r.corpo,f=FIS[r.fisico||0]||{T:YT.map(()=>1),b:1,p:0},[la,ta]=STA[r.statura||0],T=M?[8.4,8.6,8.7,8.5,9.4,10.8,13,30,30]:[7.3,7.5,7.6,7.2,8.2,10.4,13,30,30];if(M&&la===1&&!r.fisico)return null;
  const se=M?0:SENO[r.fisico||0],yy=y=>y>=93?y:y>=50?93-(93-y)*la:y>=18?93-43*la-(50-y)*ta:93-43*la-32*ta-(18-y),liscio=u=>(u=Math.min(1,Math.max(0,u)),u*u*(3-2*u)),
-  largo=y=>inter(YT,f.T,y)*(M?1:inter([21,25.5,30,35.5,42.5,49,58,66],[1,1+.05*se,1+.17*se,1-.01*se,.92,.985,1.03,1],y)),q=y=>inter(YT,T,y),
+  largo=y=>inter(YT,f.T,y)*(M?1:inter([20,23,26,30.2,34.8,40,46,54,64],[.96,.96,.92+.02*se,1+.14*se,.9-.02*se,.88,.99,1.06,1.01],y)),q=y=>inter(YT,T,y),
   // il braccio: scende dritto dalla spalla al polso; si sposta con la spalla in alto e con i fianchi in basso, e si ingrossa attorno al proprio asse
-  s0=q(22)*(f.T[1]-1),s1=Math.max(...[40,44,48].map(y=>q(y)*(largo(y)-1)))*.82+(f.g||0),asse=y=>(M?inter([20,24,28,34,40,46,53],[8.1,10.3,11.5,12.4,12.9,13,12.9],y):inter([23,27,31,37,42,48,55],[6.6,8.6,9.5,10.2,10.6,11,11.2],y)),
+  s0=q(22)*(f.T[1]-1)-(M?0:.35),s1=Math.max(...[40,44,48].map(y=>q(y)*(largo(y)-1)))*.82+(f.g||0),asse=y=>(M?inter([20,24,28,34,40,46,53],[8.1,10.3,11.5,12.4,12.9,13,12.9],y):inter([23,27,31,37,42,48,55],[6.6,8.6,9.5,10.2,10.6,11,11.2],y)),
   grosso=y=>1+(f.b-1)*inter([19,27,35,44,50,53],[.1,1,1,.55,.2,0],y),
-  arto=(a,y)=>{const u=Math.min(1,Math.max(0,(y-22)/28)),c=asse(y),h=2.8;return c+s0+(s1-s0)*u+se*1.25*liscio((y-22)/7)+(Math.abs(a-c)<h?(a-c)*grosso(y):(a-c)+Math.sign(a-c)*h*(grosso(y)-1))};
- const W=(x,y)=>{const g=x<0?-1:1;let a=Math.abs(x),Y=y;
-  if(se&&y<42){const dx=a-3.9,dy=y-29.4,d=Math.hypot(dx/4.6,dy/(dy>0?5.6:5));if(d<1){const k=(1-d*d)*(1-d*d);a=Math.max(a*.55,a+dx*k*se*.62);Y+=dy*k*se*.5+k*se*.9}}
-  const t=largo(y),e=q(y);let X;if(a<=e)X=a*t;else{const v=y>50?liscio((56-y)/5)*liscio((a-e)/1.6):liscio((a-e)/1.6);X=(e*t+a-e)*(1-v)+arto(a,y)*v}
+  arto=(a,y)=>{const u=Math.min(1,Math.max(0,(y-22)/28)),c=asse(y),h=2.8;return c+s0+(s1-s0)*u+se*.7*liscio((y-22)/7)+(Math.abs(a-c)<h?(a-c)*grosso(y):(a-c)+Math.sign(a-c)*h*(grosso(y)-1))};
+ /* il fianco della giacca: tondo all'altezza del seno, rientra subito sotto, vita alta, poi i fianchi */
+ largo.petto=y=>inter(YT,f.T,y)*(inter([20,26,37,41,46,50],[.96,.96,.89,.89,.99,largo(50)/inter(YT,f.T,50)],y)+.1*se**.8*Math.exp(-(((y-30.6)/(y<30.6?3.2:2.7))**2)));
+ let solo=0;const W=(x,y)=>{const g=x<0?-1:1;let a=Math.abs(x),Y=y;
+  if(se&&y<42){const dx=a-3.9,dy=y-29.8,d=Math.hypot(dx/4.6,dy/(dy>0?5:5.4));if(d<1){const k=(1-d*d)*(1-d*d);a=Math.max(a*.55,a+dx*k*se*.62);Y+=dy*k*se*.5+k*se*.9}}
+  const t=largo(y),e=q(y);let X;if(solo&&y<50)X=a*(t+(largo.petto(y)-t)*Math.min(1,a/e)**2);else if(a<=e)X=a*t;else{const v=y>50?liscio((56-y)/5)*liscio((a-e)/1.6):liscio((a-e)/1.6)*(solo?liscio((y-46)/6):1);X=(e*t+a-e)*(1-v)+arto(a,y)*v}
   if(y<17)X=a*(1+((f.n||1)-1)*.9);
   if(f.p&&y>34&&y<56&&a<e)Y+=f.p*Math.sin((y-34)/22*Math.PI)*(1-(a/e)**2);
   if(y>56){const h=Math.min(1,(y-56)/16),z=Math.min(1,a/.35),c=M?4.9:4.3;if(t<1)X+=c*(1-t)*h*z;X+=(f.l||0)*Math.min(1,(y-56)/41)*z}
   return[g*X,yy(Y)]};
+ /* il tronco femminile segue il busto, non la manica che gli sta dietro */
+ if(!M)W.tronco=(x,y)=>{solo=1;const z=W(x,y);solo=0;return z};
+ /* la tracolla resta tesa: si sposta solo con la spalla e con il fianco */
+ if(!M)W.dritto=(x,y)=>{const a=Math.abs(x),d0=Math.abs(W(7.2,21)[0])-7.2,d1=arto(10.7,50)-10.7,u=Math.min(1,Math.max(0,(y-21)/29));return[(x<0?-1:1)*(a+d0+(d1-d0)*u),yy(y)]};
  W.arto=(x,y)=>[(x<0?-1:1)*arto(Math.abs(x),y),yy(y)];return W}
 function spalle(r){const se=r.corpo?0:SENO[r.fisico||0],f=FIS[r.fisico||0]||{n:1,B:1};if(!r.fisico&&r.corpo)return null;return(x,y)=>{let a=Math.abs(x-100);const g=x<100?-1:1;if(se){const dx=a-26,dy=y-212,d=Math.hypot(dx/30,dy/36);if(d<1){const k=(1-d*d)*(1-d*d)*se;a=Math.max(a*.6,a+dx*k*.5);y+=dy*k*.4+k*5}}const k=Math.min(1,Math.max(0,(y-150)/22)),c=24;return[100+g*(a<=c?a*f.n:c*f.n+(a-c)*(1+(f.B-1)*k)),y]}}
 /* la custodia e gli oggetti appesi non si deformano: si spostano interi e restano della stessa misura su ogni corpo */
-function rigido(k,x){if(k==='custodia'||k==='custodia_sx')return x.replace(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) rotate\(0\) scale\(\.18\)">[\s\S]*?<\/g>(?:<path[^>]*>){2}/,(z,a,b)=>`<g data-fermo="${a} ${b}">${x.startsWith('<g transform="translate(0 4)')?z.replace('scale(.18)','scale(.1875)'):z}</g>`);
+function rigido(k,x){if(k==='custodia'||k==='custodia_sx')return x.replace(/^(<g[^>]*>)((?:<path[^>]*>){3})/,'$1<g data-dritto="1">$2</g>').replace(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) rotate\(0\) scale\(\.18\)">[\s\S]*?<\/g>(?:<path[^>]*>){2}/,(z,a,b)=>`<g data-fermo="${a} ${b}">${x.startsWith('<g transform="translate(0 4)')?z.replace('scale(.18)','scale(.1875)'):z}</g>`);
  if(k==='libri'||k==='taccuino')return x.replace(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) rotate/g,(z,a,b)=>`<g data-fermo="${a} ${b}" transform="translate(${a} ${b}) rotate`);
  if(k==='lanterna'){const i=x.indexOf('<path'),j=x.indexOf('>',i)+1,f=x.startsWith('<g')?x.lastIndexOf('</g>'):x.length,c=(x.match(/<circle cx="([-\d.]+)" cy="([-\d.]+)"/)||[0,-13.5,68]);return x.slice(0,j)+`<g data-fermo="${c[1]} ${c[2]-8}">`+x.slice(j,f)+'</g>'+x.slice(f)}
  return x}
@@ -775,17 +781,20 @@ function piega(svg,W){const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],
   while(i<t.length){if(/[A-Za-z]/.test(t[i]))c=t[i++];const u=c.toUpperCase(),rel=c!==u;if(u==='Z'){if(Math.hypot(x-sx,y-sy)>.01)seg(sx,sy);o+='Z';x=sx;y=sy;continue}
    const n={H:1,V:1,C:6,Q:4,S:4,A:7}[u]||2,v=t.slice(i,i+n).map(Number);i+=n;if(v.length<n)break;
    if(u==='H')seg(v[0]+(rel?x:0),y);else if(u==='V')seg(x,v[0]+(rel?y:0));else if(u==='A'){const a=v[5]+(rel?x:0),b=v[6]+(rel?y:0);o+=`A${v.slice(0,5).join(' ')} `+P(a,b);x=a;y=b}
-   else{const p=[];for(let j=0;j<n;j+=2)p.push([v[j]+(rel?x:0),v[j+1]+(rel?y:0)]);const[a,b]=p[p.length-1];if(u==='L'||u==='T'){seg(a,b)}else if(u==='M'){o+='M'+P(a,b);x=sx=a;y=sy=b;c=rel?'l':'L'}else{o+=u+p.map(z=>P(...z)).join(' ');x=a;y=b}}}
+   else{const p=[];for(let j=0;j<n;j+=2)p.push([v[j]+(rel?x:0),v[j+1]+(rel?y:0)]);const[a,b]=p[p.length-1];if(u==='L'||u==='T'){seg(a,b)}else if(u==='M'){o+='M'+P(a,b);x=sx=a;y=sy=b;c=rel?'l':'L'}else if(fine&&(u==='C'||u==='Q')){let c=u==='C'?[[x,y],...p]:[[x,y],[x+(p[0][0]-x)*2/3,y+(p[0][1]-y)*2/3],[a+(p[0][0]-a)*2/3,b+(p[0][1]-b)*2/3],[a,b]];
+     const me=(A,B,t)=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t],n=Math.max(1,Math.ceil(Math.hypot(a-x,b-y)*Math.hypot(m[0],m[1])/fine));
+     for(let j=n;j>0;j--){const t=1/j,q0=me(c[0],c[1],t),q1=me(c[1],c[2],t),q2=me(c[2],c[3],t),r0=me(q0,q1,t),r1=me(q1,q2,t),z=me(r0,r1,t);o+='C'+[q0,r0,z].map(k=>P(...k)).join(' ');c=[z,r1,q2,c[3]]}x=a;y=b}
+    else{o+=u+p.map(z=>P(...z)).join(' ');x=a;y=b}}}
   return o};
- const passo=piega.passo||4,S=[[1,0,0,1,0,0]],attr=(t,n)=>{const z=t.match(new RegExp('\\s'+n+'="([^"]*)"'));return z?z[1]:null};let fermi=0,arti=0,o='';const W0=W;
- for(const t of svg.split(/(<[^>]+>)/)){W=arti&&W0.arto||W0;if(!t.startsWith('<')){o+=t;continue}
-  if(t.startsWith('</g')||t.startsWith('</clipPath')||t.startsWith('</defs')){if(arti===S.length)arti=0;S.pop();if(fermi)fermi--;o+=t;continue}
+ const passo=piega.passo||4,fine=passo<4?passo*1.4:0,S=[[1,0,0,1,0,0]],attr=(t,n)=>{const z=t.match(new RegExp('\\s'+n+'="([^"]*)"'));return z?z[1]:null};let fermi=0,arti=0,dritti=0,o='';const W0=W;
+ for(const t of svg.split(/(<[^>]+>)/)){W=dritti&&W0.dritto||arti&&W0.arto||W0;if(!t.startsWith('<')){o+=t;continue}
+  if(t.startsWith('</g')||t.startsWith('</clipPath')||t.startsWith('</defs')){if(arti===S.length)arti=0;if(dritti===S.length)dritti=0;S.pop();if(fermi)fermi--;o+=t;continue}
   const ch=t.endsWith('/>'),tr=attr(t,'transform'),M=S[S.length-1];
   if(/^<(g|clipPath|defs)\b/.test(t)){if(ch){o+=t;continue}const fe=attr(t,'data-fermo');S.push(tr?mul(M,mat(tr)):M);
-   if(/data-arto/.test(t)){arti=S.length;o+=t;continue}if(fermi){fermi++;o+=t;continue}if(fe!==null){const[a,b]=ap(M,...fe.split(' ').map(Number)),[p,q]=W(a,b),im=inv([M[0],M[1],M[2],M[3],0,0]),[dx,dy]=ap(im,p-a,q-b);fermi=1;o+=t.replace(/<g[^>]*>/,`<g transform="translate(${F(dx)} ${F(dy)}) ${tr||''}">`);continue}o+=t;continue}
+   if(/data-dritto/.test(t)){dritti=S.length;o+=t;continue}if(/data-arto/.test(t)){arti=S.length;o+=t;continue}if(fermi){fermi++;o+=t;continue}if(fe!==null){const[a,b]=ap(M,...fe.split(' ').map(Number)),[p,q]=W(a,b),im=inv([M[0],M[1],M[2],M[3],0,0]),[dx,dy]=ap(im,p-a,q-b);fermi=1;o+=t.replace(/<g[^>]*>/,`<g transform="translate(${F(dx)} ${F(dy)}) ${tr||''}">`);continue}o+=t;continue}
   if(fermi||!/^<(path|circle|ellipse|rect|text|use)\b/.test(t)){o+=t;continue}
-  if(t.startsWith('<path')){const d=attr(t,'d');o+=d?t.replace(` d="${d}"`,()=>` d="${via(d,tr?mul(M,mat(tr)):M)}"`):t;continue}
-  const n=k=>+attr(t,k)||0,re=t.startsWith('<rect'),cx=re?n('x')+n('width')/2:n(attr(t,'cx')!==null?'cx':'x'),cy=re?n('y')+n('height')/2:n(attr(t,'cy')!==null?'cy':'y'),E=tr?mul(M,mat(tr)):M,[a,b]=ap(E,cx,cy),[p,q]=W(a,b),[dx,dy]=ap(inv([M[0],M[1],M[2],M[3],0,0]),p-a,q-b);
+  if(t.startsWith('<path')){const d=attr(t,'d');if(d&&!arti&&!dritti&&W0.tronco){let mx=0,mi=99,my=0;W=(x,y)=>{if(y<48)mx=Math.max(mx,Math.abs(x));mi=Math.min(mi,Math.abs(x));my=Math.max(my,y);return[x,y]};via(d,tr?mul(M,mat(tr)):M);W=mi>9.6&&my<56?W0.arto:mx<10.4?W0.tronco:mi>5&&my<56?W0.arto:W0}o+=d?t.replace(` d="${d}"`,()=>` d="${via(d,tr?mul(M,mat(tr)):M)}"`):t;continue}
+  const n=k=>+attr(t,k)||0,re=t.startsWith('<rect'),cx=re?n('x')+n('width')/2:n(attr(t,'cx')!==null?'cx':'x'),cy=re?n('y')+n('height')/2:n(attr(t,'cy')!==null?'cy':'y'),E=tr?mul(M,mat(tr)):M,[a,b]=ap(E,cx,cy),[p,q]=(W0.tronco&&!dritti&&Math.abs(a)>10.2&&b>24&&b<55.5?W0.arto:W)(a,b),[dx,dy]=ap(inv([M[0],M[1],M[2],M[3],0,0]),p-a,q-b);
   if(Math.abs(dx)+Math.abs(dy)<.01){o+=t;continue}const nt=`translate(${F(dx)} ${F(dy)})`;o+=tr?t.replace(` transform="${tr}"`,` transform="${nt} ${tr}"`):t.replace(/^<\w+/,z=>`${z} transform="${nt}"`)}
  return o}
 function figurino(r,vb,w=200,h=229,X){const L0=FIGD[r.corpo?'m':'f'],L=r.apre?{...L0,d:L0.D,g:L0.G,e:L0.E}:L0,g=r.giacca,tu=g===6,sk=PELLE[r.pelle],id='g'+(++rn),k=tu?4:r.sotto,cam=r.camicia,ch=[1,3,5].reduce((t,i,j)=>t+parseInt(cam.slice(i,i+2),16)*[.3,.59,.11][j],0)>150?1:0;
@@ -803,7 +812,7 @@ function figurino(r,vb,w=200,h=229,X){const L0=FIGD[r.corpo?'m':'f'],L=r.apre?{.
  let x=(k===1?pi+ga:ga+pi)+L.d[g]+`<g data-arto="1">${L.h[r.mani]}</g>`+L.g[g]+(r.corpo?'':ACCENNO(SENO[r.fisico||0]))+fa+L.e[g][ch]+(r.collo===1&&!tu?L.x[0].replaceAll('#1a5fa8','#171a21').replaceAll('#3b8fe0','#23262f'):r.collo===2?L.x[1].replaceAll('#3b8fe0','#f2d25c').replaceAll('#f0c667','#b5651d'):r.collo>2?`<g${r.corpo?'':' transform="translate(0 4) scale(.94 .96)"'}>${COL[r.collo-3]}</g>`:'');
  if(X)x=X.sotto+(()=>{const ac=r.corpo?'':ACCENNO(SENO[r.fisico||0]);return x.replace(L.g[g]+ac+fa,()=>L.g[g]+ac+(X.ruolo||'')+fa+(X.sopra||''))})()+X.davanti;
  x=x.replaceAll('@s','fill="none" stroke="#171a21"').replaceAll('@l','stroke-linecap="round" stroke-linejoin="round" ').replaceAll('@i',id).replaceAll('@k',sk).replaceAll('@K',tono(sk,-.2)).replaceAll('@c',cam).replaceAll('@m',CUC[r.cucito||0]);
- const W=sagoma(r);if(W){piega.passo=r.corpo?4:1.5;x=piega(x,W);piega.passo=4}
+ const W=sagoma(r);if(W){piega.passo=r.corpo?4:2.2;x=piega(x,W);piega.passo=4}
  return`<svg viewBox="${vb||'-42.4 5.5 84.8 97'}" width="${w}" height="${h}" aria-hidden="true">${X?X.fondo:'<rect x="-60" y="0" width="120" height="110" fill="#dcebf8"/>'}${x}</svg>`}
 const COL=(()=>{const f=(d,c,w=.45)=>`<path d="${d}" fill="${c}" stroke="#171a21" stroke-width="${w}" stroke-linejoin="round"/>`,g=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;return[
  f('M0 20L-3.600 18.200V22Z','#b23a35')+f('M0 20L3.600 18.200V22Z','#b23a35')+f('M-.8 19.200H.8V20.900H-.8Z','#8f2d29',.35),
