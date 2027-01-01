@@ -519,8 +519,8 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
   s+=rete((f,y)=>{const x=bordo(BB,y)+2.5,u=x+(54-x)*f-32;return[32+u*.9945,y-u*.1045]},[0,1,2,3,4,5].map(i=>A+5+ph*i),.45);
   T.forEach((z,i)=>{const y=A+5+ph*(i+.5),x=bordo(BB,y)+2.5;s+=`<g transform="rotate(-6 32 ${y.toFixed(1)})">${punti(x,y,54-x,z,ph*.31)}</g>`});
   const bx=bordo(BB,A)+4,by=A-2;return`<clipPath id="${id}f"><path d="${BRX}"/></clipPath><g clip-path="url(#${id}f)">${s}</g>`+p(BRX,'none')+c(bx,by,6.2,'#e3b550',2,'#7d5312')+c(bx-2,by-2,2,'#fff3c0',0)})();
+ if(!M){const e=SENO[r.fisico||0],st=(k,c,a)=>`<stop offset="${k}" stop-color="${c}" stop-opacity="${(a*e).toFixed(3)}"/>`;o+=`<defs><radialGradient id="${id}v" cx=".52" cy=".36" r=".7">${st(0,'#ffffff',.12)}${st(.4,'#ffffff',.03)}${st(.55,'#0d0f15',.02)}${st(.78,'#0d0f15',.13)}${st(1,'#0d0f15',.28)}</radialGradient></defs>`+due(`<ellipse cx="72" cy="212" rx="27" ry="28" fill="url(#${id}v)"/>`)}
  o+=r.braccio?mir(un)+mir(tr+ep):un+tr+ep;
- if(!M){const e=SENO[r.fisico||0];o+=due(`<path d="M52 242C50 224 58 212 72 211C86 211 92 222 91 242Z" fill="#ffffff" opacity="${(.07*e).toFixed(3)}"/><path d="M52 242C50 226 56 213 69 211C59 218 56 230 58 242Z" fill="#171a21" opacity="${(.13*e).toFixed(3)}"/>`)+`<path d="M88 242C93 234 95 226 95 218L105 218C105 226 107 234 112 242Z" fill="#171a21" opacity="${(.1*e).toFixed(3)}"/>`}
  o+='</g>';{const Z=spalle(r);if(Z){piega.passo=18;o=o.slice(0,t1)+piega(o.slice(t1),Z);piega.passo=4}}
   // orecchie e volto
  t2=o.length;o+='<g transform="translate(0 -4)">';o+=due(p(`M${100-W+3} 88C${100-W-9} 80 ${100-W-9} 108 ${100-W+4} 111Z`,sk,2.4)+l(`M${100-W-2} 93C${100-W-5} 96 ${100-W-2} 101 ${100-W+1} 103`,sd,2));
@@ -726,14 +726,14 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
 /* corporatura e statura: una deformazione che si porta dietro corpo e divisa insieme.
    T = larghezza del tronco alle altezze 18 22 30 38 46 54 64 78 97; b = spessore delle braccia; p = curva della pancia; B = spalle e n = collo nella fototessera */
 /* quanto si nota il seno sotto la divisa, per corporatura: solo un accenno */
-const SENO=[1,.65,.8,.85,.8,1.15,1.3,1.05,.8,.85,1.2,1.1,1.1,1,1,.7],ACCENNO=e=>{const g=x=>x+`<g transform="scale(-1 1)">${x}</g>`;return g(`<path d="M.9 33.2C1.900 36.300 5.900 36.900 7.700 33.100C7.300 37.600 2 38.300 .9 33.200Z" fill="#171a21" opacity="${(.2*e).toFixed(2)}"/><path d="M2.300 28.600C3.300 27 5.600 26.900 6.700 28.700C5.500 28.100 3.500 28 2.300 28.600Z" fill="#ffffff" opacity="${(.13*e).toFixed(2)}"/>`)};
+const SENO=[1,.65,.8,.85,.8,1.15,1.3,1.05,.8,.85,1.2,1.1,1.1,1,1,.7],ACCENNO=e=>{const g=x=>x+`<g transform="scale(-1 1)">${x}</g>`,st=(k,c,a)=>`<stop offset="${k}" stop-color="${c}" stop-opacity="${(a*e).toFixed(3)}"/>`;return`<defs><radialGradient id="@iv" cx=".52" cy=".36" r=".7">${st(0,'#ffffff',.13)}${st(.4,'#ffffff',.03)}${st(.58,'#0d0f15',.02)}${st(.8,'#0d0f15',.1)}${st(1,'#0d0f15',.2)}</radialGradient><linearGradient id="@iw" x1="0" y1="0" x2="0" y2="1">${st(0,'#0d0f15',.06)}${st(.22,'#0d0f15',.26)}${st(.55,'#0d0f15',.14)}${st(1,'#0d0f15',0)}</linearGradient></defs>`+g(`<path d="M.8 30.600C1.800 32.300 2.900 32.700 4.200 32.600C5.700 32.500 6.900 31.500 7.500 29.800C7.900 33 7 36.600 4.600 38.800C2.500 37.200 1 33.800 .8 30.600Z" fill="url(#@iw)"/><path d="M.6 28.400C.6 25.900 2.200 24.200 4.100 24.200C6.200 24.200 7.700 26.100 7.600 28.900C7.500 31.600 6 33.200 4.100 33.200C2.100 33.200 .6 31.200 .6 28.400Z" fill="url(#@iv)"/>`)};
 const FIS=[null,
  {T:[.96,.9,.86,.84,.86,.87,.84,.8,.9],b:.78,p:0,B:.88,n:.92,g:1.9,l:.9},
  {T:[.98,.95,.92,.9,.92,.93,.9,.88,.95],b:.87,p:0,B:.94,n:.96,g:1.2,l:.55},
  {T:[1.02,1.08,1.08,1,1,1.03,1.04,1.03,1],b:1.13,p:0,B:1.05,n:1.04},
- {T:[1.1,1.2,1.24,1.1,1.04,1.1,1.15,1.13,1.04],b:1.34,p:0,B:1.14,n:1.13},
+ {T:[1.1,1.2,1.24,1.1,1.04,1.1,1.15,1.13,1.04],b:1.3,p:0,B:1.14,n:1.13},
  {T:[1.05,1.09,1.16,1.22,1.22,1.18,1.14,1.1,1.04],b:1.2,p:.7,B:1.09,n:1.07},
- {T:[1.08,1.14,1.32,1.47,1.48,1.38,1.28,1.2,1.08],b:1.33,p:1.5,B:1.16,n:1.13},
+ {T:[1.08,1.14,1.32,1.47,1.48,1.38,1.28,1.2,1.08],b:1.26,p:1.5,B:1.16,n:1.13},
  {T:[1,.99,1.03,1.04,1.17,1.24,1.22,1.14,1.03],b:1.06,p:0,B:1.01,n:1},
  {T:[1,1.02,.98,.9,.93,.96,.95,.94,.98],b:.95,p:0,B:1.01,n:1,g:1.1,l:.4},
  {T:[1.08,1.17,1.16,1,.95,.96,.97,.96,.98],b:1.14,p:0,B:1.12,n:1.05,g:.7,l:.3},
@@ -741,14 +741,25 @@ const FIS=[null,
  {T:[1,1.03,1.08,1.1,1.13,1.13,1.1,1.07,1.02],b:1.12,p:.35,B:1.04,n:1.03,g:.3,l:.2},
  {T:[1,1.02,1.12,1.34,1.36,1.14,1,.96,.98],b:.98,p:1.9,B:1,n:1.02,g:.9,l:.5},
  {T:[1.1,1.16,1.2,1.2,1.18,1.18,1.18,1.16,1.1],b:1.3,p:.2,B:1.12,n:1.16,g:.4,l:.5},
- {T:[1.14,1.28,1.38,1.36,1.32,1.28,1.26,1.2,1.1],b:1.5,p:.6,B:1.22,n:1.2,g:.4,l:.6},
+ {T:[1.14,1.28,1.38,1.36,1.32,1.28,1.26,1.2,1.1],b:1.34,p:.6,B:1.22,n:1.2,g:.4,l:.6},
  {T:[1.02,1,.9,.82,.84,.86,.83,.8,.92],b:.8,p:0,B:.97,n:.9,g:2.4,l:1.1}],
  STA=[[1,1],[.76,.95],[.88,.98],[1.1,1.01],[1.2,1.03]],YT=[18,22,30,38,46,54,64,78,97],
  inter=(X,Y,x)=>{if(x<=X[0])return Y[0];for(let i=1;i<X.length;i++)if(x<=X[i]){const t=(x-X[i-1])/(X[i]-X[i-1]),u=t*t*(3-2*t);return Y[i-1]+(Y[i]-Y[i-1])*u}return Y[Y.length-1]};
-function sagoma(r){const f=FIS[r.fisico||0],[la,ta]=STA[r.statura||0],M=r.corpo,T=M?[8.4,8.6,8.7,8.5,9.4,10.8,13,30,30]:[7.3,7.5,7.6,7.2,8.2,10.4,13,30,30];const se=M?0:SENO[r.fisico||0];if(!f&&la===1&&M)return null;
- const yy=y=>y>=93?y:y>=50?93-(93-y)*la:y>=18?93-43*la-(50-y)*ta:93-43*la-32*ta-(18-y);
- return(x,y)=>{if(se){const g=x<0?-1:1,dx=Math.abs(x)-3.7,dy=y-31.3,d=Math.hypot(dx,dy)/5.6;if(d<1){const k=se*.34*(1-d)*(1-d)*(1+2*d);x=g*Math.max(0,Math.abs(x)+dx*k);y+=dy*k+se*.5*(1-d)*(1-d)}x*=inter([22,28,33,42,48,58,66],[1,1+.035*se,1+.03*se,.95,.985,1.03,1],y)}
-  const a=Math.abs(x),g=x<0?-1:1;let X=a,Y=y;if(f){const t=inter(YT,f.T,y),q=inter(YT,T,y),k=y<20?Math.max(0,(y-16)/4):y<36?1:y<52?1-.6*(y-36)/16:Math.max(0,.4-.4*(y-52)/4),b=1+(f.b-1)*k,e=Math.min(1,Math.max(0,(a-q)/2)),j=y<36?0:3.5*(1+(f.b-1)*Math.min(1,y<20?0:1)-b)*e*e*(3-2*e),A=q+7;X=a<=q?a*t:a<=A?q*t+(a-q)*b+j:q*t+7*b+j+a-A;if(a>q){const u=Math.min(1,Math.max(0,(y-21)/27)),v=Math.min(1,(a-q)/1.2);X+=(f.g||0)*u*(2-u)*v*v*(3-2*v)}if(y>56){const h=Math.min(1,(y-56)/16),z=Math.min(1,a/.35),c=M?4.9:4.3;if(t<1)X+=(c*(1-t))*h*z;X+=(f.l||0)*Math.min(1,(y-56)/41)*z}if(y<17)X=a*(1+(f.n-1)*.9);if(f.p&&y>34&&y<56&&a<q)Y+=f.p*Math.sin((y-34)/22*Math.PI)*(1-(a/q)**2)}return[g*X,yy(Y)]}}
+function sagoma(r){const M=r.corpo,f=FIS[r.fisico||0]||{T:YT.map(()=>1),b:1,p:0},[la,ta]=STA[r.statura||0],T=M?[8.4,8.6,8.7,8.5,9.4,10.8,13,30,30]:[7.3,7.5,7.6,7.2,8.2,10.4,13,30,30];if(M&&la===1&&!r.fisico)return null;
+ const se=M?0:SENO[r.fisico||0],yy=y=>y>=93?y:y>=50?93-(93-y)*la:y>=18?93-43*la-(50-y)*ta:93-43*la-32*ta-(18-y),liscio=u=>(u=Math.min(1,Math.max(0,u)),u*u*(3-2*u)),
+  largo=y=>inter(YT,f.T,y)*(M?1:inter([20,28,34,43,49,58,66],[1,1+.03*se,1,.945,.985,1.03,1],y)),q=y=>inter(YT,T,y),
+  // il braccio: scende dritto dalla spalla al polso; si sposta con la spalla in alto e con i fianchi in basso, e si ingrossa attorno al proprio asse
+  s0=q(22)*(f.T[1]-1),s1=Math.max(...[40,44,48].map(y=>q(y)*(largo(y)-1)))*.82+(f.g||0),asse=y=>(M?inter([20,24,28,34,40,46,53],[8.1,10.3,11.5,12.4,12.9,13,12.9],y):inter([23,27,31,37,42,48,55],[6.6,8.6,9.5,10.2,10.6,11,11.2],y)),
+  grosso=y=>1+(f.b-1)*inter([19,27,35,44,50,53],[.1,1,1,.55,.2,0],y),
+  arto=(a,y)=>{const u=Math.min(1,Math.max(0,(y-22)/28)),c=asse(y),h=2.8;return c+s0+(s1-s0)*u+(Math.abs(a-c)<h?(a-c)*grosso(y):(a-c)+Math.sign(a-c)*h*(grosso(y)-1))};
+ const W=(x,y)=>{const g=x<0?-1:1;let a=Math.abs(x),Y=y;
+  if(se&&y<40){const dx=a-3.7,dy=y-28.6,d=Math.hypot(dx,dy)/4.8;if(d<1){const k=se*.3*(1-d)*(1-d)*(1+2*d);a=Math.max(0,a+dx*k);Y+=dy*k}}
+  const t=largo(y),e=q(y);let X;if(a<=e)X=a*t;else{const v=y>50?liscio((56-y)/5)*liscio((a-e)/1.6):liscio((a-e)/1.6);X=(e*t+a-e)*(1-v)+arto(a,y)*v}
+  if(y<17)X=a*(1+((f.n||1)-1)*.9);
+  if(f.p&&y>34&&y<56&&a<e)Y+=f.p*Math.sin((y-34)/22*Math.PI)*(1-(a/e)**2);
+  if(y>56){const h=Math.min(1,(y-56)/16),z=Math.min(1,a/.35),c=M?4.9:4.3;if(t<1)X+=c*(1-t)*h*z;X+=(f.l||0)*Math.min(1,(y-56)/41)*z}
+  return[g*X,yy(Y)]};
+ W.arto=(x,y)=>[(x<0?-1:1)*arto(Math.abs(x),y),yy(y)];return W}
 function spalle(r){const f=FIS[r.fisico||0];if(!f)return null;return(x,y)=>{const a=Math.abs(x-100),g=x<100?-1:1,k=Math.min(1,Math.max(0,(y-150)/22)),c=24;return[100+g*(a<=c?a*f.n:c*f.n+(a-c)*(1+(f.B-1)*k)),y]}}
 /* la custodia e gli oggetti appesi non si deformano: si spostano interi e restano della stessa misura su ogni corpo */
 function rigido(k,x){if(k==='custodia'||k==='custodia_sx')return x.replace(/<g transform="translate\(([-\d.]+) ([-\d.]+)\) rotate\(0\) scale\(\.18\)">[\s\S]*?<\/g>(?:<path[^>]*>){2}/,(z,a,b)=>`<g data-fermo="${a} ${b}">${x.startsWith('<g transform="translate(0 4)')?z.replace('scale(.18)','scale(.1875)'):z}</g>`);
@@ -766,12 +777,12 @@ function piega(svg,W){const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],
    if(u==='H')seg(v[0]+(rel?x:0),y);else if(u==='V')seg(x,v[0]+(rel?y:0));else if(u==='A'){const a=v[5]+(rel?x:0),b=v[6]+(rel?y:0);o+=`A${v.slice(0,5).join(' ')} `+P(a,b);x=a;y=b}
    else{const p=[];for(let j=0;j<n;j+=2)p.push([v[j]+(rel?x:0),v[j+1]+(rel?y:0)]);const[a,b]=p[p.length-1];if(u==='L'||u==='T'){seg(a,b)}else if(u==='M'){o+='M'+P(a,b);x=sx=a;y=sy=b;c=rel?'l':'L'}else{o+=u+p.map(z=>P(...z)).join(' ');x=a;y=b}}}
   return o};
- const passo=piega.passo||4,S=[[1,0,0,1,0,0]],attr=(t,n)=>{const z=t.match(new RegExp('\\s'+n+'="([^"]*)"'));return z?z[1]:null};let fermi=0,o='';
- for(const t of svg.split(/(<[^>]+>)/)){if(!t.startsWith('<')){o+=t;continue}
-  if(t.startsWith('</g')||t.startsWith('</clipPath')||t.startsWith('</defs')){S.pop();if(fermi)fermi--;o+=t;continue}
+ const passo=piega.passo||4,S=[[1,0,0,1,0,0]],attr=(t,n)=>{const z=t.match(new RegExp('\\s'+n+'="([^"]*)"'));return z?z[1]:null};let fermi=0,arti=0,o='';const W0=W;
+ for(const t of svg.split(/(<[^>]+>)/)){W=arti&&W0.arto||W0;if(!t.startsWith('<')){o+=t;continue}
+  if(t.startsWith('</g')||t.startsWith('</clipPath')||t.startsWith('</defs')){if(arti===S.length)arti=0;S.pop();if(fermi)fermi--;o+=t;continue}
   const ch=t.endsWith('/>'),tr=attr(t,'transform'),M=S[S.length-1];
   if(/^<(g|clipPath|defs)\b/.test(t)){if(ch){o+=t;continue}const fe=attr(t,'data-fermo');S.push(tr?mul(M,mat(tr)):M);
-   if(fermi){fermi++;o+=t;continue}if(fe!==null){const[a,b]=ap(M,...fe.split(' ').map(Number)),[p,q]=W(a,b),im=inv([M[0],M[1],M[2],M[3],0,0]),[dx,dy]=ap(im,p-a,q-b);fermi=1;o+=t.replace(/<g[^>]*>/,`<g transform="translate(${F(dx)} ${F(dy)}) ${tr||''}">`);continue}o+=t;continue}
+   if(/data-arto/.test(t)){arti=S.length;o+=t;continue}if(fermi){fermi++;o+=t;continue}if(fe!==null){const[a,b]=ap(M,...fe.split(' ').map(Number)),[p,q]=W(a,b),im=inv([M[0],M[1],M[2],M[3],0,0]),[dx,dy]=ap(im,p-a,q-b);fermi=1;o+=t.replace(/<g[^>]*>/,`<g transform="translate(${F(dx)} ${F(dy)}) ${tr||''}">`);continue}o+=t;continue}
   if(fermi||!/^<(path|circle|ellipse|rect|text|use)\b/.test(t)){o+=t;continue}
   if(t.startsWith('<path')){const d=attr(t,'d');o+=d?t.replace(` d="${d}"`,()=>` d="${via(d,tr?mul(M,mat(tr)):M)}"`):t;continue}
   const n=k=>+attr(t,k)||0,re=t.startsWith('<rect'),cx=re?n('x')+n('width')/2:n(attr(t,'cx')!==null?'cx':'x'),cy=re?n('y')+n('height')/2:n(attr(t,'cy')!==null?'cy':'y'),E=tr?mul(M,mat(tr)):M,[a,b]=ap(E,cx,cy),[p,q]=W(a,b),[dx,dy]=ap(inv([M[0],M[1],M[2],M[3],0,0]),p-a,q-b);
@@ -788,7 +799,8 @@ function figurino(r,vb,w=200,h=229,X){const L0=FIGD[r.corpo?'m':'f'],L=r.apre?{.
   if(r.giro===1){const x=bordo(BB,B)-.1,y=B-1.3,q=v=>v.toFixed(2);h+=[`M${q(x)} ${q(y)}C${q(x-3.2)} ${q(y+2)} ${q(x-2)} ${q(y+6)} ${q(x-3.6)} ${q(y+10)}`,`M${q(x+.6)} ${q(y+.4)}C${q(x-1.2)} ${q(y+4)} ${q(x+.2)} ${q(y+8)} ${q(x-.5)} ${q(y+13)}`].map(d=>tira(d,K,2.9)+tira(d,TESS,2)+tira(d,'#8b95a3',.25,cu)).join('')+`<path d="M${q(x-1.2)} ${q(y-1.3)}h2.6v2.7h-2.6Z" fill="${TESS}" stroke="${K}" stroke-width=".45"/>`}
   const bx=bordo(BB,A)+1.5,by=A-.5;return h+`<circle cx="${bx.toFixed(2)}" cy="${by}" r="1.75" fill="#e3b550" stroke="#7d5312" stroke-width=".45"/><circle cx="${(bx-.5).toFixed(2)}" cy="${by-.5}" r=".6" fill="#fff3c0"/>`})();
  let fa=r.braccio?sp(un):un;if(!r.corpo)fa=`<g transform="translate(0 4) scale(.96)">${fa}</g>`;
- let x=(k===1?pi+ga:ga+pi)+L.d[g]+L.h[r.mani]+L.g[g]+(r.corpo?'':ACCENNO(SENO[r.fisico||0]))+fa+L.e[g][ch]+(r.collo===1&&!tu?L.x[0].replaceAll('#1a5fa8','#171a21').replaceAll('#3b8fe0','#23262f'):r.collo===2?L.x[1].replaceAll('#3b8fe0','#f2d25c').replaceAll('#f0c667','#b5651d'):r.collo>2?`<g${r.corpo?'':' transform="translate(0 4) scale(.94 .96)"'}>${COL[r.collo-3]}</g>`:'');
+ fa=fa&&`<g data-arto="1">${fa}</g>`;
+ let x=(k===1?pi+ga:ga+pi)+L.d[g]+`<g data-arto="1">${L.h[r.mani]}</g>`+L.g[g]+(r.corpo?'':ACCENNO(SENO[r.fisico||0]))+fa+L.e[g][ch]+(r.collo===1&&!tu?L.x[0].replaceAll('#1a5fa8','#171a21').replaceAll('#3b8fe0','#23262f'):r.collo===2?L.x[1].replaceAll('#3b8fe0','#f2d25c').replaceAll('#f0c667','#b5651d'):r.collo>2?`<g${r.corpo?'':' transform="translate(0 4) scale(.94 .96)"'}>${COL[r.collo-3]}</g>`:'');
  if(X)x=X.sotto+(()=>{const ac=r.corpo?'':ACCENNO(SENO[r.fisico||0]);return x.replace(L.g[g]+ac+fa,()=>L.g[g]+ac+(X.ruolo||'')+fa+(X.sopra||''))})()+X.davanti;
  x=x.replaceAll('@s','fill="none" stroke="#171a21"').replaceAll('@l','stroke-linecap="round" stroke-linejoin="round" ').replaceAll('@i',id).replaceAll('@k',sk).replaceAll('@K',tono(sk,-.2)).replaceAll('@c',cam).replaceAll('@m',CUC[r.cucito||0]);
  const W=sagoma(r);if(W)x=piega(x,W);
