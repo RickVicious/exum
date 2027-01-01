@@ -1006,7 +1006,7 @@ function disegnaPalco(){const r=vesti(S.foto),corpo=riempi(intero(r,dove,corredo
   $('palco').style.background=c?dove?'linear-gradient(#0a1440,#24429e 65%,#6f93e6)':'#e6eefb':r.sfondo;$('foto').innerHTML=c?corpo:volto;$('palco').dataset.vista=vista;
   if(c){const q=$('palco'),l=Math.min(138,122*(q.clientWidth/q.clientHeight||1));$('foto').firstElementChild.setAttribute('viewBox',`${-l/2} -18 ${l} 122`)}
   $('scambia').innerHTML=(c?riempi(ritratto(r),'xMidYMin slice'):riempi(intero(r,dove,corredo()),'xMidYMid meet'))+(c?'Volto':'Figura');$('scambia').setAttribute('aria-label',c?'Mostra il volto':'Mostra la figura intera');
-  $('luogo').hidden=!c;$('luogo').innerHTML=['In città','Anomalia'].map((t,i)=>`<button data-luogo="${i}" aria-pressed="${i===dove}">${t}</button>`).join('')+'<button data-png="0">Scarica PNG</button>';
+  $('luogo').innerHTML=(c?['In città','Anomalia']:[]).map((t,i)=>`<button data-luogo="${i}" aria-pressed="${i===dove}">${t}</button>`).join('')+'<button data-scarica>Scarica PNG</button>';
   $('figure').innerHTML=RV.corpo.map((t,i)=>`<button data-r="corpo:${i}" aria-pressed="${r.corpo===i}">${t}</button>`).join('');$('base').textContent=fotoPrima?'Annulla':'Aspetto iniziale'}
 function disegnaFoto(tutto=true){const r=vesti(S.foto),n=S.nome,c1=prima();
   $('tessera').innerHTML=r.fatto?`<button class="tess" data-apri="figura" aria-label="Mostra la figura intera">${ritratto(r)}<span><b>${esc(n||'Senza nome')}</b><small>${S.matr?'Matricola '+esc(S.matr):'Matricola da assegnare'}</small><em>Figura intera</em></span></button>${pezzi(r)}<button data-apri="crea">Modifica l’aspetto</button>`:`<button class="slot vuoto" data-apri="crea"><span>+</span><span>Comporre aspetto e divisa</span><span></span></button>`;
@@ -1183,6 +1183,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.dataset.sch){vaiScheda(+b.dataset.sch);$('schede').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
   else if(b.dataset.pezzo){crea(FT.findIndex(x=>x[0]==='Divisa'),b.dataset.pezzo)}
   else if(b.dataset.luogo){dove=+b.dataset.luogo;disegnaPalco();$('luogo').children[dove].focus({preventScroll:true})}
+  else if(b.dataset.scarica!=null){menu('Scarica PNG',`<p>La figura intera, così com’è adesso, ${dove?'nell’anomalia':'in città'}.</p><div class="lista"><button data-png="0" data-in="${dove}">Con lo sfondo</button><button data-png="1" data-in="${dove}">Senza sfondo</button></div>`,null)}
   else if(b.dataset.png){salvaPng(b.dataset.in?+b.dataset.in:dove,b.dataset.png==='1',b)}
   else if(b.dataset.vista!=null){vista=vista==='corpo'?'volto':'corpo';disegnaPalco()}
   else if(b.dataset.tipica!=null){const c=b.dataset.tipica,w=vesti(S.foto);if(c){S.guida=c===alta()?'':c;S.foto.div=1}else if(S.foto.div){VS.forEach(x=>S.foto[x]=w[x]);S.foto.apre=w.apre;S.foto.div=0}S.foto.fatto=1;fatto()}
