@@ -351,6 +351,8 @@ const CAM=[['Bianca','#ffffff'],['Verde','#2c5a45'],['Rossa','#b23a35'],['Ocra',
 const SFO=[['Azzurro','#c3d6f2'],['Cobalto','#2a4fc0'],['Sabbia','#ecdcb9'],['Salvia','#b9d3bf'],['Rosa','#f2cdd3'],['Lilla','#d3c6ea'],['Grigio','#cfd5dd'],['Notte','#1a2142'],['Bianco','#f6f8fb'],['Pesca','#f4d3bd'],['Ocra','#d9ab55'],['Petrolio','#1f6a74'],['Bordeaux','#7a2a3a'],['Menta','#c2e4dc']];
 const RV={
  corpo:['Femminile','Maschile'],
+ fisico:['Media','Esile','Magra','Atletica','Muscolosa','Robusta','Corpulenta','Fianchi larghi'],
+ statura:['Media','Molto bassa','Bassa','Alta','Molto alta'],
  viso:['Ovale','Tondo','Squadrato','Affilato','Lungo','A cuore','Zigomi alti','Mascella larga','Minuto','Paffuto','Scavato','Massiccio','Triangolare'],
  taglio:['Rasati','Ciuffo di lato','Frangia','Riga in mezzo','Spettinati','All’indietro','Ricci','Onde','Ciuffo sull’occhio','Cresta','A punte','Corti con riga','Frangetta corta','Ciocche lunghe','Nessuno','Sfilati','A tendina','Asimmetrici','Treccine','Ciuffo alto','Mossi dal vento','Frangia obliqua','Due ciocche','Frangia a punta','Rasati ai lati','Lunghi sugli occhi','Alti e pieni','Corti sfumati','Pompadour','Undercut','A spazzola','Ricci corti','Riga laterale lunga','Frangia cortissima','Stempiati','Radi in cima','Frangia sfilata','Ciuffo riccio','Onde corte','Frangia piena','Ciocca ribelle','Cresta morbida','Indietro con ciocche','A scodella','Due blocchi','High top','Twist corti','Locs corte','Liberty spikes','Frohawk','Militare','Riporto','Bantu knots','Fulani braids','Alveare','Rotoli anni Quaranta','Ali anni Settanta','Onde anni Venti','Hime cut','Shag','Pixie','Trecce francesi','Scalati anni Novanta','Due antenne','Pin-up','Ciocca intrecciata','Frangia ad arco','Frangia incrociata','Doppia riga','Frangia a zanne','Medusa','Punte da eroe','A fiamma','Frangia fermata','Frangia tra gli occhi','Frangia in diagonale','Caschetto pieno'],
  lati:['Come il taglio','Dietro le orecchie','Ciocche corte','Alla mandibola','Lunghe','Curve verso il viso','Squadrate','Ondulate','Sfilate','Una sola','Una corta e una lunga'],
@@ -377,7 +379,7 @@ const RV={
 const SEGNI=['Lentiggini','Neo','Cicatrice','Cerotto','Guance rosse','Occhiaie','Rughe','Neo sotto l’occhio','Taglio sul labbro','Vitiligine','Cerotto sul naso','Fossette','Pittura','Cicatrice sulla guancia','Cicatrice sul sopracciglio','Occhi di colore diverso','Occhi truccati','Cerotto sul mento','Voglia','Simbolo sotto l’occhio','Lentiggini fitte','Rossore leggero'];
 /* ciuffi: si sommano a qualsiasi taglio, più d'uno alla volta */
 const CIUFFI=['Ciuffo ribelle','Ciuffo a cuore','Ciuffo gigante','Due antenne','Tre ciuffetti','Orecchie di capelli','Corna di capelli','Ciocca tra gli occhi','Due ciocche ai lati','Una ciocca sola','Ciocche con i nastri','Ciocche a boccolo','Trecciolina','Treccia sulla frangia'];
-const RNUOVO=()=>({ciuffi:[],corpo:0,div:1,cucito:0,sotto:0,scarpe:0,mani:0,viso:0,pelle:1,taglio:1,lati:0,dietro:0,capelli:'#3d2820',mec:0,mecc:'#e2bd6c',occhi:0,iride:'#6d4327',soprac:0,naso:0,bocca:0,labbro:0,barba:0,segni:[],occhiali:0,orec:0,testa:0,collo:1,giacca:0,apre:0,braccio:0,giro:0,camicia:'#274b9c',sfondo:'#c3d6f2',fatto:0});
+const RNUOVO=()=>({ciuffi:[],corpo:0,fisico:0,statura:0,div:1,cucito:0,sotto:0,scarpe:0,mani:0,viso:0,pelle:1,taglio:1,lati:0,dietro:0,capelli:'#3d2820',mec:0,mecc:'#e2bd6c',occhi:0,iride:'#6d4327',soprac:0,naso:0,bocca:0,labbro:0,barba:0,segni:[],occhiali:0,orec:0,testa:0,collo:1,giacca:0,apre:0,braccio:0,giro:0,camicia:'#274b9c',sfondo:'#c3d6f2',fatto:0});
 /* aspetto di partenza: i due agenti di spalle nell'opuscolo */
 const INIZ=(c=0)=>({...RNUOVO(),corpo:c,...(c?{taglio:20,dietro:1,capelli:'#1b1f33',iride:'#2c4fae',soprac:0,naso:1,giacca:5,camicia:'#ffffff',collo:0}:{taglio:1,lati:1,dietro:18,capelli:'#7a4526',iride:'#6d4327',giacca:4,sotto:2,camicia:'#23262f',collo:0})});
 const CUC=['#5a6371','#fbfdff','#14161c','#e07a2f','#1f8f9c','#e08aa6','#3f9a62','#c8342f','#7a4fb0','#e3b23a'],GR='#5a6371',GS='#2b313b';
@@ -388,7 +390,7 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
  const p=(d,f,s=2.6,x='')=>`<path d="${d}" fill="${f}" stroke="${s?K:'none'}" stroke-width="${s*.76}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`,l=(d,c=K,s=2.6)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"/>`,c=(x,y,q,f,s=2.2,k=K)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" stroke="${s?k:'none'}" stroke-width="${s}"/>`;
  const mir=x=>`<g transform="translate(200 0) scale(-1 1)">${r.mec===5||r.mec===6?x.replaceAll(`fill="${H}"`,`fill="url(#${id}c)"`).replaceAll(`fill="${HD}"`,`fill="url(#${id}d)"`).replaceAll(`stroke="${HD}"`,`stroke="url(#${id}d)"`):x}</g>`,due=x=>x+mir(x);
  // volto anime: mezza larghezza, mandibola, mento, altezza del mento
- const M=r.corpo===1;let[W,J,C,Y]=[[36,26.5,4.5,138.5],[38,31,8,136],[36,31,11,138],[35,24.5,3,140],[34.5,25.5,4.5,142.5],[37.5,25,3,137.5],[37,24.5,6,140],[36.5,33,13,140.5],[34,26,4.5,134.5],[39,34,10,137.5],[34,23.5,6.5,144],[37.5,34,14,139.5],[38.5,23,2.5,139]][r.viso];if(M){W-=1.2;J=J*.93+1.6;C=C*.8+3;Y+=[5,5,5,4,2,5,4,4,5,4.5,1.5,4.5,4][r.viso]}
+ const M=r.corpo===1;let[W,J,C,Y]=[[36,26.5,4.5,138.5],[38,31,8,136],[36,31,11,138],[35,24.5,3,140],[34.5,25.5,4.5,142.5],[37.5,25,3,137.5],[37,24.5,6,140],[36.5,33,13,140.5],[34,26,4.5,134.5],[39,34,10,137.5],[34,23.5,6.5,144],[37.5,34,14,139.5],[38.5,23,2.5,139]][r.viso];{const k=[0,-1.3,-.6,.2,.8,1.7,3.2,.5][r.fisico||0];J+=k;C+=k*.6;if(k>1)Y+=.7}if(M){W-=1.2;J=J*.93+1.6;C=C*.8+3;Y+=[5,5,5,4,2,5,4,4,5,4.5,1.5,4.5,4][r.viso]}
  // la mandibola passa per il suo punto con una sola tangente, così non fa spigoli
  const jy=Y-(M?18:19),jk=M?.62:1,tj=Math.hypot(W-C-6,Y-97),jx=(W-C-6)/tj,jv=(Y-97)/tj,f1=v=>+v.toFixed(1),gan=g=>[100-g*(J+jx*11*jk),jy-jv*11*jk,100-g*J,jy,100-g*(J-jx*9*jk),jy+jv*9*jk].map(f1),mS=gan(1),mD=gan(-1);
  const volto=`M${100-W} 82C${100-W-.3} 95 ${mS[0]} ${mS[1]} ${mS[2]} ${mS[3]}C${mS[4]} ${mS[5]} ${100-C-7} ${Y-1.5} ${100-C} ${Y}Q100 ${Y+1.5} ${100+C} ${Y}C${100+C+7} ${Y-1.5} ${mD[4]} ${mD[5]} ${mD[2]} ${mD[3]}C${mD[0]} ${mD[1]} ${100+W+.3} 95 ${100+W} 82C${100+W} 30 ${100-W} 30 ${100-W} 82Z`;
@@ -518,8 +520,8 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
   T.forEach((z,i)=>{const y=A+5+ph*(i+.5),x=bordo(BB,y)+2.5;s+=`<g transform="rotate(-6 32 ${y.toFixed(1)})">${punti(x,y,54-x,z,ph*.31)}</g>`});
   const bx=bordo(BB,A)+4,by=A-2;return`<clipPath id="${id}f"><path d="${BRX}"/></clipPath><g clip-path="url(#${id}f)">${s}</g>`+p(BRX,'none')+c(bx,by,6.2,'#e3b550',2,'#7d5312')+c(bx-2,by-2,2,'#fff3c0',0)})();
  o+=r.braccio?mir(un)+mir(tr+ep):un+tr+ep;
+ o+='</g>';{const Z=spalle(r);if(Z){piega.passo=18;o=o.slice(0,t1)+piega(o.slice(t1),Z);piega.passo=4}}
   // orecchie e volto
- o+='</g>';
  t2=o.length;o+='<g transform="translate(0 -4)">';o+=due(p(`M${100-W+3} 88C${100-W-9} 80 ${100-W-9} 108 ${100-W+4} 111Z`,sk,2.4)+l(`M${100-W-2} 93C${100-W-5} 96 ${100-W-2} 101 ${100-W+1} 103`,sd,2));
  if(r.orec===1)o+=due(c(100-W-1,110,2.600,'#e3b550',1.2,'#7d5312'));if(r.orec===2)o+=due(`<circle cx="${100-W-1}" cy="116" r="6" fill="none" stroke="#7d5312" stroke-width="4"/><circle cx="${100-W-1}" cy="116" r="6" fill="none" stroke="#e9c25f" stroke-width="2"/>`);if(r.orec===3)o+=due(l(`M${100-W-1} 110V116`,'#7d5312',1.6)+p(`M${100-W-1} 115L${100-W-5} 124L${100-W-1} 129L${100-W+3} 124Z`,'#62a9dc',1.6));if(r.orec===7)o+=due(c(100-W-1,110,3.200,'#62a9dc',1.300)+c(100-W-2,109,1,'#fbfdff',0));if(r.orec===8)o+=due(c(100-W-1,109,4.200,'#23262f',1.800)+c(100-W-1,109,1.800,'#8b95a3',0));if(r.orec===9)o+=due(`<circle cx="${100-W-1}" cy="121" r="11" fill="none" stroke="#7d5312" stroke-width="4"/><circle cx="${100-W-1}" cy="121" r="11" fill="none" stroke="#e9c25f" stroke-width="2"/>`);if(r.orec===4)o+=c(100-W-1,111,3,'#cdd5de',1.4);if(r.orec===5)o+=due(c(100-W-.5,110.500,2.400,'#e3b550',1.1,'#7d5312')+c(100-W-4,106,2,'#e3b550',1.1,'#7d5312')+c(100-W-6,100.500,1.800,'#e3b550',1.1,'#7d5312'));if(r.orec===6)o+=due(l(`M${100-W-1} 109V114`,'#7d5312',1.6)+p(`M${100-W-1} 113C${100-W-7} 119 ${100-W-6} 129 ${100-W-1} 135C${100-W+4} 129 ${100-W+5} 119 ${100-W-1} 113Z`,'#2f8a5b',1.7)+l(`M${100-W-1} 117V132`,'#d9f0e2',1.1));o+='</g>';
  // capelli davanti, preparati qui per l'ombra sul viso
@@ -720,6 +722,44 @@ function ritratto(r,w=200,h=229,solo){const K='#171a21',gi=[0,1,5,3,0,0,4][r.gia
  return`<svg viewBox="0 0 200 229" width="${w}" height="${h}" aria-hidden="true">${mk2?dt+o.slice(0,fondo.length)+tn(o.slice(fondo.length,t1),1)+o.slice(t1,t2)+tn(o.slice(t2)):o}</svg>`}
 
 /* figurino intero, a livelli, dalla guida della divisa */
+/* corporatura e statura: una deformazione che si porta dietro corpo e divisa insieme.
+   T = larghezza del tronco alle altezze 18 22 30 38 46 54 64 78 97; b = spessore delle braccia; p = curva della pancia; B = spalle e n = collo nella fototessera */
+const FIS=[null,
+ {T:[.93,.86,.83,.83,.85,.86,.85,.84,.95],b:.82,p:0,B:.84,n:.93},
+ {T:[.96,.92,.9,.89,.9,.92,.91,.9,.97],b:.88,p:0,B:.92,n:.97},
+ {T:[1.02,1.08,1.08,1,1,1.03,1.04,1.03,1],b:1.13,p:0,B:1.05,n:1.04},
+ {T:[1.1,1.2,1.24,1.1,1.04,1.1,1.15,1.13,1.04],b:1.34,p:0,B:1.14,n:1.13},
+ {T:[1.05,1.09,1.16,1.22,1.22,1.18,1.14,1.1,1.04],b:1.2,p:.7,B:1.09,n:1.07},
+ {T:[1.08,1.14,1.32,1.47,1.48,1.38,1.28,1.2,1.08],b:1.33,p:1.5,B:1.16,n:1.13},
+ {T:[1,.99,1.03,1.04,1.17,1.24,1.22,1.14,1.03],b:1.06,p:0,B:1.01,n:1}],
+ STA=[[1,1],[.76,.95],[.88,.98],[1.1,1.01],[1.2,1.03]],YT=[18,22,30,38,46,54,64,78,97],
+ inter=(X,Y,x)=>{if(x<=X[0])return Y[0];for(let i=1;i<X.length;i++)if(x<=X[i]){const t=(x-X[i-1])/(X[i]-X[i-1]),u=t*t*(3-2*t);return Y[i-1]+(Y[i]-Y[i-1])*u}return Y[Y.length-1]};
+function sagoma(r){const f=FIS[r.fisico||0],[la,ta]=STA[r.statura||0],M=r.corpo,T=M?[8.4,8.6,8.7,8.5,9.4,10.8,13,30,30]:[7.3,7.5,7.6,7.2,8.2,10.4,13,30,30];if(!f&&la===1)return null;
+ const yy=y=>y>=93?y:y>=50?93-(93-y)*la:y>=18?93-43*la-(50-y)*ta:93-43*la-32*ta-(18-y);
+ return(x,y)=>{const a=Math.abs(x),g=x<0?-1:1;let X=a,Y=y;if(f){const t=inter(YT,f.T,y),q=inter(YT,T,y),k=y<20?Math.max(0,(y-16)/4):y<36?1:y<52?1-.6*(y-36)/16:Math.max(0,.4-.4*(y-52)/4),b=1+(f.b-1)*k,e=Math.min(1,Math.max(0,(a-q)/2)),j=y<36?0:3.5*(1+(f.b-1)*Math.min(1,y<20?0:1)-b)*e*e*(3-2*e),A=q+7;X=a<=q?a*t:a<=A?q*t+(a-q)*b+j:q*t+7*b+j+a-A;if(y<17)X=a*(1+(f.n-1)*.9);if(f.p&&y>34&&y<56&&a<q)Y+=f.p*Math.sin((y-34)/22*Math.PI)*(1-(a/q)**2)}return[g*X,yy(Y)]}}
+function spalle(r){const f=FIS[r.fisico||0];if(!f)return null;return(x,y)=>{const a=Math.abs(x-100),g=x<100?-1:1,k=Math.min(1,Math.max(0,(y-150)/22)),c=24;return[100+g*(a<=c?a*f.n:c*f.n+(a-c)*(1+(f.B-1)*k)),y]}}
+/* applica W(x,y) a tutti i tracciati di un disegno, tenendo conto dei gruppi trasformati; i gruppi con data-fermo si spostano interi */
+function piega(svg,W){const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]],ap=(m,x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]],
+ inv=m=>{const d=m[0]*m[3]-m[1]*m[2];return[m[3]/d,-m[1]/d,-m[2]/d,m[0]/d,(m[2]*m[5]-m[3]*m[4])/d,(m[1]*m[4]-m[0]*m[5])/d]},
+ mat=t=>{let m=[1,0,0,1,0,0];for(const[,f,v]of(t||'').matchAll(/(\w+)\(([^)]*)\)/g)){const n=v.trim().split(/[\s,]+/).map(Number);if(f==='translate')m=mul(m,[1,0,0,1,n[0],n[1]||0]);else if(f==='scale')m=mul(m,[n[0],0,0,n.length>1?n[1]:n[0],0,0]);else if(f==='rotate'){const a=n[0]*Math.PI/180,c=Math.cos(a),s=Math.sin(a),R=[c,s,-s,c,0,0];m=n.length>2?mul(mul(mul(m,[1,0,0,1,n[1],n[2]]),R),[1,0,0,1,-n[1],-n[2]]):mul(m,R)}}return m},F=v=>+v.toFixed(2),
+ via=(d,m)=>{const im=inv(m),P=(x,y)=>{const q=W(...ap(m,x,y)),z=ap(im,q[0],q[1]);return F(z[0])+' '+F(z[1])},t=d.match(/[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?/g)||[];let o='',i=0,x=0,y=0,sx=0,sy=0,c='';
+  const seg=(a,b)=>{const n=Math.max(1,Math.ceil(Math.hypot(a-x,b-y)*Math.hypot(m[0],m[1])/passo));for(let j=1;j<=n;j++)o+='L'+P(x+(a-x)*j/n,y+(b-y)*j/n);x=a;y=b};
+  while(i<t.length){if(/[A-Za-z]/.test(t[i]))c=t[i++];const u=c.toUpperCase(),rel=c!==u;if(u==='Z'){if(Math.hypot(x-sx,y-sy)>.01)seg(sx,sy);o+='Z';x=sx;y=sy;continue}
+   const n={H:1,V:1,C:6,Q:4,S:4,A:7}[u]||2,v=t.slice(i,i+n).map(Number);i+=n;if(v.length<n)break;
+   if(u==='H')seg(v[0]+(rel?x:0),y);else if(u==='V')seg(x,v[0]+(rel?y:0));else if(u==='A'){const a=v[5]+(rel?x:0),b=v[6]+(rel?y:0);o+=`A${v.slice(0,5).join(' ')} `+P(a,b);x=a;y=b}
+   else{const p=[];for(let j=0;j<n;j+=2)p.push([v[j]+(rel?x:0),v[j+1]+(rel?y:0)]);const[a,b]=p[p.length-1];if(u==='L'||u==='T'){seg(a,b)}else if(u==='M'){o+='M'+P(a,b);x=sx=a;y=sy=b;c=rel?'l':'L'}else{o+=u+p.map(z=>P(...z)).join(' ');x=a;y=b}}}
+  return o};
+ const passo=piega.passo||4,S=[[1,0,0,1,0,0]],attr=(t,n)=>{const z=t.match(new RegExp('\\s'+n+'="([^"]*)"'));return z?z[1]:null};let fermi=0,o='';
+ for(const t of svg.split(/(<[^>]+>)/)){if(!t.startsWith('<')){o+=t;continue}
+  if(t.startsWith('</g')||t.startsWith('</clipPath')||t.startsWith('</defs')){S.pop();if(fermi)fermi--;o+=t;continue}
+  const ch=t.endsWith('/>'),tr=attr(t,'transform'),M=S[S.length-1];
+  if(/^<(g|clipPath|defs)\b/.test(t)){if(ch){o+=t;continue}const fe=attr(t,'data-fermo');S.push(tr?mul(M,mat(tr)):M);
+   if(fermi){fermi++;o+=t;continue}if(fe!==null){const[a,b]=fe.split(' ').map(Number),[p,q]=W(a,b),im=inv([M[0],M[1],M[2],M[3],0,0]),[dx,dy]=ap(im,p-a,q-b);fermi=1;o+=t.replace(/<g[^>]*>/,`<g transform="translate(${F(dx)} ${F(dy)}) ${tr||''}">`);continue}o+=t;continue}
+  if(fermi||!/^<(path|circle|ellipse|rect|text|use)\b/.test(t)){o+=t;continue}
+  if(t.startsWith('<path')){const d=attr(t,'d');o+=d?t.replace(` d="${d}"`,()=>` d="${via(d,tr?mul(M,mat(tr)):M)}"`):t;continue}
+  const n=k=>+attr(t,k)||0,re=t.startsWith('<rect'),cx=re?n('x')+n('width')/2:n(attr(t,'cx')!==null?'cx':'x'),cy=re?n('y')+n('height')/2:n(attr(t,'cy')!==null?'cy':'y'),E=tr?mul(M,mat(tr)):M,[a,b]=ap(E,cx,cy),[p,q]=W(a,b),[dx,dy]=ap(inv([M[0],M[1],M[2],M[3],0,0]),p-a,q-b);
+  if(Math.abs(dx)+Math.abs(dy)<.01){o+=t;continue}const nt=`translate(${F(dx)} ${F(dy)})`;o+=tr?t.replace(` transform="${tr}"`,` transform="${nt} ${tr}"`):t.replace(/^<\w+/,z=>`${z} transform="${nt}"`)}
+ return o}
 function figurino(r,vb,w=200,h=229,X){const L0=FIGD[r.corpo?'m':'f'],L=r.apre?{...L0,d:L0.D,g:L0.G,e:L0.E}:L0,g=r.giacca,tu=g===6,sk=PELLE[r.pelle],id='g'+(++rn),k=tu?4:r.sotto,cam=r.camicia,ch=[1,3,5].reduce((t,i,j)=>t+parseInt(cam.slice(i,i+2),16)*[.3,.59,.11][j],0)>150?1:0;
  const pi=L.s[r.scarpe],ga=L.p[k]||L.p[0],F=r.corpo?1:.86;
  const T=r.strisce||[],sp=x=>`<g transform="scale(-1 1)">${x}</g>`,un=!T.length?'':(()=>{const BB=r.corpo?[[20,-10.8],[24,-13.3],[28,-14.4],[34,-15.2],[40,-15.7],[46,-15.7],[53,-15]]:[[20,-9.3],[24,-11.5],[28,-12.4],[34,-13.1],[40,-13.5],[46,-14],[53,-14.2]],[A,B]=r.giro===3?[35.5,51]:[25.5,43.5],ph=(B-A-2.3)/Math.max(T.length,5),K='#171a21',cu='stroke-dasharray=".9 .6"',b=`M-22 ${A-1.4}Q-13 ${A+.6} -4 ${A+1.4}V${B+1.4}Q-13 ${B+.6} -22 ${B-1.4}Z`;let s='';
@@ -734,6 +774,7 @@ function figurino(r,vb,w=200,h=229,X){const L0=FIGD[r.corpo?'m':'f'],L=r.apre?{.
  let x=(k===1?pi+ga:ga+pi)+L.d[g]+L.h[r.mani]+L.g[g]+fa+L.e[g][ch]+(r.collo===1&&!tu?L.x[0].replaceAll('#1a5fa8','#171a21').replaceAll('#3b8fe0','#23262f'):r.collo===2?L.x[1].replaceAll('#3b8fe0','#f2d25c').replaceAll('#f0c667','#b5651d'):r.collo>2?`<g${r.corpo?'':' transform="translate(0 4) scale(.94 .96)"'}>${COL[r.collo-3]}</g>`:'');
  if(X)x=X.sotto+x.replace(L.g[g]+fa,()=>L.g[g]+(X.ruolo||'')+fa+(X.sopra||''))+X.davanti;
  x=x.replaceAll('@s','fill="none" stroke="#171a21"').replaceAll('@l','stroke-linecap="round" stroke-linejoin="round" ').replaceAll('@i',id).replaceAll('@k',sk).replaceAll('@K',tono(sk,-.2)).replaceAll('@c',cam).replaceAll('@m',CUC[r.cucito||0]);
+ const W=sagoma(r);if(W)x=piega(x,W);
  return`<svg viewBox="${vb||'-42.4 5.5 84.8 97'}" width="${w}" height="${h}" aria-hidden="true">${X?X.fondo:'<rect x="-60" y="0" width="120" height="110" fill="#dcebf8"/>'}${x}</svg>`}
 const COL=(()=>{const f=(d,c,w=.45)=>`<path d="${d}" fill="${c}" stroke="#171a21" stroke-width="${w}" stroke-linejoin="round"/>`,g=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;return[
  f('M0 20L-3.600 18.200V22Z','#b23a35')+f('M0 20L3.600 18.200V22Z','#b23a35')+f('M-.8 19.200H.8V20.900H-.8Z','#8f2d29',.35),
@@ -749,14 +790,14 @@ function intero(r,dentro,{classi=[],m1='',m2='',arm='',fod='#2a4fc0',tinta=''}={
  let sotto='',ruolo='',sopra='',davanti='';
  for(const c of classi)for(const k of RUOLO[c]||[]){if(!dentro&&!COMUNI.includes(k))continue;if(k==='zaino')sotto+=Q(k);else if(k==='mischia'||k==='tecnica')ruolo+=tingi(Q(k),tinta);else if(k==='lanterna')davanti+=m2||doppia(m1)?'':sp(Q(k));else davanti+=k==='spuntoni'?tingi(Q(k),tinta):Q(k)}
  if(dentro){if(VESTE[arm])sopra=tingi(L.r[VESTE[arm]],tinta);
-  const[hx,hy]=L.n,mano=(n,g)=>{const k=TIENE[n];if(!k)return'';const lunga=['asta','raffio','raffiop'].includes(k),sc=k==='scudo'||k==='scudos',gu=k==='guanto';return`<g transform="translate(${g*hx} ${hy}) scale(${-g} 1) rotate(${sc||gu?0:lunga?-3:9})">${lunga?sp(FIGD.a[k]):sc?tingi(FIGD.a[k],tinta):FIGD.a[k]}${sc||gu?'':[3,4].includes(r.mani)?FIGD.p.replaceAll('@k','#2b313b').replaceAll('#eef1f5','#4a515d'):FIGD.p}</g>`};
+  const[hx,hy]=L.n,mano=(n,g)=>{const k=TIENE[n];if(!k)return'';const lunga=['asta','raffio','raffiop'].includes(k),sc=k==='scudo'||k==='scudos',gu=k==='guanto';return`<g data-fermo="${g*hx} ${hy}"><g transform="translate(${g*hx} ${hy}) scale(${-g} 1) rotate(${sc||gu?0:lunga?-3:9})">${lunga?sp(FIGD.a[k]):sc?tingi(FIGD.a[k],tinta):FIGD.a[k]}${sc||gu?'':[3,4].includes(r.mani)?FIGD.p.replaceAll('@k','#2b313b').replaceAll('#eef1f5','#4a515d'):FIGD.p}</g></g>`};
   const due2=['Scudi accoppiati','Guanti rinforzati'].includes(m1);davanti+=mano(m2||(due2?m1:''),1)+mano(m1,-1)}
  else davanti+=Q(r.braccio?'custodia_sx':'custodia');
  const id='z'+(++rn),bx=r.braccio?1:-1,W=[[-52,30],[-44,46],[-37,24],[-28,54],[-19,34],[14,42],[22,60],[31,28],[39,50],[46,36]],sky=(c,o,dx=0)=>W.map(([x,a],i)=>`<path d="M${x+dx} 104V${104-a}h${7+i%3*2}V104Z" fill="${c}" opacity="${o}"/>`).join('');
  const fondo=dentro?`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1440"/><stop offset=".65" stop-color="#24429e"/><stop offset="1" stop-color="#6f93e6"/></linearGradient><radialGradient id="${id}o"><stop offset="0" stop-color="#ffe08a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd95e" stop-opacity="0"/></radialGradient></defs><rect x="-70" y="-30" width="140" height="150" fill="url(#${id})"/>${sky('#0a1440',.5,3)}${sky('#8fb0ff',.22,-2)}<path d="M-70 101H70V120H-70Z" fill="#0a1440" opacity=".7"/>${[[-38,8,1.6],[-30,30,1],[33,14,1.3],[40,34,.9],[-42,52,1.2],[36,60,1.5]].map(([x,y,k])=>`<path d="M${x} ${y-2*k}L${x+k} ${y}L${x} ${y+2*k}L${x-k} ${y}Z" fill="#ffd95e" opacity=".85"/>`).join('')}`
   :`<rect x="-70" y="-30" width="140" height="150" fill="#e6eefb"/>${sky('#b9cbec',.55)}<path d="M-70 101H70V120H-70Z" fill="#c3d2ec"/><ellipse cx="0" cy="100.500" rx="17" ry="1.900" fill="#0c1a4c" opacity=".25"/>`;
  if(dentro)davanti+=`<ellipse cx="${bx*13}" cy="${M?34:36}" rx="9" ry="14" fill="url(#${id}o)" opacity=".34"/><circle cx="${bx*(M?11.500:9.800)}" cy="${M?25:28}" r="6" fill="url(#${id}o)"/>`;
- let o=figurino(r,'-46 -14 92 118',w,h,{fondo,sotto:`<g transform="${tT}">${die}</g>`+sotto,ruolo,sopra,davanti:`<g transform="${tT}">${dav}</g>`+davanti});
+ let o=figurino(r,'-48 -18 96 122',w,h,{fondo,sotto:`<g data-fermo="0 12"><g transform="${tT}">${die}</g></g>`+sotto,ruolo,sopra,davanti:`<g data-fermo="0 12"><g transform="${tT}">${dav}</g></g>`+davanti});
  return o.replaceAll('@f',fod)}
 /* il colore dell'equipaggiamento: placche, ancoraggi e scudi; cinghie, armi e cuoio restano com'erano */
 const TINGE=[['#c4ccd6',.42],['#b4bcc7',.34],['#98a2af',0],['#79828f',-.16],['#6d7784',-.3],['#6b7482',-.3],['#5a6478',-.36],['#5d6572',-.36],['#4a515d',-.48],['#33384a',-.45]];
@@ -867,10 +908,10 @@ function disegnaComp(){const k=S.comp,g=gr('Compagno Fedele');$('s-comp').hidden
   $('comp').innerHTML=h}
 
 /* fototessera */
-const FT=[['Viso',['viso','pelle','naso']],['Capelli davanti',['taglio']],['Capelli di lato',['lati']],['Capelli dietro',['dietro']],['Ciuffi',['ciuffi']],['Secondo colore',['mec','mecc']],['Occhi',['occhi','iride','soprac']],['Bocca',['bocca','labbro','barba']],['Segni',['segni']],['Accessori',['occhiali','orec','testa']],['Divisa',['giacca','apre','camicia','collo','sotto','scarpe','mani','braccio','giro','cucito']],['Equipaggiamento',[]],['Sfondo',['sfondo']]];
-const FN={corpo:'Figura',viso:'Forma',pelle:'Carnagione',naso:'Naso',capelli:'Colore',mec:'Dove si trova',mecc:'Quale colore aggiungere',taglio:'Davanti',lati:'Accanto alle orecchie',dietro:'Dietro',occhi:'Sguardo',iride:'Colore',soprac:'Sopracciglia',bocca:'Bocca',labbro:'Labbro inferiore',barba:'Barba',ciuffi:'Da aggiungere al taglio',segni:'Selezione multipla',occhiali:'Occhiali',orec:'Orecchini e piercing',testa:'Sulla testa',giacca:'Parte superiore',apre:'La giacca: chiusa o aperta',braccio:'La fascia: quale braccio',giro:'La fascia: come si porta',sotto:'Parte inferiore',scarpe:'Scarpe',mani:'Mani',cucito:'Colore delle impunture',camicia:'Camicia',collo:'Al collo',sfondo:'Colore dello sfondo'};
+const FT=[['Viso',['viso','pelle','naso']],['Corporatura',['fisico','statura']],['Capelli davanti',['taglio']],['Capelli di lato',['lati']],['Capelli dietro',['dietro']],['Ciuffi',['ciuffi']],['Secondo colore',['mec','mecc']],['Occhi',['occhi','iride','soprac']],['Bocca',['bocca','labbro','barba']],['Segni',['segni']],['Accessori',['occhiali','orec','testa']],['Divisa',['giacca','apre','camicia','collo','sotto','scarpe','mani','braccio','giro','cucito']],['Equipaggiamento',[]],['Sfondo',['sfondo']]];
+const FN={corpo:'Figura',fisico:'Corporatura',statura:'Statura',viso:'Forma',pelle:'Carnagione',naso:'Naso',capelli:'Colore',mec:'Dove si trova',mecc:'Quale colore aggiungere',taglio:'Davanti',lati:'Accanto alle orecchie',dietro:'Dietro',occhi:'Sguardo',iride:'Colore',soprac:'Sopracciglia',bocca:'Bocca',labbro:'Labbro inferiore',barba:'Barba',ciuffi:'Da aggiungere al taglio',segni:'Selezione multipla',occhiali:'Occhiali',orec:'Orecchini e piercing',testa:'Sulla testa',giacca:'Parte superiore',apre:'La giacca: chiusa o aperta',braccio:'La fascia: quale braccio',giro:'La fascia: come si porta',sotto:'Parte inferiore',scarpe:'Scarpe',mani:'Mani',cucito:'Colore delle impunture',camicia:'Camicia',collo:'Al collo',sfondo:'Colore dello sfondo'};
 /* capelli: gruppi per trovarli in fretta; ogni voce compare una volta sola */
-const GRU={taglio:[["Tagli d’effetto",[74,68,69,66,67,75,73,70,71,72]],['Corti e rasati',[0,50,27,33,24,30,11,29,44,60]],['Frange',[2,12,23,21,36,39,43,64,58,25,15]],['Righe, ciuffi e ciocche',[1,3,8,16,17,32,13,22,5,42,7,62,57,65]],['Volume e punte',[76,4,10,9,41,48,19,20,26,28,40,63,54,55,56,59]],['Ricci, afro e trecce',[6,31,37,38,46,47,45,49,18,52,53,61]],['Radi o assenti',[34,35,51,14]]],
+const GRU={fisico:[['Corporatura',[1,2,0,3,4,5,6,7]]],statura:[['Statura',[1,2,0,3,4]]],taglio:[["Tagli d’effetto",[74,68,69,66,67,75,73,70,71,72]],['Corti e rasati',[0,50,27,33,24,30,11,29,44,60]],['Frange',[2,12,23,21,36,39,43,64,58,25,15]],['Righe, ciuffi e ciocche',[1,3,8,16,17,32,13,22,5,42,7,62,57,65]],['Volume e punte',[76,4,10,9,41,48,19,20,26,28,40,63,54,55,56,59]],['Ricci, afro e trecce',[6,31,37,38,46,47,45,49,18,52,53,61]],['Radi o assenti',[34,35,51,14]]],
  dietro:[["Tagli d’effetto",[49,50,56,55,54,57,58,51,62,61,64,52,63,53,60,59]],['Corti e caschetti',[0,1,2,25,27,44,47,36,37]],['Sciolti',[3,4,5,17,24,18,34,43,26,12]],['Code',[6,7,15,16,19,20,21,30,40,32]],['Trecce e locs',[8,9,41,35,28,14,46]],['Raccolti',[10,11,22,42,48,33,38]],['Ricci e afro',[23,31,45,13,29,39]]]};
 const TAV={mecc:CAPC,capelli:CAPC,iride:OCC,camicia:CAM,sfondo:SFO},VB={ciuffi:'14 0 172 172',mec:'0 0 200 210',corpo:'0 0 200 229',taglio:'14 0 172 172',lati:'24 18 152 152',dietro:'0 0 200 210',testa:'14 0 172 172',naso:'60 63 80 72',bocca:'60 84 80 66',labbro:'72 100 56 46',barba:'48 70 104 124',occhi:'54 60 92 56',soprac:'54 57 92 56',cucito:'56 150 90 76',collo:'40 134 120 95'};
 // divisa tipica di ogni specialità, come nella guida: giacca, braccio, camicia, cuciture, sotto, scarpe, mani, giro
@@ -880,11 +921,11 @@ const vesti=r=>{const c=prima(),v={...r,...(r.div&&c?{...Object.fromEntries(VS.m
 // riquadri: quale parte del figurino si vede
 const CR={giacca:()=>'-20 9 40 46',apre:()=>'-22 10 44 64',sotto:()=>'-23 47.5 46 53',scarpe:()=>'-10.9 77 21.7 25',mani:r=>r.braccio?'-18.500 45.500 13 15':'5.500 45.500 13 15',giro:r=>r.braccio?'-3 17 27 31.050':'-24 17 27 31.050',braccio:()=>'-22 12 44 50.600'};
 const PZ=[['giacca','Sopra','Parte superiore'],['sotto','Sotto','Parte inferiore'],['scarpe','Scarpe','Scarpe'],['mani','Mani','Mani'],['giro','Fascia','Fascia']];
-const pezzi=r=>`<div class="pezzi">${PZ.map(([k,t,x])=>`<button data-pezzo="${k}" aria-label="${x}: ${k==='sotto'&&r.giacca===6?'tuta intera':RV[k][r[k]].toLowerCase()}. Cambia">${figurino(r,CR[k](r))}<span>${t}</span></button>`).join('')}</div>`;
+const medio=r=>({...r,fisico:0,statura:0}),pezzi=r=>`<div class="pezzi">${PZ.map(([k,t,x])=>`<button data-pezzo="${k}" aria-label="${x}: ${k==='sotto'&&r.giacca===6?'tuta intera':RV[k][r[k]].toLowerCase()}. Cambia">${figurino(medio(r),CR[k](r))}<span>${t}</span></button>`).join('')}</div>`;
 const PRO=[['#2a4fc0',0,3],['#c98a1c',2,2]];
 // due ritratti distinti, uno per figura: S.foto è quello aperto, S.altra quello lasciato da parte
 const altra=()=>S.altra&&S.altra.corpo!==S.foto.corpo?S.altra:INIZ(1-S.foto.corpo);
-const mini=(k,x)=>k==='giro'||k==='braccio'?(v=>figurino({...v,strisce:v.strisce.length?v.strisce:PRO,...x},CR[k]({...v,...x})))(vesti(S.foto)):k==='sotto'?figurino({...vesti(S.foto),giacca:4,...x},CR.sotto()):CR[k]?figurino({...vesti(S.foto),...x},k==='giacca'||k==='apre'?'-22 10 44 64':k==='mani'?CR.mani(vesti(S.foto)):CR[k]({...vesti(S.foto),...x})):ritratto({...vesti(S.foto),...x}).replace(/viewBox="[^"]+" width="\d+" height="\d+"/,`viewBox="${VB[k]||'46 34 108 116'}"`);
+const mini=(k,x)=>k==='fisico'||k==='statura'?intero({...vesti(S.foto),...x},0).replace(/viewBox="[^"]+" width="\d+" height="\d+"/,`viewBox="${k==='fisico'?'-31 '+(4-(STA[S.foto.statura||0][0]-1)*43)+' 62 62':'-49 -19 98 122'}"`):k==='giro'||k==='braccio'?(v=>figurino({...v,strisce:v.strisce.length?v.strisce:PRO,...x},CR[k]({...v,...x})))(medio(vesti(S.foto))):k==='sotto'?figurino({...medio(vesti(S.foto)),giacca:4,...x},CR.sotto()):CR[k]?figurino({...medio(vesti(S.foto)),...x},k==='giacca'||k==='apre'?'-22 10 44 64':k==='mani'?CR.mani(medio(vesti(S.foto))):CR[k]({...medio(vesti(S.foto)),...x})):ritratto({...vesti(S.foto),...x}).replace(/viewBox="[^"]+" width="\d+" height="\d+"/,`viewBox="${VB[k]||'46 34 108 116'}"`);
 const corredo=()=>({tinta:S.equ,classi:[...cl()].sort((a,b)=>(b[0]===prima())-(a[0]===prima())||b[1]-a[1]).map(x=>x[0]),m1:S.eq.m1,m2:S.eq.m1&&arma(S.eq.m1)&&due(S.eq.m1)?'':S.eq.m2,arm:S.eq.arm,fod:S.fod>=0?FOD[S.fod][1]:'#2a4fc0'});
 const PORTA={'Furia':'bendaggi rinforzati','Guardiano':'spallina e ginocchiere','Maestro d’Armi':'cinture e foderi','Arcanista':'amuleto e anelli rituali','Entropista':'cintura e dadi rituali','Lama Oscura':'spallaccio','Chimerista':'guanti, fiale e taccuino','Elementalista':'cintura con le quattro pietre','Spiritista':'lanterna','Artefice':'occhiali e attrezzi','Sapiente':'libri e cinghie','Viandante':'zaino e coperta','Incursore':'grimaldelli','Tiratore':'bandoliera'};
 function disegnaFigura(d){const c=corredo(),r=vesti(S.foto),eq=c.classi.filter(x=>PORTA[x]).map(x=>`${x}: ${PORTA[x]}`).join('.<br>'),c1=prima(),R=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`,mani=[c.m1,c.m2].filter(Boolean).join(', ');
@@ -895,13 +936,13 @@ let vista='volto',dove=0,tinteggia=false;
 const tavola=(k,r)=>`<div class="tav">${TAV[k].map(([t,c])=>`<button class="col" style="background:${c}!important" data-r="${k}:${c}" aria-pressed="${r[k]===c}" aria-label="${t}"></button>`).join('')}<label class="altro"><input type="color" data-colore="${k}" value="${r[k]}">Un altro</label></div>`;
 function tendina(tutto=true){const r=S.foto,b=$('chioma');b.setAttribute('aria-expanded',tinteggia);b.querySelector('i').style.background=r.capelli;$('tinte').hidden=!tinteggia;if(tinteggia&&tutto)$('tinte').innerHTML=`<h3>Colore dei capelli</h3>${tavola('capelli',r)}`}
 function apriTinte(v){tinteggia=v;tendina()}
-const vistaDi=i=>['Divisa','Equipaggiamento'].includes(FT[i][0])?'corpo':'volto';
+const vistaDi=i=>['Corporatura','Divisa','Equipaggiamento'].includes(FT[i][0])?'corpo':'volto';
 function vaiScheda(i,k){tinteggia=false;scheda=i;vista=vistaDi(i);dove=FT[i][0]==='Equipaggiamento'?1:0;disegnaFoto();const o=$('opzioni'),e=k&&$('o-'+k);o.scrollTop=0;if(e)o.scrollTop=e.offsetTop-o.offsetTop-8;$('schede').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'})}
 function crea(i=0,k){if($('menu').open)chiudi();if(!$('crea').open)$('crea').showModal();vaiScheda(i,k)}
 const riempi=(x,a)=>x.replace('<svg ',`<svg preserveAspectRatio="${a}" `);
 function disegnaPalco(){const r=vesti(S.foto),corpo=riempi(intero(r,dove,corredo()),'xMidYMid meet'),volto=riempi(ritratto(r),'xMidYMax meet'),c=vista==='corpo';
   $('palco').style.background=c?dove?'linear-gradient(#0a1440,#24429e 65%,#6f93e6)':'#e6eefb':r.sfondo;$('foto').innerHTML=c?corpo:volto;$('palco').dataset.vista=vista;
-  if(c){const q=$('palco'),l=Math.min(138,118*(q.clientWidth/q.clientHeight||1));$('foto').firstElementChild.setAttribute('viewBox',`${-l/2} -14 ${l} 118`)}
+  if(c){const q=$('palco'),l=Math.min(138,122*(q.clientWidth/q.clientHeight||1));$('foto').firstElementChild.setAttribute('viewBox',`${-l/2} -18 ${l} 122`)}
   $('scambia').innerHTML=(c?riempi(ritratto(r),'xMidYMin slice'):riempi(intero(r,dove,corredo()),'xMidYMid meet'))+(c?'Volto':'Figura');$('scambia').setAttribute('aria-label',c?'Mostra il volto':'Mostra la figura intera');
   $('luogo').hidden=!c;$('luogo').innerHTML=['In città','Anomalia'].map((t,i)=>`<button data-luogo="${i}" aria-pressed="${i===dove}">${t}</button>`).join('');
   $('figure').innerHTML=RV.corpo.map((t,i)=>`<button data-r="corpo:${i}" aria-pressed="${r.corpo===i}">${t}</button>`).join('');$('base').textContent=fotoPrima?'Annulla':'Aspetto iniziale'}
@@ -931,7 +972,7 @@ const AFRO=[[[52,39],[53,28],[38,29],[5,28],[38,13],[53,29],[31,0]],[[45,0],[46,
 const FACCE=[[0,0,0],[0,0,1],[0,6,3],[7,0,0],[7,6,3],[7,0,1],[8,0,1],[8,6,0],[2,0,0],[2,6,1],[4,1,2],[4,1,3],[4,1,8],[9,1,3],[9,8,2],[3,3,0],[12,3,2],[5,1,3],[10,0,1],[10,6,4],[11,0,1],[11,0,3],[0,10,3],[1,1,0],[1,3,3],[0,5,0],[0,0,7]];
 const dist=(a,b)=>{const n=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=n(a),y=n(b);return Math.hypot(...x.map((v,i)=>v-y[i]))};
 function caso(){const q=n=>Math.floor(Math.random()*n),p=l=>l[q(l.length)],pr=x=>Math.random()<x,r=S.foto,cap=n=>CAPC[n][1],occ=n=>OCC[n][1];
-  Object.assign(r,{segni:[],ciuffi:[],lati:0,labbro:0,barba:0,occhiali:0,orec:0,testa:0,div:1,fatto:1});const m=r.corpo;const era=r.pelle;
+  Object.assign(r,{segni:[],ciuffi:[],fisico:p(r.corpo?[0,0,0,0,2,3,3,4,1,5,6]:[0,0,0,0,2,1,3,7,5,6,4]),statura:p([0,0,0,0,2,2,3,3,1,4]),lati:0,labbro:0,barba:0,occhiali:0,orec:0,testa:0,div:1,fatto:1});const m=r.corpo;const era=r.pelle;
   const f=Math.random();r.pelle=p((f<.8?[0,1,2]:f<.94?[3,4,5]:[6,7,8,9]).filter(x=>x!==era));
   r.viso=p(m?[0,0,2,6,3,7,4,1]:[0,0,3,5,5,1,8,6,9]);r.naso=p(m?[1,1,0,7,3,2,6,5,4]:[0,0,0,4,4,1,6,7]);
   [r.taglio,r.dietro]=p(r.pelle>5&&pr(.6)?AFRO[m]:CHIOME[m]);r.mec=0;[r.occhi,r.soprac,r.bocca]=p(FACCE);
