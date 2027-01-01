@@ -985,9 +985,12 @@ function vaiScheda(i,k){tinteggia=false;scheda=i;vista=vistaDi(i);dove=FT[i][0]=
 function crea(i=0,k){if($('menu').open)chiudi();if(!$('crea').open)$('crea').showModal();vaiScheda(i,k)}
 /* la figura intera in PNG: nell'artifact passa dalla pagina che lo ospita, sul sito dal telefono o dal browser; se nessuno dei due può, si mostra l'immagine da tenere premuta */
 let SCARICO=null;window.claude?.use?.('downloads').then(x=>SCARICO=x).catch(()=>{});
-async function figuraPng(d,nudo){const W=1800,H=2400,x=intero({...vesti(S.foto),nudo},d,corredo()).replace(/^<svg [^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -24 96 128" width="${W}" height="${H}">`),i=new Image();
-  i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);await new Promise((a,b)=>{i.onload=a;i.onerror=b});
-  const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(i,0,0,W,H);return new Promise((a,b)=>c.toBlob(z=>z?a(z):b(),'image/png'))}
+const inTela=async(x,v,W,H)=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.replace(/^<svg [^>]*>/,`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${v.join(' ')}" width="${W}" height="${H}">`));await new Promise((a,b)=>{i.onload=a;i.onerror=b});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(i,0,0,W,H);return[c,g]};
+/* prima si misura il personaggio (i punti disegnati, senza sfondo), poi si inquadra solo quello */
+async function figuraPng(d,nudo){const r=vesti(S.foto),k=corredo(),solo=intero({...r,nudo:true},d,k),[,g]=await inTela(solo,[-70,-30,140,140],700,700),p=g.getImageData(0,0,700,700).data,soglia=nudo?20:200;let a=700,b=0,c=700,e=0;
+  for(let y=0;y<700;y++)for(let x=0;x<700;x++)if(p[(y*700+x)*4+3]>soglia){if(x<a)a=x;if(x>b)b=x;if(y<c)c=y;if(y>e)e=y}
+  const m=1,v=[a/5-70-m,c/5-30-m,(b-a+1)/5+2*m,(e-c+1)/5+2*m],H=2400,W=Math.round(H*v[2]/v[3]),[t]=await inTela(nudo?solo:intero(r,d,k),v,W,H);return new Promise((s,n)=>t.toBlob(z=>z?s(z):n(),'image/png'))}
 async function salvaPng(d,nudo,b){if(b.disabled)return;const t=b.textContent,f=(S.nome||'agente').normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'agente',nome=`exum-${f}${d?'-anomalia':''}${nudo?'-senza-sfondo':''}.png`,dire=x=>{b.textContent=x;setTimeout(()=>b.textContent=t,1800)};let z;
   b.disabled=true;b.textContent='Preparo…';
   try{z=await figuraPng(d,nudo)}catch(e){b.disabled=false;return dire('Non riuscito')}
